@@ -1403,3 +1403,685 @@ https://stat.ethz.ch/R-manual/R-devel/library/base/html/source.html
 R Core Team. *Double Colon and Triple Colon Operators*.
 
 https://stat.ethz.ch/R-manual/R-devel/library/base/html/ns-dblcolon.html
+
+
+## 6. Estructuras de datos
+
+Las estructuras de datos permiten organizar, almacenar,
+manipular y recorrer conjuntos de información.
+
+Una de las principales características del lenguaje R es su
+capacidad para trabajar con colecciones de datos mediante
+operaciones vectorizadas y funciones especializadas.
+
+En este capítulo se estudiarán cinco estructuras fundamentales.
+
+| Estructura | Función de creación | Característica principal |
+|---|---|---|
+| Vector atómico | `c()` | Almacena elementos del mismo tipo. |
+| Matriz | `matrix()` | Organiza datos en filas y columnas. |
+| Lista | `list()` | Permite almacenar elementos de diferentes tipos. |
+| Data frame | `data.frame()` | Organiza información tabular con columnas de diferentes tipos. |
+| Factor | `factor()` | Representa datos categóricos mediante niveles. |
+
+Para comprender estas estructuras se desarrollará un registro
+de calificaciones de estudiantes universitarios.
+
+### 6.1. Vectores
+
+Un vector atómico es una estructura unidimensional que
+permite almacenar una colección de elementos del mismo tipo.
+
+En R, los vectores pueden crearse mediante la función `c()`,
+que permite combinar diferentes valores.
+
+```r
+nombres <- c("Jonathan", "Ana", "Diego")
+
+pesos <- c(30, 30, 40)
+
+print(nombres)
+```
+
+Resultado esperado:
+
+```text
+[1] "Jonathan" "Ana" "Diego"
+```
+
+#### Acceso a elementos
+
+A diferencia de lenguajes como Python y Java, en R los
+índices de los elementos comienzan en 1.
+
+```r
+print(nombres[1])
+```
+
+Resultado esperado:
+
+```text
+[1] "Jonathan"
+```
+
+También es posible seleccionar varios elementos simultáneamente.
+
+```r
+print(nombres[c(1, 3)])
+```
+
+Resultado esperado:
+
+```text
+[1] "Jonathan" "Diego"
+```
+
+La siguiente tabla presenta algunas operaciones de acceso.
+
+| Expresión | Resultado |
+|---|---|
+| `nombres[1]` | Primer elemento. |
+| `nombres[2]` | Segundo elemento. |
+| `nombres[1:2]` | Primer y segundo elemento. |
+| `nombres[-1]` | Todos los elementos excepto el primero. |
+| `length(nombres)` | Cantidad de elementos del vector. |
+
+### 6.2. Matrices
+
+Una matriz es una estructura bidimensional que organiza
+elementos en filas y columnas.
+
+En este ejemplo se utilizará una matriz numérica para
+representar las calificaciones de tres estudiantes
+en tres evaluaciones.
+
+| Estudiante | Evaluación 1 | Evaluación 2 | Evaluación 3 |
+|---|---|---|---|
+| Jonathan | 5.0 | 4.5 | 6.0 |
+| Ana | 3.0 | 4.0 | 3.5 |
+| Diego | 3.0 | 5.0 | 4.0 |
+
+#### Creación de una matriz
+
+```r
+notas <- matrix(
+  c(5.0, 4.5, 6.0,
+    3.0, 4.0, 3.5,
+    3.0, 5.0, 4.0),
+  nrow = 3,
+  byrow = TRUE
+)
+```
+
+Los argumentos utilizados son los siguientes:
+
+| Argumento | Descripción |
+|---|---|
+| `c()` | Contiene los valores que formarán la matriz. |
+| `nrow` | Especifica la cantidad de filas. |
+| `byrow = TRUE` | Indica que la matriz debe completarse por filas. |
+
+Por defecto, R completa las matrices por columnas.
+El argumento `byrow = TRUE` permite modificar este
+comportamiento.
+
+#### Asignación de nombres
+
+R permite asignar nombres a las filas y columnas,
+facilitando la identificación de los datos.
+
+```r
+rownames(notas) <- nombres
+
+colnames(notas) <- c(
+  "Evaluacion_1",
+  "Evaluacion_2",
+  "Evaluacion_3"
+)
+
+print(notas)
+```
+
+Resultado esperado:
+
+```text
+         Evaluacion_1 Evaluacion_2 Evaluacion_3
+Jonathan            5          4.5          6.0
+Ana                 3          4.0          3.5
+Diego               3          5.0          4.0
+```
+
+#### Acceso a los elementos de una matriz
+
+Para acceder a una posición específica se utiliza
+la siguiente estructura:
+
+```r
+matriz[fila, columna]
+```
+
+Por ejemplo, para obtener la segunda calificación
+de Jonathan:
+
+```r
+print(notas[1, 2])
+```
+
+Resultado esperado:
+
+```text
+[1] 4.5
+```
+
+Otras operaciones de acceso son:
+
+| Expresión | Descripción |
+|---|---|
+| `notas[1, ]` | Todas las calificaciones de Jonathan. |
+| `notas[, 2]` | Todas las calificaciones de la segunda evaluación. |
+| `notas[2, 3]` | Tercera calificación de Ana. |
+| `nrow(notas)` | Cantidad de filas. |
+| `ncol(notas)` | Cantidad de columnas. |
+| `dim(notas)` | Dimensiones de la matriz. |
+
+### 6.3. Operaciones sobre matrices
+
+R dispone de funciones que permiten aplicar operaciones
+sobre las filas y columnas de una matriz.
+
+Una de estas funciones es `apply()`, cuya estructura
+general es:
+
+```r
+apply(matriz, margen, funcion)
+```
+
+El argumento correspondiente al margen determina
+la dimensión sobre la que se aplicará la función.
+
+| Valor | Operación |
+|---|---|
+| `1` | Aplicar la función sobre las filas. |
+| `2` | Aplicar la función sobre las columnas. |
+
+#### Cálculo de promedios por estudiante
+
+Para este ejemplo se reutilizará la función
+`calcular_promedio()` desarrollada en el capítulo anterior.
+
+Primero se carga el archivo que contiene las funciones.
+
+```r
+source("tutorial/scripts/funciones_notas.R",
+       encoding = "UTF-8")
+```
+
+Posteriormente, se utiliza `apply()` para calcular
+el promedio ponderado de cada estudiante.
+
+```r
+promedios <- apply(
+  notas,
+  1,
+  calcular_promedio,
+  pesos = pesos
+)
+
+print(promedios)
+```
+
+Resultado esperado:
+
+```text
+Jonathan      Ana    Diego
+    5.25     3.50     4.00
+```
+
+La función `calcular_promedio()` recibe cada fila
+de la matriz y utiliza las ponderaciones correspondientes.
+
+De esta manera, se reutiliza el código desarrollado
+anteriormente para procesar múltiples estudiantes.
+
+#### Cálculo de promedios por evaluación
+
+La función `colMeans()` permite calcular la media
+aritmética de cada columna de una matriz numérica.
+
+```r
+print(round(colMeans(notas), 2))
+```
+
+Resultado esperado:
+
+```text
+Evaluacion_1 Evaluacion_2 Evaluacion_3
+        3.67         4.50         4.50
+```
+
+La función `round()` permite redondear los resultados
+a una cantidad determinada de decimales.
+
+Los resultados permiten identificar que la primera
+evaluación presenta el menor promedio del curso.
+
+Otras funciones especializadas disponibles en R son:
+
+| Función | Descripción |
+|---|---|
+| `rowMeans()` | Calcula el promedio de cada fila. |
+| `colMeans()` | Calcula el promedio de cada columna. |
+| `rowSums()` | Calcula la suma de cada fila. |
+| `colSums()` | Calcula la suma de cada columna. |
+
+### 6.4. Listas
+
+Las listas permiten almacenar elementos de diferentes
+tipos y estructuras dentro de un mismo objeto.
+
+Por ejemplo, una lista puede contener cadenas de texto,
+números, valores lógicos, vectores, matrices e incluso
+otras listas.
+
+#### Creación de una lista
+
+```r
+estudiante <- list(
+  nombre = "Jonathan",
+  carrera = "Ingeniería Civil Informática",
+  año_ingreso = 2024L,
+  notas = notas[1, ]
+)
+```
+
+Esta lista contiene información académica de un estudiante.
+
+| Elemento | Tipo o estructura |
+|---|---|
+| `nombre` | Character |
+| `carrera` | Character |
+| `año_ingreso` | Integer |
+| `notas` | Vector numérico |
+
+#### Acceso a los elementos
+
+El operador `$` permite acceder a los componentes
+de una lista mediante su nombre.
+
+```r
+print(estudiante$nombre)
+
+print(estudiante$notas)
+```
+
+Resultado esperado:
+
+```text
+[1] "Jonathan"
+
+Evaluacion_1 Evaluacion_2 Evaluacion_3
+         5.0          4.5          6.0
+```
+
+También es posible acceder a sus elementos mediante
+índices y nombres.
+
+| Expresión | Descripción |
+|---|---|
+| `estudiante$nombre` | Obtiene el componente nombre. |
+| `estudiante[[1]]` | Obtiene el contenido del primer elemento. |
+| `estudiante[1]` | Obtiene una sublista con el primer elemento. |
+| `estudiante[["carrera"]]` | Obtiene el contenido del componente carrera. |
+
+La diferencia entre los operadores `[]` y `[[]]`
+es importante al trabajar con listas.
+
+El primero conserva la estructura de lista, mientras
+que el segundo extrae el elemento seleccionado.
+
+### 6.5. Data frames
+
+Un `data.frame` es una estructura tabular bidimensional
+que permite almacenar columnas de distintos tipos de datos.
+
+Cada columna representa una variable y cada fila
+representa una observación o registro.
+
+Los data frames son ampliamente utilizados en R
+para el procesamiento y análisis de datos.
+
+#### Creación de un data frame
+
+```r
+curso <- data.frame(
+  nombre = nombres,
+  promedio = unname(promedios)
+)
+
+print(curso)
+```
+
+Resultado esperado:
+
+```text
+    nombre promedio
+1 Jonathan     5.25
+2      Ana     3.50
+3    Diego     4.00
+```
+
+La función `unname()` elimina los nombres asociados
+al vector de promedios, conservando sus valores.
+Así se evita que los nombres de los estudiantes
+se utilicen también como identificadores de filas.
+
+#### Incorporación de una nueva columna
+
+Para determinar la condición académica de cada estudiante
+se utilizará la función vectorizada `ifelse()`.
+
+```r
+curso$estado <- ifelse(
+  curso$promedio >= 4.0,
+  "Aprobado",
+  "Reprobado"
+)
+
+print(curso)
+```
+
+Resultado esperado:
+
+```text
+    nombre promedio    estado
+1 Jonathan     5.25  Aprobado
+2      Ana     3.50 Reprobado
+3    Diego     4.00  Aprobado
+```
+
+La condición se evalúa sobre todos los promedios
+del curso, generando una nueva columna con el resultado
+correspondiente a cada estudiante.
+
+### 6.6. Factores
+
+Los factores son estructuras utilizadas para representar
+datos categóricos mediante un conjunto de niveles.
+
+Algunos ejemplos de variables categóricas son:
+
+- Estado de aprobación.
+- Categoría de un producto.
+- Región de residencia.
+- Nivel de satisfacción.
+
+En este ejemplo, la variable `estado` puede tomar
+dos categorías: aprobado o reprobado.
+
+```r
+curso$estado <- factor(
+  curso$estado,
+  levels = c("Reprobado", "Aprobado")
+)
+```
+
+El argumento `levels` permite definir las categorías
+disponibles y el orden en que se presentan.
+
+Para consultar los niveles se utiliza:
+
+```r
+levels(curso$estado)
+```
+
+Resultado esperado:
+
+```text
+[1] "Reprobado" "Aprobado"
+```
+
+La función `table()` permite obtener la frecuencia
+de cada categoría.
+
+```r
+print(table(curso$estado))
+```
+
+Resultado esperado:
+
+```text
+Reprobado  Aprobado
+        1         2
+```
+
+En este caso, dos estudiantes cumplen con la condición
+de aprobación y uno se encuentra reprobado.
+
+### 6.7. Filtrado y recorrido de colecciones
+
+R proporciona diferentes mecanismos para consultar
+y recorrer estructuras de datos.
+
+#### Filtrado mediante condiciones
+
+Para seleccionar únicamente a los estudiantes aprobados
+se puede utilizar una condición lógica dentro de los
+corchetes de acceso al data frame.
+
+```r
+aprobados <- curso[curso$promedio >= 4.0, ]
+
+print(aprobados)
+```
+
+Resultado esperado:
+
+```text
+    nombre promedio   estado
+1 Jonathan     5.25 Aprobado
+3    Diego     4.00 Aprobado
+```
+
+La expresión `curso$promedio >= 4.0` genera un vector
+de valores lógicos.
+
+```text
+[1] TRUE FALSE TRUE
+```
+
+Estos valores permiten seleccionar las filas
+que cumplen la condición establecida.
+
+Al dejar vacío el espacio posterior a la coma,
+se conservan todas las columnas del data frame.
+
+#### Recorrido mediante un ciclo for
+
+También es posible recorrer los registros individualmente
+mediante una estructura iterativa.
+
+```r
+for (i in seq_len(nrow(curso))) {
+  cat(curso$nombre[i], "-",
+      as.character(curso$estado[i]), "\n")
+}
+```
+
+Resultado esperado:
+
+```text
+Jonathan - Aprobado
+Ana - Reprobado
+Diego - Aprobado
+```
+
+La función `nrow()` obtiene la cantidad de filas,
+mientras que `seq_len()` genera la secuencia de índices
+necesaria para realizar el recorrido.
+
+La función `as.character()` convierte los valores
+del factor a cadenas de texto para mostrar
+sus etiquetas en la consola.
+
+### 6.8. Actividad de comprobación
+
+Se desea analizar el rendimiento académico de un curso
+utilizando las estructuras de datos estudiadas
+durante este capítulo.
+
+El programa deberá:
+
+1. Almacenar los nombres de los estudiantes en un vector.
+2. Organizar las calificaciones en una matriz.
+3. Calcular los promedios ponderados.
+4. Almacenar información individual mediante una lista.
+5. Construir un data frame con los resultados.
+6. Representar la condición académica mediante un factor.
+7. Filtrar los estudiantes aprobados.
+8. Recorrer los registros del curso.
+9. Calcular el porcentaje de aprobación.
+10. Verificar automáticamente los resultados.
+
+#### Cálculo del porcentaje de aprobación
+
+```r
+porcentaje <- mean(curso$promedio >= 4.0) * 100
+
+cat("Porcentaje de aprobación:",
+    round(porcentaje, 2), "%\n")
+```
+
+Resultado esperado:
+
+```text
+Porcentaje de aprobación: 66.67 %
+```
+
+Para comprender esta operación se debe considerar
+que los valores lógicos pueden utilizarse en operaciones
+aritméticas, donde `TRUE` equivale a 1 y `FALSE` a 0.
+
+| Estudiante | Promedio | Condición | Valor numérico |
+|---|---|---|---|
+| Jonathan | 5.25 | TRUE | 1 |
+| Ana | 3.50 | FALSE | 0 |
+| Diego | 4.00 | TRUE | 1 |
+
+Por lo tanto, el porcentaje de aprobación se obtiene
+mediante la siguiente expresión:
+
+```text
+((1 + 0 + 1) / 3) × 100 = 66.67 %
+```
+
+Esta operación permite calcular directamente
+la proporción de estudiantes aprobados utilizando
+las capacidades vectorizadas del lenguaje.
+
+#### Verificación de resultados
+
+```r
+stopifnot(
+  nrow(curso) == 3,
+  ncol(curso) == 3,
+  nrow(aprobados) == 2,
+  is.factor(curso$estado),
+  isTRUE(all.equal(
+    unname(promedios),
+    c(5.25, 3.50, 4.00)
+  ))
+)
+
+cat("\nTodas las comprobaciones fueron exitosas.\n")
+```
+
+Estas comprobaciones permiten verificar las dimensiones
+del data frame, la cantidad de estudiantes aprobados,
+el tipo de la variable categórica y los promedios
+ponderados obtenidos.
+
+#### Ejecución del programa
+
+Desde la raíz del proyecto de RStudio, ejecutar:
+
+```r
+source("tutorial/scripts/05_estructuras_datos.R",
+       encoding = "UTF-8")
+```
+
+#### Actividad complementaria
+
+Modificar el criterio de aprobación utilizando el operador
+`>` en lugar de `>=`.
+
+```r
+mean(curso$promedio > 4.0) * 100
+```
+
+Responder las siguientes preguntas:
+
+- ¿Cuántos estudiantes cumplen ahora la condición?
+- ¿Qué sucede con el estudiante cuyo promedio es exactamente 4.0?
+- ¿Cuál es el nuevo porcentaje de aprobación?
+- ¿Por qué cambia el resultado si las calificaciones permanecen iguales?
+
+### 6.9. Evidencia de ejecución
+
+En la siguiente figura se presentan los resultados
+obtenidos mediante la ejecución del programa
+de estructuras de datos en RStudio.
+
+Se observa la construcción del registro de estudiantes,
+el filtrado de los registros que cumplen con la condición
+de aprobación y el recorrido individual de los elementos.
+
+Los resultados indican que dos de los tres estudiantes
+aprobaron, obteniéndose un porcentaje de aprobación
+del 66,67 %.
+
+Asimismo, se verificó que los promedios ponderados
+corresponden a los valores esperados y que todas
+las comprobaciones automáticas finalizaron exitosamente.
+
+![Ejecución del programa de estructuras de datos en RStudio](./imagenes/05_estructuras_datos.png)
+
+*Figura 5. Creación, manipulación, filtrado y recorrido
+de estructuras de datos en R. Fuente: elaboración propia.*
+
+### 6.10. Código fuente
+
+El código desarrollado durante este capítulo se encuentra
+disponible en los siguientes enlaces:
+
+- [Programa principal: 05_estructuras_datos.R](./scripts/05_estructuras_datos.R)
+- [Funciones auxiliares: funciones_notas.R](./scripts/funciones_notas.R)
+
+### Referencias del capítulo
+
+R Core Team. *An Introduction to R*.
+
+https://cran.r-project.org/doc/manuals/r-release/R-intro.html
+
+R Core Team. *Matrices*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/matrix.html
+
+R Core Team. *Apply Functions Over Array Margins*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/apply.html
+
+R Core Team. *Lists – Generic and Dotted Pairs*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/list.html
+
+R Core Team. *Data Frames*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/data.frame.html
+
+R Core Team. *Factors*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/factor.html
+
+R Core Team. *Form Row and Column Sums and Means*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/colSums.html

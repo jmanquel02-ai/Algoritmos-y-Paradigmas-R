@@ -974,3 +974,432 @@ en R. Fuente: elaboración propia.*
 
 - R Core Team. [Control Flow](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Control.html).
 - R Core Team. [Conditional Element Selection](https://stat.ethz.ch/R-manual/R-devel/library/base/html/ifelse.html).
+
+
+## 5. Modularización
+
+La modularización consiste en dividir un programa en componentes
+más pequeños y reutilizables, donde cada uno cumple una
+responsabilidad específica.
+
+Esta práctica facilita la comprensión, el mantenimiento,
+la reutilización del código y la detección de errores.
+
+En este capítulo se reutilizará el problema del cálculo de
+calificaciones desarrollado anteriormente, separando las
+operaciones en diferentes funciones y archivos.
+
+### 5.1. Funciones y parámetros
+
+Una función es un bloque de código reutilizable que puede
+recibir argumentos, realizar operaciones y devolver un resultado.
+
+En R, las funciones se definen mediante la palabra reservada
+`function()`.
+
+Su estructura general es la siguiente:
+
+```r
+nombre_funcion <- function(parametros) {
+  instrucciones
+  return(resultado)
+}
+```
+
+A diferencia de otros lenguajes de programación, R permite
+omitir la función `return()`, ya que devuelve automáticamente
+el resultado de la última expresión evaluada.
+
+Por ejemplo, podemos crear una función que determine si
+un estudiante aprueba una asignatura.
+
+```r
+determinar_estado <- function(promedio, minimo = 4.0) {
+  if (promedio >= minimo) {
+    "Aprobado"
+  } else {
+    "Reprobado"
+  }
+}
+```
+
+En este ejemplo se utilizan dos parámetros:
+
+| Parámetro | Descripción |
+|---|---|
+| `promedio` | Calificación final del estudiante. |
+| `minimo` | Calificación mínima de aprobación, cuyo valor predeterminado es 4.0. |
+
+Para utilizar la función podemos realizar las siguientes llamadas:
+
+```r
+determinar_estado(5.25)
+determinar_estado(3.50)
+determinar_estado(5.25, minimo = 5.5)
+```
+
+Resultado esperado:
+
+```text
+[1] "Aprobado"
+[1] "Reprobado"
+[1] "Reprobado"
+```
+
+Los parámetros con valores predeterminados permiten modificar
+el comportamiento de una función sin necesidad de cambiar
+su implementación.
+
+### 5.2. Cálculo y presentación de resultados
+
+En el capítulo 3 se calculó un promedio ponderado mediante
+operaciones aritméticas y vectorizadas.
+
+Podemos encapsular este procedimiento dentro de una función
+para reutilizarlo con diferentes estudiantes.
+
+#### Función para calcular el promedio ponderado
+
+```r
+calcular_promedio <- function(notas, pesos) {
+  stopifnot(
+    is.numeric(notas), is.numeric(pesos),
+    length(notas) > 0, length(notas) == length(pesos),
+    all(is.finite(notas)), all(is.finite(pesos)),
+    all(pesos >= 0), sum(pesos) > 0
+  )
+
+  stats::weighted.mean(notas, pesos)
+}
+```
+
+Esta función recibe un vector de calificaciones y otro
+de ponderaciones.
+
+Antes de realizar el cálculo, se comprueba que los datos
+cumplan las siguientes condiciones:
+
+- Las calificaciones y ponderaciones deben ser numéricas.
+- Los vectores deben contener la misma cantidad de elementos.
+- Los vectores no deben estar vacíos.
+- Los valores deben ser finitos.
+- Las ponderaciones no deben ser negativas.
+- La suma de las ponderaciones debe ser mayor que cero.
+
+La función `stopifnot()` detiene la ejecución cuando alguna
+de las condiciones establecidas no se cumple.
+
+Posteriormente, se utiliza la función `weighted.mean()`,
+perteneciente al paquete `stats`, para calcular el promedio
+ponderado.
+
+#### Ejemplo de utilización
+
+```r
+notas <- c(5.0, 4.5, 6.0)
+pesos <- c(30, 30, 40)
+
+promedio <- calcular_promedio(notas, pesos)
+
+print(promedio)
+```
+
+Resultado esperado:
+
+```text
+[1] 5.25
+```
+
+Una característica interesante de `weighted.mean()` es que
+normaliza las ponderaciones cuando su suma es distinta de uno,
+siempre que dicha normalización sea posible.
+
+Por ejemplo, las siguientes instrucciones producen
+el mismo resultado:
+
+```r
+weighted.mean(notas, c(0.30, 0.30, 0.40))
+
+weighted.mean(notas, c(30, 30, 40))
+```
+
+Resultado esperado:
+
+```text
+[1] 5.25
+[1] 5.25
+```
+
+Esto permite trabajar tanto con proporciones como con
+porcentajes enteros.
+
+#### Procedimientos
+
+Un procedimiento es una operación cuyo propósito principal
+es realizar una acción, como mostrar información en pantalla
+o escribir datos en un archivo.
+
+En R, este comportamiento se implementa mediante funciones.
+
+Por ejemplo, podemos crear una función encargada de presentar
+los resultados académicos de un estudiante.
+
+```r
+mostrar_resultado <- function(nombre, promedio, minimo = 4.0) {
+  estado <- determinar_estado(promedio, minimo)
+
+  cat(sprintf("%s | Promedio %.2f | %s\n",
+              nombre, promedio, estado))
+}
+```
+
+En este caso se utilizan las siguientes funciones:
+
+| Función | Descripción |
+|---|---|
+| `determinar_estado()` | Determina la condición de aprobación. |
+| `sprintf()` | Permite construir cadenas de texto con un formato determinado. |
+| `cat()` | Muestra información en la consola. |
+
+El especificador `%.2f` permite mostrar un número con dos
+decimales, mientras que `\n` representa un salto de línea.
+
+Ejemplo de utilización:
+
+```r
+mostrar_resultado("Jonathan", 5.25)
+```
+
+Resultado esperado:
+
+```text
+Jonathan | Promedio 5.25 | Aprobado
+```
+
+### 5.3. Organización en archivos, módulos y paquetes
+
+A medida que aumenta el tamaño de un programa, resulta
+conveniente separar sus componentes en diferentes archivos.
+
+En R es posible organizar funciones relacionadas dentro
+de un archivo independiente y utilizarlas desde otro
+mediante la función `source()`.
+
+Para este ejemplo se utilizarán dos archivos:
+
+| Archivo | Responsabilidad |
+|---|---|
+| `funciones_notas.R` | Contiene las funciones de cálculo, evaluación y presentación de resultados. |
+| `04_modularizacion.R` | Contiene el programa principal, los datos y las comprobaciones. |
+
+Desde el programa principal se cargan las funciones
+mediante la siguiente instrucción:
+
+```r
+source("tutorial/scripts/funciones_notas.R",
+       encoding = "UTF-8")
+```
+
+La función `source()` lee y evalúa las instrucciones
+contenidas en el archivo indicado.
+
+De esta manera, las funciones definidas quedan disponibles
+para su utilización durante la ejecución del programa.
+
+No es necesario mantener ambos archivos abiertos en RStudio
+ni ejecutarlos manualmente por separado.
+
+#### Paquetes en R
+
+Los paquetes permiten organizar y distribuir funciones,
+datos, documentación y otros recursos reutilizables.
+
+R incorpora diversos paquetes en su instalación estándar
+y permite instalar paquetes adicionales.
+
+En este capítulo se utiliza el paquete `stats`, que contiene
+funciones relacionadas con el análisis estadístico.
+
+```r
+stats::weighted.mean(notas, pesos)
+```
+
+El operador `::` permite acceder a una función exportada
+por un paquete específico.
+
+A diferencia de un archivo cargado mediante `source()`,
+un paquete dispone de su propio espacio de nombres
+(*namespace*), lo que permite organizar sus componentes
+y controlar cuáles se encuentran disponibles para el usuario.
+
+La instalación y utilización de paquetes externos se
+abordará en el capítulo 8.
+
+### 5.4. Actividad de comprobación
+
+Se desea desarrollar un programa modular que permita
+calcular el promedio ponderado de dos estudiantes
+y determinar su condición de aprobación.
+
+Se consideran las siguientes calificaciones ficticias:
+
+| Estudiante | Evaluación 1 | Evaluación 2 | Evaluación 3 |
+|---|---|---|---|
+| Jonathan | 5.0 | 4.5 | 6.0 |
+| Ana | 3.0 | 4.0 | 3.5 |
+
+Las ponderaciones correspondientes son:
+
+| Evaluación | Ponderación |
+|---|---|
+| Evaluación 1 | 30 % |
+| Evaluación 2 | 30 % |
+| Evaluación 3 | 40 % |
+
+El programa deberá:
+
+1. Cargar las funciones desde un archivo independiente.
+2. Calcular el promedio ponderado de cada estudiante.
+3. Determinar su condición de aprobación.
+4. Mostrar los resultados en la consola.
+5. Modificar el mínimo de aprobación para comprobar la reutilización de las funciones.
+6. Verificar automáticamente los resultados obtenidos.
+
+#### Implementación del programa principal
+
+```r
+# Cargar las funciones
+source("tutorial/scripts/funciones_notas.R",
+       encoding = "UTF-8")
+
+# Definir ponderaciones
+pesos <- c(30, 30, 40)
+
+# Calcular los promedios
+promedio_jonathan <- calcular_promedio(c(5.0, 4.5, 6.0), pesos)
+
+promedio_ana <- calcular_promedio(c(3.0, 4.0, 3.5), pesos)
+
+# Mostrar resultados
+mostrar_resultado("Jonathan", promedio_jonathan)
+mostrar_resultado("Ana", promedio_ana)
+
+# Modificar el mínimo de aprobación
+cat("Con un mínimo de 5.50\n")
+
+mostrar_resultado("Jonathan", promedio_jonathan,
+                  minimo = 5.5)
+```
+
+#### Verificación de resultados
+
+Para comprobar el funcionamiento del programa se utilizan
+las funciones `stopifnot()`, `all.equal()` e `isTRUE()`.
+
+```r
+stopifnot(
+  isTRUE(all.equal(promedio_jonathan, 5.25)),
+  isTRUE(all.equal(promedio_ana, 3.50)),
+  isTRUE(all.equal(
+    calcular_promedio(c(5, 4.5, 6), pesos / 100),
+    promedio_jonathan
+  )),
+  determinar_estado(4.0) == "Aprobado",
+  determinar_estado(promedio_ana) == "Reprobado",
+  determinar_estado(promedio_jonathan,
+                    minimo = 5.5) == "Reprobado"
+)
+
+cat("Todas las comprobaciones fueron exitosas.\n")
+```
+
+Estas comprobaciones permiten verificar los promedios
+calculados, la equivalencia entre distintas formas de
+expresar las ponderaciones y el comportamiento de las
+funciones frente a diferentes criterios de aprobación.
+
+#### Ejecución del programa
+
+Desde la consola de RStudio, utilizando como directorio
+de trabajo la raíz del proyecto, ejecutar:
+
+```r
+source("tutorial/scripts/04_modularizacion.R",
+       encoding = "UTF-8")
+```
+
+Resultado esperado:
+
+```text
+Jonathan | Promedio 5.25 | Aprobado
+Ana | Promedio 3.50 | Reprobado
+Con un mínimo de 5.50
+Jonathan | Promedio 5.25 | Reprobado
+Todas las comprobaciones fueron exitosas.
+```
+
+#### Actividad complementaria
+
+Modificar el mínimo de aprobación de Ana a 3.5 mediante
+la siguiente instrucción:
+
+```r
+mostrar_resultado("Ana", promedio_ana, minimo = 3.5)
+```
+
+¿El resultado corresponde a un estudiante aprobado
+o reprobado?
+
+Analizar cómo influye el operador relacional `>=`
+en el resultado obtenido.
+
+### 5.5. Evidencia de ejecución
+
+En la siguiente figura se presentan los resultados
+obtenidos mediante la ejecución del programa modular
+en RStudio.
+
+Se observa que Jonathan obtiene un promedio ponderado
+de 5,25, mientras que Ana obtiene un promedio de 3,50.
+
+Al modificar la calificación mínima de aprobación
+de 4,0 a 5,5, la condición de Jonathan cambia de
+aprobado a reprobado, manteniendo el mismo promedio.
+
+Este comportamiento demuestra que es posible modificar
+el criterio de aprobación mediante parámetros sin
+alterar la implementación de las funciones.
+
+Asimismo, se comprueba que todas las verificaciones
+automáticas se completaron exitosamente.
+
+![Ejecución del programa modular en RStudio](./imagenes/04_modularizacion.png)
+
+*Figura 4. Ejecución de un programa modular mediante
+funciones reutilizables en R. Fuente: elaboración propia.*
+
+### 5.6. Código fuente
+
+El código desarrollado durante este capítulo se encuentra
+disponible en los siguientes enlaces:
+
+- [Programa principal: 04_modularizacion.R](./scripts/04_modularizacion.R)
+- [Funciones auxiliares: funciones_notas.R](./scripts/funciones_notas.R)
+
+### Referencias del capítulo
+
+R Core Team. *Function Definition*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/function.html
+
+R Core Team. *Weighted Arithmetic Mean*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/stats/html/weighted.mean.html
+
+R Core Team. *Read R Code from a File, a Connection or Expressions*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/source.html
+
+R Core Team. *Double Colon and Triple Colon Operators*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/ns-dblcolon.html

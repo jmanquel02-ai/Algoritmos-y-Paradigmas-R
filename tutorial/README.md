@@ -744,3 +744,233 @@ disponible en el siguiente enlace:
 R Core Team. *An Introduction to R*.
 
 https://cran.r-project.org/doc/manuals/r-release/R-intro.html
+
+
+---
+
+## 4. Control de flujo
+
+Las estructuras de control permiten modificar el orden de
+ejecución de las instrucciones de un programa mediante
+condiciones e iteraciones.
+
+### 4.1. Estructuras condicionales
+
+R permite tomar decisiones mediante las instrucciones
+`if`, `else if` y `else`.
+
+En el siguiente ejemplo se clasifica la calificación
+de un estudiante según su rendimiento académico.
+
+```r
+nota <- 5.5
+
+if (nota >= 6.0) {
+  print("Rendimiento destacado")
+} else if (nota >= 4.0) {
+  print("Aprobado")
+} else {
+  print("Reprobado")
+}
+```
+
+Resultado esperado:
+
+```text
+[1] "Aprobado"
+```
+
+La estructura evalúa las condiciones en orden y ejecuta
+el primer bloque cuya condición resulte verdadera.
+
+### 4.2. Condicionales vectorizados
+
+La función `ifelse()` permite evaluar condiciones sobre
+múltiples elementos de un vector.
+
+```r
+notas <- c(5.5, 3.2, 6.1, 4.0, 2.8)
+
+resultado <- ifelse(notas >= 4.0, "Aprobado", "Reprobado")
+
+print(resultado)
+```
+
+Resultado esperado:
+
+```text
+[1] "Aprobado" "Reprobado" "Aprobado" "Aprobado" "Reprobado"
+```
+
+A diferencia de `if`, que requiere una única condición
+lógica, `ifelse()` permite evaluar cada elemento de
+un vector y generar un resultado correspondiente.
+
+### 4.3. Estructuras iterativas
+
+Las estructuras iterativas permiten repetir un conjunto
+de instrucciones.
+
+| Estructura | Funcionamiento |
+|---|---|
+| `for` | Recorre los elementos de una secuencia. |
+| `while` | Repite instrucciones mientras se cumpla una condición. |
+| `repeat` | Repite instrucciones hasta que se interrumpe explícitamente. |
+
+#### Ciclo for
+
+```r
+notas <- c(5.5, 3.2, 6.1, 4.0, 2.8)
+
+for (nota in notas) {
+  print(nota)
+}
+```
+
+El ciclo recorre cada elemento del vector y muestra
+su contenido en la consola.
+
+#### Ciclo while
+
+```r
+contador <- 1
+
+while (contador <= 5) {
+  print(contador)
+  contador <- contador + 1
+}
+```
+
+El ciclo se ejecuta mientras el contador sea menor
+o igual a cinco.
+
+#### Ciclo repeat
+
+```r
+contador <- 1
+
+repeat {
+  print(contador)
+
+  if (contador == 5) {
+    break
+  }
+
+  contador <- contador + 1
+}
+```
+
+La instrucción `break` permite finalizar el ciclo
+cuando se cumple la condición establecida.
+
+### 4.4. Instrucciones de interrupción
+
+R proporciona mecanismos para modificar la ejecución
+de las estructuras iterativas.
+
+| Instrucción | Función |
+|---|---|
+| `break` | Finaliza el ciclo actual. |
+| `next` | Omite la iteración actual y continúa con la siguiente. |
+
+El siguiente ejemplo permite mostrar únicamente las
+calificaciones aprobatorias.
+
+```r
+for (nota in notas) {
+
+  if (nota < 4.0) {
+    next
+  }
+
+  print(nota)
+}
+```
+
+Resultado esperado:
+
+```text
+[1] 5.5
+[1] 6.1
+[1] 4
+```
+
+### 4.5. Actividad de comprobación
+
+Se requiere desarrollar un programa que permita
+determinar la cantidad de estudiantes aprobados,
+reprobados y el porcentaje de aprobación de un curso.
+
+Para este ejemplo se establece una calificación
+mínima de aprobación de 4.0.
+
+```r
+notas <- c(5.5, 3.2, 6.1, 4.0, 2.8)
+
+aprobados <- 0
+reprobados <- 0
+
+for (nota in notas) {
+
+  if (nota >= 4.0) {
+    aprobados <- aprobados + 1
+  } else {
+    reprobados <- reprobados + 1
+  }
+
+}
+
+porcentaje <- aprobados / length(notas) * 100
+
+print(paste("Aprobados:", aprobados))
+print(paste("Reprobados:", reprobados))
+print(paste("Porcentaje de aprobación:", porcentaje, "%"))
+```
+
+Resultado esperado:
+
+```text
+[1] "Aprobados: 3"
+[1] "Reprobados: 2"
+[1] "Porcentaje de aprobación: 60 %"
+```
+
+#### Alternativa vectorizada
+
+El mismo problema puede resolverse aprovechando
+las operaciones vectorizadas de R.
+
+```r
+aprobados <- sum(notas >= 4.0)
+reprobados <- sum(notas < 4.0)
+porcentaje <- mean(notas >= 4.0) * 100
+```
+
+En las operaciones numéricas anteriores, R convierte
+los valores lógicos `TRUE` y `FALSE` en 1 y 0,
+respectivamente.
+
+Esto permite contar la cantidad de estudiantes
+aprobados y calcular su proporción sin utilizar
+ciclos explícitos.
+
+### 4.6. Evidencia de ejecución
+
+En la siguiente figura se presentan los resultados
+de la ejecución de las estructuras de control y la
+comprobación de la equivalencia entre las soluciones
+iterativa y vectorizada.
+
+![Control de flujo en R](./imagenes/03_control_flujo.png)
+
+*Figura 3. Ejecución de estructuras de control de flujo
+en R. Fuente: elaboración propia.*
+
+### 4.7. Código fuente
+
+[Consultar código fuente: 03_control_flujo.R](./scripts/03_control_flujo.R)
+
+### Referencias del capítulo
+
+- R Core Team. [Control Flow](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Control.html).
+- R Core Team. [Conditional Element Selection](https://stat.ethz.ch/R-manual/R-devel/library/base/html/ifelse.html).

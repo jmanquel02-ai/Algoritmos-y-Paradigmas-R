@@ -3179,3 +3179,578 @@ https://ggplot2.tidyverse.org/reference/geom_abline.html
 ggplot2. *Save a ggplot with sensible defaults*.
 
 https://ggplot2.tidyverse.org/reference/ggsave.html
+
+
+## 9. Manejo de errores
+
+Durante la ejecución de un programa pueden producirse
+situaciones inesperadas, como el ingreso de datos
+incorrectos, valores ausentes, operaciones inválidas
+o problemas de acceso a archivos.
+
+El manejo de errores permite detectar estas situaciones
+y establecer mecanismos de respuesta que eviten
+interrupciones inesperadas del programa.
+
+R dispone de un sistema de condiciones que permite
+generar y gestionar errores, advertencias y mensajes
+informativos.
+
+### 9.1. Tipos de condiciones
+
+Entre los mecanismos disponibles en R se encuentran
+los siguientes:
+
+| Función | Propósito |
+|---|---|
+| `stop()` | Genera un error e interrumpe la evaluación actual. |
+| `warning()` | Genera una advertencia. |
+| `message()` | Emite un mensaje informativo. |
+| `tryCatch()` | Permite capturar y gestionar condiciones. |
+| `conditionMessage()` | Obtiene el mensaje asociado a una condición. |
+| `stopifnot()` | Comprueba el cumplimiento de determinadas condiciones. |
+
+#### Generación de errores
+
+La función `stop()` permite interrumpir una operación
+cuando se detecta una condición inválida.
+
+```r
+nota <- 8.0
+
+if (nota > 7.0) {
+  stop("La calificación supera el máximo permitido.")
+}
+```
+
+Resultado esperado:
+
+```text
+Error: La calificación supera el máximo permitido.
+```
+
+Si el error no es capturado, se interrumpe la ejecución
+actual del script.
+
+#### Generación de advertencias
+
+La función `warning()` permite informar al usuario
+sobre una situación que requiere atención.
+
+```r
+nota <- NA
+
+if (is.na(nota)) {
+  warning("Calificación pendiente.")
+}
+```
+
+Una advertencia, bajo la configuración predeterminada
+de R y en ausencia de un manejador que modifique
+su comportamiento, permite continuar la ejecución.
+
+#### Mensajes informativos
+
+La función `message()` permite comunicar información
+sobre el estado de ejecución del programa.
+
+```r
+message("Procesamiento de calificaciones iniciado.")
+```
+
+Estos mecanismos permiten diferenciar situaciones
+informativas, advertencias y errores.
+
+### 9.2. Validación de datos
+
+La validación consiste en comprobar que los datos
+recibidos cumplen las condiciones necesarias antes
+de realizar una operación.
+
+Para este ejemplo se utilizará una escala de
+calificaciones comprendida entre 1.0 y 7.0,
+con una calificación mínima de aprobación de 4.0.
+
+```r
+NOTA_MINIMA <- 1.0
+NOTA_MAXIMA <- 7.0
+NOTA_APROBACION <- 4.0
+```
+
+R proporciona diferentes funciones que permiten
+comprobar las características de los datos.
+
+| Función | Comprobación |
+|---|---|
+| `is.numeric()` | Determina si un objeto es numérico. |
+| `is.character()` | Determina si un objeto es de tipo carácter. |
+| `is.na()` | Detecta valores ausentes y valores NaN. |
+| `is.finite()` | Comprueba si un valor numérico es finito. |
+| `length()` | Obtiene la cantidad de elementos. |
+
+Por ejemplo, para validar una calificación numérica
+individual y disponible se puede utilizar:
+
+```r
+nota <- 5.25
+
+if (nota < NOTA_MINIMA || nota > NOTA_MAXIMA) {
+  stop("La calificación está fuera del rango permitido.")
+}
+```
+
+El operador `||` representa una disyunción lógica
+de evaluación corta y resulta apropiado para evaluar
+condiciones individuales dentro de una estructura `if`.
+
+### 9.3. Manejo de excepciones mediante tryCatch()
+
+La función `tryCatch()` permite establecer mecanismos
+de respuesta frente a errores y advertencias producidos
+durante la evaluación de una expresión.
+
+Su estructura general es la siguiente:
+
+```r
+tryCatch({
+
+  # Instrucciones que se desean ejecutar
+
+},
+
+error = function(e) {
+
+  # Tratamiento de errores
+
+},
+
+warning = function(w) {
+
+  # Tratamiento de advertencias
+
+},
+
+finally = {
+
+  # Instrucciones finales
+
+})
+```
+
+Cada componente cumple una responsabilidad específica.
+
+| Componente | Descripción |
+|---|---|
+| Expresión principal | Contiene las instrucciones que serán evaluadas. |
+| `error` | Define la respuesta ante un error. |
+| `warning` | Define la respuesta ante una advertencia. |
+| `finally` | Ejecuta instrucciones finales al abandonar la evaluación protegida. |
+
+#### Ejemplo básico
+
+```r
+resultado <- tryCatch({
+
+  stop("Dato incorrecto.")
+
+},
+
+error = function(e) {
+
+  paste("Error detectado:", conditionMessage(e))
+
+})
+
+print(resultado)
+```
+
+Resultado esperado:
+
+```text
+[1] "Error detectado: Dato incorrecto."
+```
+
+En este ejemplo, el error es capturado y transformado
+en un mensaje que puede almacenarse y utilizarse
+posteriormente.
+
+### 9.4. Implementación de una función de validación
+
+Se desarrollará una función que permita evaluar
+calificaciones y gestionar diferentes situaciones
+excepcionales.
+
+La función deberá comprobar que:
+
+- Se reciba una sola calificación.
+- El valor se encuentre disponible.
+- El dato sea numérico.
+- El número sea finito.
+- La calificación pertenezca al intervalo permitido.
+
+```r
+procesar_nota <- function(nota) {
+
+  tryCatch({
+
+    if (length(nota) != 1L) {
+      stop("Se requiere una sola calificación.")
+    }
+
+    if (is.na(nota)) {
+      warning("Calificación pendiente.")
+    }
+
+    if (!is.numeric(nota)) {
+      stop("La calificación debe ser numérica.")
+    }
+
+    if (!is.finite(nota)) {
+      stop("La calificación debe ser finita.")
+    }
+
+    if (nota < NOTA_MINIMA || nota > NOTA_MAXIMA) {
+      stop("La calificación debe estar entre 1.0 y 7.0.")
+    }
+
+    if (nota >= NOTA_APROBACION) {
+      return("Aprobado")
+    } else {
+      return("Reprobado")
+    }
+
+  },
+
+  warning = function(w) {
+    paste("ADVERTENCIA -", conditionMessage(w))
+  },
+
+  error = function(e) {
+    paste("ERROR -", conditionMessage(e))
+  })
+
+}
+```
+
+En esta implementación, cada invocación de la función
+gestiona sus propias condiciones.
+
+Cuando se detecta un error o una advertencia, el manejador
+correspondiente devuelve un mensaje descriptivo y finaliza
+la evaluación protegida de ese registro.
+
+Esto permite continuar posteriormente con el procesamiento
+de los demás estudiantes.
+
+### 9.5. Procesamiento de registros con diferentes tipos de datos
+
+Para comprobar el comportamiento del programa se utilizará
+una lista que contiene calificaciones válidas, valores
+incorrectos y datos ausentes.
+
+```r
+estudiantes <- list(
+  Jonathan = 5.25,
+  Ana = 3.50,
+  Pedro = 8.00,
+  María = "cinco",
+  Sofía = NA,
+  Diego = 4.00
+)
+```
+
+| Estudiante | Calificación | Situación |
+|---|---|---|
+| Jonathan | 5.25 | Calificación válida. |
+| Ana | 3.50 | Calificación válida. |
+| Pedro | 8.00 | Valor fuera del rango permitido. |
+| María | `"cinco"` | Tipo de dato incorrecto. |
+| Sofía | `NA` | Calificación ausente. |
+| Diego | 4.00 | Calificación válida. |
+
+#### Importancia de utilizar listas
+
+En este ejemplo se utiliza una lista debido a que
+permite conservar diferentes tipos de datos dentro
+de una misma colección.
+
+Si se utilizara un vector atómico como el siguiente:
+
+```r
+notas <- c(5.25, 3.50, "cinco", 4.00)
+
+print(notas)
+```
+
+Se obtendría:
+
+```text
+[1] "5.25" "3.5" "cinco" "4"
+```
+
+R realiza una conversión automática de tipos,
+conocida como coerción, para mantener un tipo
+común dentro del vector.
+
+En cambio, una lista permite conservar el tipo
+original de cada elemento.
+
+```r
+notas <- list(5.25, 3.50, "cinco", 4.00)
+```
+
+Esta característica facilita la identificación
+de registros que contienen tipos de datos incorrectos.
+
+#### Procesamiento mediante vapply()
+
+La función `vapply()` permite aplicar una función
+a cada elemento de una colección, especificando
+el tipo y la longitud esperados del resultado.
+
+```r
+resultados <- vapply(
+  estudiantes,
+  procesar_nota,
+  character(1)
+)
+```
+
+En este caso, `character(1)` establece que cada
+evaluación debe devolver una cadena de texto
+de longitud uno.
+
+Posteriormente, se recorren los resultados obtenidos.
+
+```r
+for (nombre in names(resultados)) {
+
+  cat(
+    nombre, "|",
+    estudiantes[[nombre]], "|",
+    resultados[[nombre]], "\n"
+  )
+
+}
+```
+
+Resultado esperado:
+
+```text
+Jonathan | 5.25 | Aprobado
+Ana | 3.5 | Reprobado
+Pedro | 8 | ERROR - La calificación debe estar entre 1.0 y 7.0.
+María | cinco | ERROR - La calificación debe ser numérica.
+Sofía | NA | ADVERTENCIA - Calificación pendiente.
+Diego | 4 | Aprobado
+```
+
+Se observa que el programa continúa procesando
+los registros incluso después de encontrar
+calificaciones incorrectas.
+
+### 9.6. Resumen del procesamiento
+
+Una vez evaluados todos los registros, es posible
+obtener un resumen de los resultados mediante
+operaciones vectorizadas.
+
+#### Cantidad de errores
+
+```r
+cantidad_errores <- sum(
+  startsWith(resultados, "ERROR")
+)
+```
+
+#### Cantidad de advertencias
+
+```r
+cantidad_advertencias <- sum(
+  startsWith(resultados, "ADVERTENCIA")
+)
+```
+
+#### Cantidad de registros válidos
+
+```r
+cantidad_validos <- sum(
+  resultados %in% c("Aprobado", "Reprobado")
+)
+```
+
+La función `startsWith()` permite comprobar si una
+cadena comienza con un texto determinado.
+
+Por otra parte, el operador `%in%` permite verificar
+si un elemento pertenece a un conjunto de valores.
+
+Los resultados obtenidos son los siguientes:
+
+| Indicador | Cantidad |
+|---|---|
+| Registros procesados | 6 |
+| Registros válidos | 3 |
+| Errores detectados | 2 |
+| Advertencias | 1 |
+
+Es importante distinguir entre una calificación
+reprobatoria y un registro inválido.
+
+Una calificación de 3.5 representa un dato válido
+dentro de la escala establecida, aunque el estudiante
+no cumpla el criterio de aprobación.
+
+Asimismo, una calificación ausente debe recibir
+un tratamiento distinto al de una calificación
+reprobatoria.
+
+### 9.7. Actividad de comprobación
+
+Se desea verificar el funcionamiento de un sistema
+de procesamiento de calificaciones que permita
+gestionar registros incorrectos sin interrumpir
+el procesamiento completo.
+
+El programa deberá:
+
+1. Validar los tipos de datos recibidos.
+2. Comprobar los límites de las calificaciones.
+3. Detectar valores ausentes.
+4. Generar errores y advertencias.
+5. Capturar las condiciones mediante `tryCatch()`.
+6. Continuar procesando los registros restantes.
+7. Presentar un resumen de los resultados.
+8. Verificar automáticamente el funcionamiento del programa.
+
+#### Ejecución del programa
+
+Desde la raíz del proyecto de RStudio, ejecutar:
+
+```r
+source("tutorial/scripts/08_manejo_errores.R",
+       encoding = "UTF-8")
+```
+
+#### Verificación automática
+
+```r
+stopifnot(
+  procesar_nota(1.0) == "Reprobado",
+  procesar_nota(4.0) == "Aprobado",
+  procesar_nota(7.0) == "Aprobado",
+  startsWith(procesar_nota(8.0), "ERROR"),
+  startsWith(procesar_nota("cinco"), "ERROR"),
+  startsWith(procesar_nota(NA), "ADVERTENCIA"),
+  cantidad_validos == 3,
+  cantidad_errores == 2,
+  cantidad_advertencias == 1
+)
+```
+
+Estas comprobaciones permiten verificar los límites
+inferior y superior de la escala, el criterio mínimo
+de aprobación, los datos incorrectos y la cantidad
+de registros clasificados.
+
+Resultado esperado:
+
+```text
+RESUMEN DEL PROCESAMIENTO
+
+Registros procesados: 6
+Registros válidos: 3
+Errores detectados: 2
+Advertencias: 1
+
+Todas las comprobaciones fueron exitosas.
+```
+
+#### Actividad complementaria
+
+Después de ejecutar el programa, evaluar los siguientes
+casos adicionales en la consola:
+
+```r
+procesar_nota(-1)
+
+procesar_nota(7.5)
+
+procesar_nota(Inf)
+
+procesar_nota(c(4.0, 5.0))
+
+procesar_nota(3.9)
+```
+
+Responder las siguientes preguntas:
+
+- ¿Cuáles de los valores generan errores?
+- ¿Qué sucede al ingresar dos calificaciones simultáneamente?
+- ¿Por qué una calificación de 3.9 es un registro válido?
+- ¿Qué ocurriría si se eliminara el mecanismo `tryCatch()`?
+- ¿Qué consecuencias tendría reemplazar automáticamente los valores ausentes por cero?
+
+### 9.8. Evidencia de ejecución
+
+En la siguiente figura se presentan los resultados
+obtenidos mediante la ejecución del programa de manejo
+de errores en RStudio.
+
+Se procesaron seis registros académicos, de los cuales
+tres corresponden a calificaciones válidas, dos contienen
+errores y uno presenta una calificación ausente.
+
+El programa detectó correctamente una calificación
+fuera del rango permitido y un valor de tipo carácter
+ingresado en lugar de una calificación numérica.
+
+Asimismo, se generó una advertencia para el registro
+que contenía un valor ausente.
+
+Se observa que el último estudiante fue procesado
+correctamente después de los registros que presentaron
+errores y advertencias, demostrando la continuidad
+del procesamiento.
+
+Finalmente, las nueve comprobaciones automáticas
+se completaron exitosamente.
+
+![Ejecución del manejo de errores en RStudio](./imagenes/08_manejo_errores.png)
+
+*Figura 8. Validación de calificaciones, detección
+de errores y gestión de advertencias mediante
+tryCatch() en R. Fuente: elaboración propia.*
+
+### 9.9. Código fuente
+
+El código desarrollado durante este capítulo se encuentra
+disponible en el siguiente enlace:
+
+[Consultar código fuente: 08_manejo_errores.R](./scripts/08_manejo_errores.R)
+
+### Referencias del capítulo
+
+R Core Team. *Condition Handling and Recovery*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/conditions.html
+
+R Core Team. *Stop Function Execution*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/stop.html
+
+R Core Team. *Warning Messages*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/warning.html
+
+R Core Team. *Apply a Function over a List or Vector*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/lapply.html
+
+R Core Team. *Missing Values*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/NA.html
+
+R Core Team. *Ensure the Truth of R Expressions*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/stopifnot.html

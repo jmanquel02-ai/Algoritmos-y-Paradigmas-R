@@ -12,7 +12,7 @@
 | Código | ICC507-1 |
 | Autor | Jonathan Manquel |
 | Lenguaje seleccionado | R |
-| Versión del lenguaje | Pendiente de verificación |
+| Versión del lenguaje | 4.6.2 |
 | Año académico | 2026 |
 
 ## Descripción del proyecto
@@ -53,8 +53,13 @@ computacionales.
 
 ## Dependencias
 
-Las versiones y dependencias específicas serán documentadas
-durante el desarrollo de las implementaciones.
+Para el [tutorial](./tutorial/) se usaron R 4.6.2 y RStudio 2026.12.0.298.
+El capítulo 8 utiliza `ggplot2` (4.0.5) y el capítulo 10 utiliza
+`testthat` (3.3.2). Si faltan ambos paquetes, se pueden instalar
+desde la consola de R con `install.packages(c("ggplot2", "testthat"))`.
+
+Abre `Algoritmos-y-Paradigmas-R.Rproj` y ejecuta los scripts desde
+la raíz del repositorio para que funcionen las rutas relativas.
 
 ## Instrucciones de ejecución
 

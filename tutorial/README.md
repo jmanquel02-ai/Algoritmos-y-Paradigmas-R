@@ -25,16 +25,16 @@ las características particulares del lenguaje.
 
 ## Contenidos
 
-1. Preparación del entorno.
-2. Primer programa.
-3. Fundamentos.
-4. Control de flujo.
-5. Modularización.
-6. Estructuras de datos.
-7. Paradigmas de programación.
-8. Bibliotecas.
-9. Manejo de errores.
-10. Pruebas y depuración.
+1. [Preparación del entorno](#1-preparación-del-entorno)
+2. [Primer programa](#2-primer-programa)
+3. [Fundamentos del lenguaje R](#3-fundamentos-del-lenguaje-r)
+4. [Control de flujo](#4-control-de-flujo)
+5. [Modularización](#5-modularización)
+6. [Estructuras de datos](#6-estructuras-de-datos)
+7. [Paradigmas de programación](#7-paradigmas-de-programación)
+8. [Bibliotecas y paquetes](#8-bibliotecas-y-paquetes)
+9. [Manejo de errores](#9-manejo-de-errores)
+10. [Pruebas y depuración](#10-pruebas-y-depuración)
 
 ---
 
@@ -4349,6 +4349,30 @@ de continuar la ejecución.
 de una inconsistencia entre calificaciones y ponderaciones
 mediante el depurador de RStudio. Fuente: elaboración propia.*
 
+#### Diagnóstico y corrección del error
+
+Una vez reanudada la ejecución, la función `stopifnot()`
+detectó que los vectores de calificaciones y ponderaciones
+poseían diferentes longitudes.
+
+Mediante `traceback()` se identificó la secuencia de
+llamadas que originó el error, incluyendo la ubicación
+de la validación dentro del archivo `funciones_notas.R`.
+
+Posteriormente, se corrigieron las ponderaciones utilizando
+los valores 30, 30 y 40, obteniendo un promedio ponderado
+de 5,25.
+
+Este procedimiento permitió comprobar que las validaciones
+implementadas funcionan correctamente y que el problema
+se encontraba en los datos de entrada.
+
+![Diagnóstico y corrección del error](./imagenes/11_diagnostico.png)
+
+*Figura 11. Diagnóstico mediante traceback() y ejecución
+correcta de la función después de corregir los datos
+de entrada. Fuente: elaboración propia.*
+
 ### 10.12. Código fuente
 
 Los archivos utilizados durante este capítulo se encuentran
@@ -4401,27 +4425,29 @@ testthat. *Expectations for errors, warnings and messages*.
 
 https://testthat.r-lib.org/reference/expect_error.html
 
+---
 
-#### Diagnóstico y corrección del error
+## Conclusión
 
-Una vez reanudada la ejecución, la función `stopifnot()`
-detectó que los vectores de calificaciones y ponderaciones
-poseían diferentes longitudes.
+A lo largo del tutorial trabajamos con un mismo problema desde
+distintas perspectivas. Primero calculamos el promedio de un
+estudiante. Después organizamos las notas de un curso, contamos
+los aprobados y representamos los resultados en un gráfico.
 
-Mediante `traceback()` se identificó la secuencia de
-llamadas que originó el error, incluyendo la ubicación
-de la validación dentro del archivo `funciones_notas.R`.
+Una expresión como `sum(promedios >= 4.0)` resume dos operaciones.
+Primero se compara cada promedio con la nota mínima y luego se
+cuentan los valores verdaderos. El ciclo del capítulo 7 permite
+seguir esas decisiones una a una y comprobar que ambos enfoques
+dan el mismo resultado.
 
-Posteriormente, se corrigieron las ponderaciones utilizando
-los valores 30, 30 y 40, obteniendo un promedio ponderado
-de 5,25.
+La sesión de depuración mostró por qué conviene revisar también los
+datos de entrada. Aunque 30 y 70 suman 100, faltaba un peso para
+la tercera nota. Al usar los pesos 30, 30 y 40, el promedio
+volvió a ser 5,25.
 
-Este procedimiento permitió comprobar que las validaciones
-implementadas funcionan correctamente y que el problema
-se encontraba en los datos de entrada.
+Para practicar, vuelve al [capítulo 7](#7-paradigmas-de-programación)
+y cambia el mínimo de 4,0 a 5,0. Antes de ejecutar el código,
+predice quiénes aprobarán. Luego compara tu respuesta con
+`names(promedios)[promedios >= 5.0]`.
 
-![Diagnóstico y corrección del error](./imagenes/11_diagnostico.png)
-
-*Figura 11. Diagnóstico mediante traceback() y ejecución
-correcta de la función después de corregir los datos
-de entrada. Fuente: elaboración propia.*
+[Volver a los contenidos](#contenidos)

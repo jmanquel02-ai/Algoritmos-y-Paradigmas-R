@@ -116,13 +116,25 @@ cat("\nEjecución finalizada correctamente.\n")
 
 
 # 6. Herramientas de depuración
-# Ejecutar individualmente en la consola de RStudio
+# Ejecuta cada instrucción por separado en la consola de RStudio.
+# Copia solo el texto que sigue al signo # de cada instrucción.
 
+# Activar el depurador para la siguiente llamada y provocar el error.
 # debugonce(calcular_promedio)
-# calcular_promedio(c(5, 4.5, 6), c(30, 30, 40))
-
-# Ejemplo de error intencional
 # calcular_promedio(c(5, 4.5, 6), c(30, 70))
 
-# Consultar origen del error
+# En Browse[1]>, comparar las tres notas con los dos pesos.
+# notas
+# pesos
+# length(notas)
+# length(pesos)
+# length(notas) == length(pesos)
+
+# Continuar con la letra c para que se ejecute la validación.
+# c
+
+# Al volver al indicador > tras el error, consultar la pila de llamadas.
 # traceback()
+
+# Repetir con un peso por nota. El resultado esperado es 5.25.
+# calcular_promedio(c(5, 4.5, 6), c(30, 30, 40))

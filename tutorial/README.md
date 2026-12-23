@@ -3754,3 +3754,674 @@ https://stat.ethz.ch/R-manual/R-devel/library/base/html/NA.html
 R Core Team. *Ensure the Truth of R Expressions*.
 
 https://stat.ethz.ch/R-manual/R-devel/library/base/html/stopifnot.html
+
+
+## 10. Pruebas y depuración
+
+Las pruebas de software permiten comprobar que un programa
+cumple con los requerimientos establecidos y produce
+los resultados esperados.
+
+Por otra parte, la depuración permite identificar,
+analizar y corregir errores presentes en el código
+mediante la inspección de variables y el seguimiento
+de la ejecución del programa.
+
+R proporciona herramientas incorporadas y paquetes
+especializados para realizar ambas actividades.
+
+En este capítulo se reutilizarán las funciones desarrolladas
+en el capítulo 5 para comprobar su funcionamiento mediante
+pruebas automatizadas y herramientas de diagnóstico.
+
+### 10.1. Herramientas de pruebas y depuración
+
+Entre las principales herramientas disponibles en R
+se encuentran las siguientes:
+
+| Herramienta | Propósito |
+|---|---|
+| `stopifnot()` | Verificar el cumplimiento de condiciones. |
+| `testthat` | Desarrollar y ejecutar pruebas unitarias. |
+| `debug()` | Activar la depuración de una función. |
+| `debugonce()` | Depurar una función durante su próxima ejecución. |
+| `browser()` | Pausar la ejecución e inspeccionar variables. |
+| `traceback()` | Consultar la secuencia de llamadas que produjo un error. |
+| `undebug()` | Desactivar la depuración de una función. |
+
+La utilización de estas herramientas facilita
+la detección de errores y contribuye a mejorar
+la calidad y mantenibilidad del software.
+
+### 10.2. Comprobaciones mediante stopifnot()
+
+Durante los capítulos anteriores se ha utilizado
+la función `stopifnot()` para verificar automáticamente
+los resultados obtenidos.
+
+Esta función evalúa una o varias condiciones lógicas
+y detiene la ejecución cuando alguna de ellas
+no se cumple.
+
+Por ejemplo:
+
+```r
+resultado <- 5 + 5
+
+stopifnot(resultado == 10)
+```
+
+Si la condición se cumple, el programa continúa
+su ejecución normalmente.
+
+En cambio, la siguiente instrucción genera un error:
+
+```r
+stopifnot(resultado == 15)
+```
+
+#### Aplicación sobre el promedio ponderado
+
+Para comprobar las funciones desarrolladas en el
+capítulo 5, primero se carga el archivo correspondiente.
+
+```r
+source("tutorial/scripts/funciones_notas.R",
+       encoding = "UTF-8")
+```
+
+Posteriormente, se definen los datos de entrada.
+
+```r
+notas <- c(5.0, 4.5, 6.0)
+
+pesos <- c(30, 30, 40)
+
+promedio <- calcular_promedio(notas, pesos)
+```
+
+Se realizan las siguientes comprobaciones:
+
+```r
+stopifnot(
+  is.numeric(promedio),
+  isTRUE(all.equal(promedio, 5.25)),
+  determinar_estado(promedio) == "Aprobado"
+)
+```
+
+| Comprobación | Resultado esperado |
+|---|---|
+| Tipo de dato del promedio | Numérico |
+| Promedio ponderado | 5.25 |
+| Condición académica | Aprobado |
+
+La combinación de `isTRUE()` y `all.equal()` permite
+comparar resultados numéricos considerando pequeñas
+diferencias asociadas a la representación de números
+en punto flotante.
+
+### 10.3. Introducción a las pruebas unitarias
+
+Las pruebas unitarias permiten comprobar el comportamiento
+de componentes individuales de un programa, como funciones
+o métodos, utilizando entradas y resultados esperados
+previamente definidos.
+
+Estas pruebas permiten detectar errores durante el
+desarrollo y comprobar que las modificaciones realizadas
+en el código mantienen el comportamiento esperado.
+
+En R, uno de los paquetes utilizados para desarrollar
+pruebas unitarias es `testthat`.
+
+#### Instalación del paquete
+
+Desde la consola de RStudio, ejecutar:
+
+```r
+install.packages("testthat")
+```
+
+#### Carga del paquete
+
+```r
+library(testthat)
+```
+
+#### Verificación de la versión
+
+```r
+packageVersion("testthat")
+```
+
+Resultado obtenido en el entorno de desarrollo
+utilizado para este proyecto:
+
+```text
+[1] '3.3.2'
+```
+
+La versión instalada puede variar dependiendo
+del entorno de ejecución.
+
+### 10.4. Funciones principales de testthat
+
+El paquete `testthat` proporciona diferentes funciones
+para comprobar el comportamiento de una implementación.
+
+| Función | Descripción |
+|---|---|
+| `test_that()` | Agrupa comprobaciones relacionadas con un comportamiento. |
+| `expect_equal()` | Comprueba la equivalencia entre dos resultados. |
+| `expect_identical()` | Comprueba la identidad estricta entre dos objetos. |
+| `expect_true()` | Comprueba que una expresión sea verdadera. |
+| `expect_false()` | Comprueba que una expresión sea falsa. |
+| `expect_error()` | Comprueba que una expresión genere un error. |
+| `expect_warning()` | Comprueba que una expresión genere una advertencia. |
+| `expect_length()` | Comprueba la longitud de un objeto. |
+
+La estructura general de una prueba es la siguiente:
+
+```r
+test_that("Descripción del comportamiento", {
+
+  expect_equal(resultado_obtenido, resultado_esperado)
+
+})
+```
+
+Por ejemplo:
+
+```r
+test_that("La suma produce el resultado esperado", {
+
+  expect_equal(2 + 2, 4)
+
+})
+```
+
+Si el resultado obtenido coincide con el esperado,
+la comprobación se considera exitosa.
+
+### 10.5. Pruebas del promedio ponderado
+
+El primer grupo de pruebas tiene como objetivo verificar
+el funcionamiento de la función `calcular_promedio()`.
+
+Se utilizarán las mismas calificaciones de los capítulos
+anteriores, expresando sus ponderaciones de dos maneras.
+
+| Caso | Calificaciones | Ponderaciones | Resultado esperado |
+|---|---|---|---|
+| 1 | 5.0, 4.5, 6.0 | 30, 30, 40 | 5.25 |
+| 2 | 5.0, 4.5, 6.0 | 0.30, 0.30, 0.40 | 5.25 |
+
+#### Implementación
+
+```r
+test_that("El promedio ponderado se calcula correctamente", {
+
+  expect_equal(
+    calcular_promedio(c(5.0, 4.5, 6.0), c(30, 30, 40)),
+    5.25
+  )
+
+  expect_equal(
+    calcular_promedio(c(5.0, 4.5, 6.0), c(0.3, 0.3, 0.4)),
+    5.25
+  )
+
+})
+```
+
+Resultado obtenido:
+
+```text
+Test passed with 2 successes.
+```
+
+Ambas comprobaciones finalizaron correctamente,
+demostrando que la función produce resultados equivalentes
+al utilizar porcentajes enteros o proporciones decimales
+para las ponderaciones evaluadas.
+
+### 10.6. Pruebas de valores límite
+
+El análisis de valores límite es una técnica de diseño
+de pruebas que consiste en evaluar el comportamiento
+de un programa utilizando valores cercanos a los límites
+establecidos en sus requerimientos.
+
+En este ejemplo, la calificación mínima de aprobación
+es 4.0.
+
+Se consideran los siguientes casos:
+
+| Caso | Calificación | Mínimo | Resultado esperado |
+|---|---|---|---|
+| 1 | 3.99 | 4.0 | Reprobado |
+| 2 | 4.00 | 4.0 | Aprobado |
+| 3 | 4.01 | 4.0 | Aprobado |
+| 4 | 5.25 | 5.5 | Reprobado |
+
+#### Implementación
+
+```r
+test_that("Se determina correctamente el estado académico", {
+
+  expect_equal(determinar_estado(3.99), "Reprobado")
+
+  expect_equal(determinar_estado(4.00), "Aprobado")
+
+  expect_equal(determinar_estado(4.01), "Aprobado")
+
+  expect_equal(
+    determinar_estado(5.25, minimo = 5.5),
+    "Reprobado"
+  )
+
+})
+```
+
+Resultado obtenido:
+
+```text
+Test passed with 4 successes.
+```
+
+La comprobación correspondiente a la calificación
+4.00 resulta especialmente importante.
+
+Si durante una modificación del programa se reemplazara
+accidentalmente el operador `>=` por `>`, el estudiante
+que posee exactamente la calificación mínima sería
+clasificado incorrectamente.
+
+La prueba permitiría detectar dicha modificación
+del comportamiento esperado.
+
+### 10.7. Pruebas de entradas incorrectas
+
+Las pruebas de software también deben considerar
+situaciones en las que los datos proporcionados
+no cumplen los requerimientos del programa.
+
+Para ello se utiliza la función `expect_error()`,
+que permite comprobar si una expresión genera un error.
+
+Se evaluarán las siguientes situaciones:
+
+| Caso | Situación | Resultado esperado |
+|---|---|---|
+| 1 | Diferente cantidad de notas y ponderaciones. | Error |
+| 2 | Ponderaciones negativas. | Error |
+| 3 | Ponderaciones cuya suma es cero. | Error |
+| 4 | Calificaciones ausentes. | Error |
+
+#### Implementación
+
+```r
+test_that("La función rechaza datos inválidos", {
+
+  expect_error(
+    calcular_promedio(c(5, 4.5, 6), c(30, 70))
+  )
+
+  expect_error(
+    calcular_promedio(c(5, 6), c(-10, 110))
+  )
+
+  expect_error(
+    calcular_promedio(c(5, 6), c(0, 0))
+  )
+
+  expect_error(
+    calcular_promedio(c(5, NA), c(50, 50))
+  )
+
+})
+```
+
+Resultado obtenido:
+
+```text
+Test passed with 4 successes.
+```
+
+En estos casos, la generación de un error corresponde
+al comportamiento esperado de la función.
+
+Por ejemplo, proporcionar tres calificaciones y solamente
+dos ponderaciones debe producir un error, debido a que
+cada calificación requiere una ponderación correspondiente.
+
+La función `expect_error()` permite capturar dicho error
+y considerar exitosa la comprobación.
+
+Cuando se requiere verificar la causa específica del error,
+también es posible establecer condiciones sobre su mensaje
+o su clase.
+
+### 10.8. Ejecución de las pruebas automatizadas
+
+Para ejecutar el conjunto completo de pruebas se debe
+abrir el proyecto en RStudio y ejecutar la siguiente
+instrucción desde la raíz del repositorio:
+
+```r
+source("tutorial/scripts/09_pruebas_depuracion.R",
+       encoding = "UTF-8")
+```
+
+El script carga las funciones desarrolladas anteriormente,
+ejecuta las comprobaciones básicas y posteriormente
+realiza los tres grupos de pruebas unitarias.
+
+Los resultados obtenidos fueron los siguientes:
+
+| Grupo de comprobaciones | Cantidad | Exitosas |
+|---|---|---|
+| Comprobaciones básicas mediante stopifnot() | 3 | 3 |
+| Promedio ponderado | 2 | 2 |
+| Condiciones de aprobación | 4 | 4 |
+| Entradas incorrectas | 4 | 4 |
+| **Total** | **13** | **13** |
+
+Resultado obtenido en la consola:
+
+```text
+RESUMEN DE PRUEBAS
+
+Comprobaciones básicas superadas: 3
+Grupos de pruebas unitarias: 3
+Comprobaciones con testthat: 10
+
+Ejecución finalizada correctamente.
+```
+
+En total se ejecutaron tres comprobaciones básicas
+mediante `stopifnot()` y diez expectativas distribuidas
+en tres grupos de pruebas mediante `testthat`.
+
+Todas las comprobaciones realizadas finalizaron
+exitosamente.
+
+Estos resultados permiten verificar el comportamiento
+de las funciones para los casos evaluados, aunque no
+garantizan la ausencia de errores frente a todas
+las entradas posibles.
+
+### 10.9. Evidencia de ejecución de las pruebas
+
+En la siguiente figura se presentan los resultados
+obtenidos mediante la ejecución de las pruebas
+automatizadas en RStudio.
+
+Se observa la utilización del paquete `testthat`
+en su versión 3.3.2 y la ejecución de los tres
+grupos de pruebas correspondientes al cálculo
+del promedio ponderado, las condiciones de aprobación
+y la validación de entradas incorrectas.
+
+Los mensajes generados por el paquete confirman
+que las diez expectativas finalizaron correctamente.
+
+Asimismo, se verificó el cumplimiento de las tres
+condiciones básicas establecidas mediante `stopifnot()`.
+
+![Ejecución de pruebas unitarias en RStudio](./imagenes/09_pruebas_depuracion.png)
+
+*Figura 9. Ejecución de pruebas automatizadas mediante
+stopifnot() y el paquete testthat en RStudio.
+Fuente: elaboración propia.*
+
+
+### 10.10. Depuración y diagnóstico de errores
+
+La depuración es el proceso mediante el cual se identifican,
+analizan y corrigen errores presentes en un programa.
+
+R proporciona herramientas que permiten detener temporalmente
+la ejecución de una función, inspeccionar sus variables internas
+y analizar el origen de un problema.
+
+Entre las principales herramientas se encuentran las siguientes.
+
+| Función | Descripción |
+|---|---|
+| `debug()` | Activa la depuración de una función. |
+| `debugonce()` | Activa la depuración únicamente para la siguiente llamada. |
+| `undebug()` | Desactiva la depuración de una función. |
+| `browser()` | Permite establecer una pausa dentro del código. |
+| `traceback()` | Muestra la secuencia de llamadas asociada al último error no capturado. |
+
+#### Ejemplo práctico de depuración
+
+Para esta demostración se reutilizará la función
+`calcular_promedio()`, desarrollada en el capítulo 5.
+
+Primero se carga el archivo que contiene las funciones.
+
+```r
+source("tutorial/scripts/funciones_notas.R", encoding = "UTF-8")
+```
+
+Posteriormente, se activa el depurador.
+
+```r
+debugonce(calcular_promedio)
+```
+
+A continuación, se realiza una llamada con datos
+intencionalmente incorrectos.
+
+```r
+calcular_promedio(c(5, 4.5, 6), c(30, 70))
+```
+
+El problema consiste en proporcionar tres calificaciones
+y solamente dos ponderaciones.
+
+Al ejecutar la función, RStudio detiene temporalmente
+la ejecución y permite inspeccionar las variables locales.
+
+En la consola aparece el indicador `Browse[1]>`,
+que permite interactuar con el entorno de depuración.
+
+#### Inspección de variables
+
+Durante la depuración se ejecutan las siguientes instrucciones.
+
+```r
+notas
+pesos
+length(notas)
+length(pesos)
+length(notas) == length(pesos)
+```
+
+Resultados obtenidos:
+
+```text
+[1] 5.0 4.5 6.0
+
+[1] 30 70
+
+[1] 3
+
+[1] 2
+
+[1] FALSE
+```
+
+La comparación permite identificar que ambos vectores
+poseen diferentes cantidades de elementos.
+
+Aunque las ponderaciones suman el 100 %, cada calificación
+debe tener una ponderación correspondiente.
+
+La función valida esta condición mediante la siguiente
+expresión, incluida dentro de `stopifnot()`.
+
+```r
+length(notas) == length(pesos)
+```
+
+Como el resultado es `FALSE`, la validación impide
+que se realice el cálculo con datos incompatibles.
+
+#### Comandos de depuración
+
+Durante una sesión de depuración se pueden utilizar
+los siguientes comandos.
+
+| Comando | Función |
+|---|---|
+| `n` | Avanzar a la siguiente instrucción. |
+| `s` | Ingresar en una llamada a función cuando corresponda. |
+| `c` | Continuar la ejecución. |
+| `Q` | Abandonar la depuración actual. |
+| `where` | Consultar la pila de llamadas activa. |
+
+#### Diagnóstico del error
+
+Para continuar la ejecución se utiliza el comando:
+
+```r
+c
+```
+
+Al evaluarse las condiciones de `stopifnot()`,
+se genera un error debido a la diferencia de longitud
+entre los vectores.
+
+Una vez que la consola recupera su funcionamiento normal,
+se puede consultar el origen del error mediante:
+
+```r
+traceback()
+```
+
+Esta herramienta permite identificar la secuencia de
+llamadas que condujo al error y facilita su diagnóstico.
+
+#### Corrección del problema
+
+Para solucionar el problema se proporciona una ponderación
+por cada calificación.
+
+```r
+calcular_promedio(
+  c(5, 4.5, 6),
+  c(30, 30, 40)
+)
+```
+
+Resultado esperado:
+
+```text
+[1] 5.25
+```
+
+De esta manera, ambos vectores poseen tres elementos
+y la función puede calcular correctamente el promedio
+ponderado.
+
+### 10.11. Evidencia de depuración
+
+En la siguiente figura se presenta una sesión de
+depuración realizada en RStudio mediante la función
+`debugonce()`.
+
+Se observa la ejecución detenida dentro de
+`calcular_promedio()`, las variables locales disponibles
+en el panel Environment y la inspección de los vectores
+de calificaciones y ponderaciones.
+
+La comparación de sus longitudes devuelve `FALSE`,
+lo que permite identificar la causa del problema antes
+de continuar la ejecución.
+
+![Depuración de una función en RStudio](./imagenes/10_depuracion.png)
+
+*Figura 10. Inspección de variables locales y detección
+de una inconsistencia entre calificaciones y ponderaciones
+mediante el depurador de RStudio. Fuente: elaboración propia.*
+
+### 10.12. Código fuente
+
+Los archivos utilizados durante este capítulo se encuentran
+disponibles en los siguientes enlaces.
+
+- [Pruebas y depuración: 09_pruebas_depuracion.R](./scripts/09_pruebas_depuracion.R)
+- [Funciones reutilizables: funciones_notas.R](./scripts/funciones_notas.R)
+
+Para ejecutar las pruebas automatizadas desde la raíz
+del proyecto se utiliza la siguiente instrucción.
+
+```r
+source("tutorial/scripts/09_pruebas_depuracion.R", encoding = "UTF-8")
+```
+
+La demostración de depuración se realiza de forma
+interactiva desde la consola de RStudio.
+
+Las instrucciones que provocan errores intencionales
+se mantienen comentadas en el archivo fuente para evitar
+que interrumpan la ejecución normal de las pruebas.
+
+### Referencias del capítulo
+
+R Core Team. *Ensure the Truth of R Expressions*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/stopifnot.html
+
+R Core Team. *Debug a Function*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/debug.html
+
+R Core Team. *Environment Browser*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/browser.html
+
+R Core Team. *Get and Print Call Stacks*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/traceback.html
+
+testthat. *Unit Testing for R*.
+
+https://testthat.r-lib.org/
+
+testthat. *Create a test*.
+
+https://testthat.r-lib.org/reference/test_that.html
+
+testthat. *Expectations for errors, warnings and messages*.
+
+https://testthat.r-lib.org/reference/expect_error.html
+
+
+#### Diagnóstico y corrección del error
+
+Una vez reanudada la ejecución, la función `stopifnot()`
+detectó que los vectores de calificaciones y ponderaciones
+poseían diferentes longitudes.
+
+Mediante `traceback()` se identificó la secuencia de
+llamadas que originó el error, incluyendo la ubicación
+de la validación dentro del archivo `funciones_notas.R`.
+
+Posteriormente, se corrigieron las ponderaciones utilizando
+los valores 30, 30 y 40, obteniendo un promedio ponderado
+de 5,25.
+
+Este procedimiento permitió comprobar que las validaciones
+implementadas funcionan correctamente y que el problema
+se encontraba en los datos de entrada.
+
+![Diagnóstico y corrección del error](./imagenes/11_diagnostico.png)
+
+*Figura 11. Diagnóstico mediante traceback() y ejecución
+correcta de la función después de corregir los datos
+de entrada. Fuente: elaboración propia.*

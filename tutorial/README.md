@@ -2683,3 +2683,499 @@ https://stat.ethz.ch/R-manual/R-devel/library/base/html/UseMethod.html
 R Core Team. *Print Values*.
 
 https://stat.ethz.ch/R-manual/R-devel/library/base/html/print.html
+
+
+## 8. Bibliotecas y paquetes
+
+Una de las principales características del lenguaje R
+es su ecosistema de paquetes, que permite ampliar las
+funcionalidades disponibles en una instalación estándar.
+
+Un paquete es una colección organizada de funciones,
+documentación, datos y otros recursos que permiten
+resolver problemas específicos.
+
+En R, una biblioteca corresponde al directorio en el
+que se encuentran instalados los paquetes.
+
+En este capítulo se aprenderá a instalar, cargar y
+utilizar una dependencia externa mediante la creación
+de un gráfico de rendimiento académico.
+
+### 8.1. Repositorio de paquetes CRAN
+
+CRAN (*Comprehensive R Archive Network*) es una red
+de servidores que distribuye el lenguaje R,
+su documentación y numerosos paquetes desarrollados
+por la comunidad.
+
+El repositorio se encuentra disponible en:
+
+https://cran.r-project.org/
+
+Algunos paquetes representativos del ecosistema de R
+son los siguientes:
+
+| Paquete | Funcionalidad |
+|---|---|
+| `ggplot2` | Visualización de datos. |
+| `dplyr` | Manipulación y transformación de datos. |
+| `tidyr` | Organización y reestructuración de datos. |
+| `readr` | Lectura de archivos de texto y CSV. |
+| `shiny` | Desarrollo de aplicaciones web interactivas. |
+| `testthat` | Automatización de pruebas de software. |
+
+Para este capítulo se utilizará el paquete `ggplot2`.
+
+### 8.2. Instalación de paquetes
+
+La función `install.packages()` permite descargar e
+instalar paquetes disponibles en repositorios como CRAN.
+
+Desde la consola de RStudio se deberá ejecutar:
+
+```r
+install.packages("ggplot2")
+```
+
+Durante la instalación, R también descarga las dependencias
+necesarias para el funcionamiento del paquete.
+
+Este procedimiento requiere conexión a Internet cuando
+se realiza desde un repositorio remoto.
+
+Generalmente, la instalación se realiza una sola vez
+para una determinada biblioteca de R, salvo que sea
+necesario actualizar o reinstalar el paquete.
+
+#### Consideraciones para Windows
+
+Durante el proceso de instalación puede aparecer
+una advertencia relacionada con Rtools.
+
+Rtools proporciona herramientas necesarias para
+compilar determinados paquetes desde su código fuente
+en Windows.
+
+Cuando existen versiones binarias precompiladas
+compatibles, normalmente es posible instalarlas
+sin utilizar Rtools.
+
+En caso de requerir explícitamente una versión binaria,
+puede utilizarse la siguiente instrucción:
+
+```r
+install.packages("ggplot2", type = "binary")
+```
+
+### 8.3. Carga y verificación de paquetes
+
+Una vez instalado el paquete, se utiliza la función
+`library()` para cargarlo en la sesión actual.
+
+```r
+library(ggplot2)
+```
+
+Para consultar la versión instalada se utiliza:
+
+```r
+packageVersion("ggplot2")
+```
+
+Resultado obtenido en el entorno utilizado para
+el desarrollo de este proyecto:
+
+```text
+[1] ‘4.0.5’
+```
+
+La versión obtenida puede variar según el entorno
+de ejecución y las actualizaciones disponibles.
+
+Consultar la versión de las dependencias permite
+documentar el entorno de desarrollo y facilita
+la reproducción de los resultados.
+
+#### Comprobación de disponibilidad
+
+Antes de ejecutar un programa que depende de un paquete
+externo, es recomendable comprobar su disponibilidad.
+
+```r
+if (!requireNamespace("ggplot2", quietly = TRUE)) {
+  stop("Instale ggplot2 mediante install.packages('ggplot2')")
+}
+```
+
+La función `requireNamespace()` comprueba si el paquete
+puede cargarse sin necesidad de adjuntarlo al entorno
+de búsqueda.
+
+Si el paquete no está disponible, la función `stop()`
+interrumpe la ejecución y proporciona un mensaje
+que permite identificar el problema.
+
+### 8.4. Introducción a ggplot2
+
+El paquete `ggplot2` permite construir gráficos mediante
+una gramática de gráficos basada en la combinación
+de diferentes componentes y capas.
+
+Entre sus componentes principales se encuentran:
+
+| Función | Descripción |
+|---|---|
+| `ggplot()` | Inicializa el gráfico y establece los datos. |
+| `aes()` | Define la relación entre variables y propiedades visuales. |
+| `geom_col()` | Representa valores mediante barras. |
+| `geom_point()` | Representa observaciones mediante puntos. |
+| `geom_line()` | Representa datos mediante líneas. |
+| `geom_hline()` | Incorpora líneas horizontales de referencia. |
+| `geom_text()` | Agrega etiquetas de texto. |
+| `labs()` | Define títulos y etiquetas. |
+| `theme()` | Personaliza la apariencia del gráfico. |
+| `ggsave()` | Exporta el gráfico a un archivo. |
+
+Una característica de `ggplot2` es la utilización
+del operador `+` para incorporar componentes
+a una visualización.
+
+#### Creación de un conjunto de datos
+
+Se utilizarán las calificaciones finales de los
+estudiantes presentados en los capítulos anteriores.
+
+```r
+curso <- data.frame(
+  nombre = c("Jonathan", "Ana", "Diego"),
+  promedio = c(5.25, 3.50, 4.00)
+)
+```
+
+Para conservar el orden de presentación de los
+estudiantes se transforma la columna de nombres
+en un factor.
+
+```r
+curso$nombre <- factor(
+  curso$nombre,
+  levels = curso$nombre
+)
+```
+
+#### Creación de un gráfico básico
+
+```r
+ggplot(curso, aes(x = nombre, y = promedio)) +
+  geom_col(fill = "#087F6B") +
+  labs(
+    title = "Rendimiento académico del curso",
+    x = "Estudiantes",
+    y = "Promedio ponderado"
+  )
+```
+
+En este ejemplo, el eje horizontal representa
+a los estudiantes y el eje vertical representa
+sus respectivos promedios.
+
+La función `geom_col()` utiliza directamente los
+valores proporcionados para determinar la altura
+de cada barra.
+
+### 8.5. Personalización de gráficos
+
+El paquete `ggplot2` permite representar información
+adicional mediante colores, etiquetas, títulos
+y líneas de referencia.
+
+Para este ejemplo se utilizarán diferentes colores
+según la condición académica de cada estudiante.
+
+| Condición | Color | Código hexadecimal |
+|---|---|---|
+| Aprobado | Verde | `#087F6B` |
+| Reprobado | Rojo | `#C2413B` |
+
+#### Clasificación de los estudiantes
+
+```r
+datos <- curso
+
+minimo <- 4.0
+
+datos$estado <- ifelse(
+  datos$promedio >= minimo,
+  "Aprobado",
+  "Reprobado"
+)
+```
+
+Se reutiliza la función vectorizada `ifelse()`
+para determinar la condición de aprobación
+de cada estudiante.
+
+#### Creación de etiquetas
+
+```r
+datos$etiqueta <- paste(
+  sprintf("%.2f", datos$promedio),
+  datos$estado,
+  sep = "\n"
+)
+```
+
+La función `sprintf()` permite presentar los promedios
+con dos decimales, mientras que `paste()` combina
+la calificación y la condición académica.
+
+#### Construcción del gráfico personalizado
+
+```r
+grafico <- ggplot(
+  datos,
+  aes(x = nombre, y = promedio, fill = estado)
+) +
+
+  geom_hline(
+    yintercept = minimo,
+    linetype = "dashed",
+    color = "#475569",
+    linewidth = 0.9
+  ) +
+
+  geom_col(width = 0.58) +
+
+  geom_text(
+    aes(
+      y = promedio / 2,
+      label = etiqueta
+    ),
+    color = "white",
+    fontface = "bold",
+    size = 4.5
+  ) +
+
+  scale_fill_manual(
+    values = c(
+      "Aprobado" = "#087F6B",
+      "Reprobado" = "#C2413B"
+    )
+  ) +
+
+  scale_y_continuous(
+    limits = c(0, 7),
+    breaks = 0:7
+  ) +
+
+  labs(
+    title = "Rendimiento académico del curso",
+    subtitle = "Calificación mínima de aprobación: 4.0",
+    x = "Estudiantes",
+    y = "Promedio ponderado"
+  ) +
+
+  theme_minimal() +
+
+  theme(
+    legend.position = "none"
+  )
+
+print(grafico)
+```
+
+La línea horizontal discontinua representa
+la calificación mínima de aprobación.
+
+El color y las etiquetas permiten identificar
+la situación académica de cada estudiante,
+mientras que la altura de las barras representa
+su promedio ponderado.
+
+En el código fuente completo, estas instrucciones
+se encapsulan en una función denominada `grafico_curso()`,
+incorporando opciones adicionales de personalización.
+
+### 8.6. Exportación de gráficos
+
+Una visualización generada mediante `ggplot2` puede
+almacenarse en diferentes formatos de archivo,
+entre ellos PNG, JPEG, PDF y SVG.
+
+La función `ggsave()` permite especificar el archivo
+de destino, el gráfico y sus dimensiones.
+
+```r
+ggsave(
+  filename = "tutorial/imagenes/07_bibliotecas.png",
+  plot = grafico,
+  width = 9,
+  height = 5.5,
+  dpi = 300,
+  bg = "white"
+)
+```
+
+Los parámetros utilizados se presentan a continuación.
+
+| Parámetro | Descripción |
+|---|---|
+| `filename` | Ruta y nombre del archivo de destino. |
+| `plot` | Objeto gráfico que se desea exportar. |
+| `width` | Ancho de la imagen en pulgadas por defecto. |
+| `height` | Alto de la imagen en pulgadas por defecto. |
+| `dpi` | Resolución de la imagen en puntos por pulgada. |
+| `bg` | Color de fondo. |
+
+En este ejemplo se genera una imagen PNG con dimensiones
+de 2700 × 1650 píxeles y una resolución de 300 dpi.
+
+La exportación automatizada permite generar nuevamente
+el gráfico cuando se actualizan los datos y facilita
+su incorporación en informes, tutoriales y presentaciones.
+
+### 8.7. Actividad de comprobación
+
+Se desea desarrollar un programa que permita visualizar
+el rendimiento académico de un curso mediante
+una biblioteca externa.
+
+El programa deberá:
+
+1. Comprobar la disponibilidad del paquete `ggplot2`.
+2. Cargar el paquete y consultar su versión.
+3. Crear un data frame con las calificaciones.
+4. Determinar la condición académica de cada estudiante.
+5. Generar un gráfico de barras personalizado.
+6. Incorporar una línea de referencia de aprobación.
+7. Exportar el gráfico en formato PNG.
+8. Comprobar los resultados obtenidos.
+
+#### Ejecución del programa
+
+Desde la raíz del proyecto de RStudio, ejecutar:
+
+```r
+source("tutorial/scripts/07_bibliotecas.R",
+       encoding = "UTF-8")
+```
+
+El programa generará automáticamente el gráfico
+en el panel `Plots` de RStudio y almacenará una copia
+en la carpeta de imágenes del tutorial.
+
+#### Verificación de resultados
+
+```r
+stopifnot(
+  nrow(curso) == 3,
+  sum(curso$promedio >= 4.0) == 2,
+  inherits(grafico, "ggplot"),
+  file.exists("tutorial/imagenes/07_bibliotecas.png")
+)
+```
+
+Estas comprobaciones permiten verificar que:
+
+- El conjunto de datos contiene tres estudiantes.
+- Dos estudiantes cumplen el mínimo de aprobación.
+- El objeto generado pertenece a la clase `ggplot`.
+- El archivo de imagen existe en la ubicación indicada.
+
+Resultado obtenido en la consola:
+
+```text
+Versión de ggplot2:
+[1] ‘4.0.5’
+
+Gráfico generado correctamente.
+Imagen exportada correctamente.
+Todas las comprobaciones fueron exitosas.
+```
+
+#### Actividad complementaria
+
+El programa completo incorpora una función que permite
+modificar dinámicamente la calificación mínima
+de aprobación.
+
+Después de ejecutar el script, realizar las siguientes
+instrucciones en la consola:
+
+```r
+print(grafico_curso(4.0))
+
+print(grafico_curso(5.0))
+```
+
+Comparar ambas visualizaciones y responder:
+
+- ¿Qué sucede con la condición académica de Diego?
+- ¿Cuántos estudiantes aprueban con el nuevo criterio?
+- ¿Por qué cambia el color de algunas barras?
+- ¿Por qué se mantiene la altura de las barras?
+- ¿Qué ventajas proporciona parametrizar la generación de gráficos?
+
+### 8.8. Evidencia de ejecución
+
+En la siguiente figura se presenta el gráfico generado
+mediante el paquete `ggplot2`, utilizando los datos
+académicos definidos anteriormente.
+
+Se observa que Jonathan y Diego cumplen con la
+calificación mínima de aprobación, mientras que
+Ana presenta un promedio inferior al establecido.
+
+La línea horizontal discontinua permite identificar
+visualmente el criterio de aprobación, facilitando
+la interpretación de los resultados.
+
+El gráfico fue generado y exportado automáticamente
+mediante la función `ggsave()`.
+
+![Gráfico de rendimiento académico generado con ggplot2](./imagenes/07_bibliotecas.png)
+
+*Figura 7. Visualización del rendimiento académico
+mediante el paquete ggplot2, considerando una
+calificación mínima de aprobación de 4,0.
+Fuente: elaboración propia con datos ficticios.*
+
+### 8.9. Código fuente
+
+El código desarrollado durante este capítulo se encuentra
+disponible en el siguiente enlace:
+
+[Consultar código fuente: 07_bibliotecas.R](./scripts/07_bibliotecas.R)
+
+### Referencias del capítulo
+
+R Core Team. *The Comprehensive R Archive Network*.
+
+https://cran.r-project.org/
+
+R Core Team. *Install Packages from Repositories*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/utils/html/install.packages.html
+
+R Core Team. *Rtools for Windows*.
+
+https://cran.r-project.org/bin/windows/Rtools/
+
+Wickham, H. et al. *ggplot2: Create Elegant Data
+Visualisations Using the Grammar of Graphics*.
+
+https://ggplot2.tidyverse.org/
+
+ggplot2. *Bar charts*.
+
+https://ggplot2.tidyverse.org/reference/geom_bar.html
+
+ggplot2. *Reference lines: horizontal, vertical,
+and diagonal*.
+
+https://ggplot2.tidyverse.org/reference/geom_abline.html
+
+ggplot2. *Save a ggplot with sensible defaults*.
+
+https://ggplot2.tidyverse.org/reference/ggsave.html

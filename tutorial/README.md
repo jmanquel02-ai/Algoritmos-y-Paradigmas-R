@@ -2085,3 +2085,601 @@ https://stat.ethz.ch/R-manual/R-devel/library/base/html/factor.html
 R Core Team. *Form Row and Column Sums and Means*.
 
 https://stat.ethz.ch/R-manual/R-devel/library/base/html/colSums.html
+
+
+## 7. Paradigmas de programación
+
+Un paradigma de programación representa una manera de
+organizar, diseñar y desarrollar soluciones computacionales.
+
+R es un lenguaje multiparadigma que permite combinar
+diferentes enfoques de programación, entre los que destacan
+la programación imperativa, funcional y orientada a objetos.
+
+Además, proporciona mecanismos de vectorización que permiten
+realizar operaciones sobre colecciones completas de datos.
+
+En este capítulo se resolverá un mismo problema utilizando
+diferentes enfoques, con el propósito de identificar
+sus características y diferencias.
+
+### 7.1. Planteamiento del problema
+
+Se dispone de las calificaciones finales de tres estudiantes
+universitarios.
+
+| Estudiante | Promedio |
+|---|---|
+| Jonathan | 5.25 |
+| Ana | 3.50 |
+| Diego | 4.00 |
+
+Se desea determinar la cantidad de estudiantes aprobados,
+considerando una calificación mínima de 4.0.
+
+Para ello se utilizará un vector nombrado que permitirá
+asociar cada calificación con su respectivo estudiante.
+
+```r
+promedios <- c(
+  Jonathan = 5.25,
+  Ana = 3.50,
+  Diego = 4.00
+)
+
+NOTA_APROBACION <- 4.0
+```
+
+### 7.2. Programación imperativa
+
+La programación imperativa consiste en especificar
+una secuencia de instrucciones que modifican el estado
+del programa hasta obtener un resultado.
+
+Este paradigma utiliza variables, asignaciones,
+estructuras condicionales y ciclos.
+
+#### Implementación
+
+```r
+total_imperativo <- 0
+
+for (nota in promedios) {
+  if (nota >= NOTA_APROBACION) {
+    total_imperativo <- total_imperativo + 1
+  }
+}
+
+cat("Estudiantes aprobados:", total_imperativo, "\n")
+```
+
+Resultado esperado:
+
+```text
+Estudiantes aprobados: 2
+```
+
+El algoritmo realiza las siguientes operaciones:
+
+1. Inicializa un contador en cero.
+2. Recorre las calificaciones mediante un ciclo `for`.
+3. Comprueba si cada calificación cumple el mínimo establecido.
+4. Incrementa el contador cuando se cumple la condición.
+5. Muestra el resultado obtenido.
+
+En esta implementación, el valor del contador cambia
+durante la ejecución del algoritmo.
+
+### 7.3. Programación vectorizada
+
+La vectorización es una técnica de programación
+especialmente característica de R que permite realizar
+operaciones sobre vectores completos mediante una
+misma expresión.
+
+El problema anterior puede resolverse utilizando
+operaciones relacionales y la función `sum()`.
+
+```r
+total_vectorizado <- sum(promedios >= NOTA_APROBACION)
+
+cat("Estudiantes aprobados:", total_vectorizado, "\n")
+```
+
+Resultado esperado:
+
+```text
+Estudiantes aprobados: 2
+```
+
+La expresión relacional genera un vector lógico.
+
+```r
+promedios >= NOTA_APROBACION
+```
+
+Resultado esperado:
+
+```text
+Jonathan      Ana    Diego
+    TRUE    FALSE     TRUE
+```
+
+Posteriormente, la función `sum()` interpreta los valores
+lógicos como valores numéricos.
+
+```text
+TRUE + FALSE + TRUE
+
+1 + 0 + 1 = 2
+```
+
+Esta implementación permite expresar la operación
+de forma compacta, evitando escribir explícitamente
+un ciclo y un contador.
+
+La vectorización puede mejorar el rendimiento al utilizar
+operaciones internas optimizadas, aunque su desempeño
+depende de la operación y de los datos utilizados.
+
+### 7.4. Programación funcional
+
+La programación funcional se basa en la construcción
+y composición de funciones para transformar y procesar datos.
+
+En R, las funciones son objetos de primera clase.
+Esto significa que pueden almacenarse en variables,
+recibirse como argumentos y devolverse como resultado
+de otras funciones.
+
+Entre las funciones de orden superior disponibles
+en R se encuentran las siguientes:
+
+| Función | Propósito |
+|---|---|
+| `Filter()` | Selecciona elementos que cumplen una condición. |
+| `Map()` | Aplica una función a los elementos de una colección. |
+| `Reduce()` | Combina sucesivamente los elementos mediante una función. |
+
+Para resolver el problema se utilizarán estas tres
+funciones junto con una clausura.
+
+#### Creación de un criterio de aprobación
+
+```r
+crear_criterio <- function(minimo) {
+  force(minimo)
+
+  function(nota) {
+    nota >= minimo
+  }
+}
+
+aprueba_4 <- crear_criterio(4.0)
+```
+
+La función `crear_criterio()` devuelve una nueva
+función que permite evaluar una calificación según
+el mínimo establecido.
+
+#### Selección de elementos mediante Filter()
+
+```r
+aprobados <- Filter(aprueba_4, promedios)
+
+print(aprobados)
+```
+
+Resultado esperado:
+
+```text
+Jonathan    Diego
+    5.25     4.00
+```
+
+La función `Filter()` conserva únicamente las calificaciones
+que cumplen el criterio de aprobación.
+
+#### Transformación de elementos mediante Map()
+
+```r
+indicadores <- Map(
+  function(nota) as.integer(aprueba_4(nota)),
+  promedios
+)
+```
+
+La función `Map()` aplica una función anónima a cada
+calificación y devuelve una lista con los resultados.
+
+En este caso, cada calificación se transforma en un
+indicador numérico.
+
+| Estudiante | Calificación | Indicador |
+|---|---|---|
+| Jonathan | 5.25 | 1 |
+| Ana | 3.50 | 0 |
+| Diego | 4.00 | 1 |
+
+#### Acumulación de resultados mediante Reduce()
+
+```r
+total_funcional <- Reduce(`+`, indicadores, init = 0)
+
+cat("Estudiantes aprobados:", total_funcional, "\n")
+```
+
+Resultado esperado:
+
+```text
+Estudiantes aprobados: 2
+```
+
+La función `Reduce()` combina sucesivamente los elementos
+de la lista utilizando el operador de suma como función.
+
+El argumento `init = 0` establece el valor inicial
+de la acumulación.
+
+El proceso puede representarse de la siguiente manera:
+
+```text
+0 + 1 = 1
+1 + 0 = 1
+1 + 1 = 2
+```
+
+La utilización de funciones de orden superior permite
+separar las operaciones de selección, transformación
+y acumulación de datos.
+
+### 7.5. Clausuras
+
+Una clausura, denominada *closure* en inglés, combina
+una función con el entorno en el que fue definida.
+
+Este mecanismo permite que una función conserve acceso
+a variables de su entorno de creación, incluso después
+de que la función externa haya finalizado su ejecución.
+
+En el ejemplo anterior se definió la siguiente función:
+
+```r
+crear_criterio <- function(minimo) {
+  force(minimo)
+
+  function(nota) {
+    nota >= minimo
+  }
+}
+```
+
+La función `force()` permite evaluar el argumento `minimo`
+durante la creación de la clausura, considerando que R
+utiliza evaluación perezosa de argumentos.
+
+A partir de esta implementación es posible crear
+diferentes criterios de aprobación.
+
+```r
+aprueba_4 <- crear_criterio(4.0)
+
+aprueba_5 <- crear_criterio(5.0)
+```
+
+Ambas funciones poseen el mismo cuerpo, pero conservan
+diferentes valores para el mínimo de aprobación.
+
+```r
+cat("Nota 4.0 con mínimo 4.0:", aprueba_4(4.0), "\n")
+
+cat("Nota 4.0 con mínimo 5.0:", aprueba_5(4.0), "\n")
+```
+
+Resultado esperado:
+
+```text
+Nota 4.0 con mínimo 4.0: TRUE
+Nota 4.0 con mínimo 5.0: FALSE
+```
+
+| Función | Calificación | Mínimo | Resultado |
+|---|---|---|---|
+| `aprueba_4()` | 4.0 | 4.0 | TRUE |
+| `aprueba_5()` | 4.0 | 5.0 | FALSE |
+
+Las clausuras facilitan la creación de funciones
+especializadas y reutilizables a partir de una misma
+implementación.
+
+### 7.6. Programación orientada a objetos
+
+La programación orientada a objetos permite organizar
+información y comportamientos mediante objetos,
+clases y métodos.
+
+R dispone de diferentes sistemas de orientación
+a objetos, entre los cuales se encuentran S3, S4 y R6.
+
+En este capítulo se utilizará S3 debido a su sencillez
+y a su integración con las funciones estándar del lenguaje.
+
+#### Creación de un objeto
+
+Se implementará una función que construya un objeto
+encargado de almacenar el resumen académico del curso.
+
+```r
+crear_resumen <- function(notas, criterio) {
+
+  seleccionados <- Filter(criterio, notas)
+
+  structure(
+    list(
+      total = length(notas),
+      aprobados = names(seleccionados),
+      cantidad = length(seleccionados)
+    ),
+    class = "resumen_curso"
+  )
+}
+```
+
+La función `structure()` permite crear un objeto
+y asignarle atributos, entre ellos su clase.
+
+El objeto construido contiene los siguientes componentes:
+
+| Componente | Descripción |
+|---|---|
+| `total` | Cantidad total de estudiantes. |
+| `aprobados` | Nombres de los estudiantes aprobados. |
+| `cantidad` | Cantidad de estudiantes aprobados. |
+
+Para crear una instancia se utiliza:
+
+```r
+resumen <- crear_resumen(promedios, aprueba_4)
+```
+
+Es posible consultar su clase mediante `class()`.
+
+```r
+print(class(resumen))
+```
+
+Resultado esperado:
+
+```text
+[1] "resumen_curso"
+```
+
+#### Definición de métodos
+
+El sistema S3 permite definir métodos siguiendo
+la convención de nombres `funcion.clase`.
+
+En este ejemplo se implementará un método personalizado
+para la función genérica `print()`.
+
+```r
+print.resumen_curso <- function(x, ...) {
+
+  cat("Resumen académico\n")
+  cat("Total de estudiantes:", x$total, "\n")
+  cat("Cantidad de aprobados:", x$cantidad, "\n")
+
+  cat("Estudiantes aprobados:",
+      paste(x$aprobados, collapse = ", "), "\n")
+
+  invisible(x)
+}
+```
+
+En esta implementación:
+
+- `x` representa el objeto recibido.
+- `...` permite recibir argumentos adicionales.
+- `paste()` combina los nombres de los estudiantes.
+- `invisible()` devuelve el objeto sin imprimirlo nuevamente de forma automática.
+
+#### Despacho de métodos y polimorfismo
+
+Para utilizar el método definido anteriormente
+se ejecuta la siguiente instrucción:
+
+```r
+print(resumen)
+```
+
+Resultado esperado:
+
+```text
+Resumen académico
+Total de estudiantes: 3
+Cantidad de aprobados: 2
+Estudiantes aprobados: Jonathan, Diego
+```
+
+Al ejecutar `print(resumen)`, R identifica la clase
+del objeto y selecciona el método correspondiente
+a `print.resumen_curso()`.
+
+Este mecanismo se conoce como despacho de métodos
+y constituye un ejemplo de polimorfismo.
+
+Una misma función genérica puede presentar diferentes
+comportamientos dependiendo de la clase del objeto recibido.
+
+### 7.7. Comparación de los enfoques utilizados
+
+Los enfoques desarrollados permiten observar diferentes
+formas de organizar una solución computacional.
+
+| Enfoque | Característica principal | Mecanismos utilizados |
+|---|---|---|
+| Imperativo | Modificación explícita del estado | `for`, `if`, asignaciones |
+| Vectorizado | Operaciones sobre colecciones completas | `sum()`, operadores relacionales |
+| Funcional | Transformación y composición de funciones | `Filter()`, `Map()`, `Reduce()` y clausuras |
+| Orientado a objetos | Organización de datos y comportamientos | S3, clases y métodos |
+
+Los resultados obtenidos para el conteo de estudiantes
+aprobados fueron los siguientes:
+
+| Implementación | Estudiantes aprobados |
+|---|---|
+| Imperativa | 2 |
+| Vectorizada | 2 |
+| Funcional | 2 |
+
+Las tres implementaciones producen resultados equivalentes
+para los datos evaluados.
+
+En cuanto a su complejidad temporal, las tres soluciones
+requieren procesar una cantidad de elementos proporcional
+al tamaño del vector de entrada, por lo que presentan
+una complejidad temporal lineal O(n).
+
+Sin embargo, pueden existir diferencias en los tiempos
+de ejecución y en el consumo de memoria debido a los
+mecanismos utilizados por cada implementación.
+
+El objetivo de esta actividad es comparar los mecanismos
+de programación y comprobar la equivalencia de los resultados.
+En este experimento no se realizan mediciones de rendimiento.
+
+La orientación a objetos se utiliza para organizar
+y presentar el resumen académico obtenido.
+
+### 7.8. Actividad de comprobación
+
+Se desea comprobar que las diferentes implementaciones
+producen resultados equivalentes y que los mecanismos
+de programación funcional y orientada a objetos
+funcionan correctamente.
+
+Para ello se establecen las siguientes verificaciones:
+
+- Comprobar que existen dos estudiantes aprobados.
+- Verificar la equivalencia entre las tres implementaciones.
+- Comprobar el comportamiento de las clausuras.
+- Verificar la clase del objeto creado.
+- Comprobar la cantidad de aprobados almacenada en el objeto.
+
+```r
+stopifnot(
+  total_imperativo == 2,
+  total_vectorizado == 2,
+  total_funcional == 2,
+  total_imperativo == total_vectorizado,
+  total_vectorizado == total_funcional,
+  aprueba_4(4.0),
+  !aprueba_5(4.0),
+  inherits(resumen, "resumen_curso"),
+  resumen$cantidad == 2
+)
+
+cat("\nTodas las comprobaciones fueron exitosas.\n")
+```
+
+La función `inherits()` permite comprobar si un objeto
+pertenece a una clase determinada o hereda de ella.
+
+#### Ejecución del programa
+
+Desde la raíz del proyecto de RStudio, ejecutar:
+
+```r
+source("tutorial/scripts/06_paradigmas.R",
+       encoding = "UTF-8")
+```
+
+#### Actividad complementaria
+
+Crear un nuevo criterio de aprobación que considere
+una calificación mínima de 5.5.
+
+```r
+aprueba_55 <- crear_criterio(5.5)
+
+Filter(aprueba_55, promedios)
+```
+
+Posteriormente, responder las siguientes preguntas:
+
+- ¿Cuántos estudiantes cumplen el nuevo criterio?
+- ¿Es necesario modificar la función `crear_criterio()`?
+- ¿Qué ventajas proporciona la utilización de clausuras?
+- ¿Cuál de las implementaciones resulta más sencilla de comprender?
+
+Finalmente, ejecutar las siguientes instrucciones:
+
+```r
+print(unclass(resumen))
+
+print(resumen)
+```
+
+Comparar los resultados e identificar cómo influye
+la clase del objeto en su representación en pantalla.
+
+### 7.9. Evidencia de ejecución
+
+En la siguiente figura se presentan los resultados
+obtenidos mediante la ejecución de las implementaciones
+desarrolladas en este capítulo.
+
+Se observa que los enfoques imperativo, vectorizado
+y funcional identifican correctamente a dos estudiantes
+aprobados.
+
+Asimismo, se comprueba que las clausuras permiten
+establecer diferentes criterios de aprobación para
+una misma calificación.
+
+Finalmente, mediante el sistema S3 se construye un
+objeto de clase `resumen_curso`, cuyo método personalizado
+de impresión presenta la información académica del curso.
+
+Todas las comprobaciones automáticas finalizaron
+exitosamente.
+
+![Ejecución de los paradigmas de programación en RStudio](./imagenes/06_paradigmas.png)
+
+*Figura 6. Implementación de programación imperativa,
+vectorización, programación funcional, clausuras y
+orientación a objetos mediante S3 en R.
+Fuente: elaboración propia.*
+
+### 7.10. Código fuente
+
+El código desarrollado durante este capítulo se encuentra
+disponible en el siguiente enlace:
+
+[Consultar código fuente: 06_paradigmas.R](./scripts/06_paradigmas.R)
+
+### Referencias del capítulo
+
+R Core Team. *An Introduction to R*.
+
+https://cran.r-project.org/doc/manuals/r-release/R-intro.html
+
+R Core Team. *R Language Definition*.
+
+https://cran.r-project.org/doc/manuals/r-release/R-lang.html
+
+R Core Team. *Common Higher-Order Functions in Functional Programming Languages*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/funprog.html
+
+R Core Team. *Force Evaluation of an Argument*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/force.html
+
+R Core Team. *Class Methods*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/UseMethod.html
+
+R Core Team. *Print Values*.
+
+https://stat.ethz.ch/R-manual/R-devel/library/base/html/print.html

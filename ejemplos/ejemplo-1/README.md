@@ -114,6 +114,12 @@ la información consultada no permite explicar la causa. Aquí se informa
 el conteo calculado sobre el anuario diario, con el archivo y la regla
 de comparación disponibles para reproducirlo.
 
+## Evidencia de ejecución
+
+![RStudio muestra los 366 registros y los dos conteos de 51 días bajo cero](./ejecucion.png)
+
+*Figura 1. El ciclo y la comparación vectorizada coinciden en 51 días bajo cero. Al incluir los días con mínima de 0 °C, el total sube a 55. Elaboración propia con datos de la Dirección Meteorológica de Chile.*
+
 ## Referencias
 
 - Pacific Climate Impacts Consortium. [Código y documentación de climdex.pcic para R](https://github.com/pacificclimate/climdex.pcic).

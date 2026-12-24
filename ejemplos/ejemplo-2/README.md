@@ -1,0 +1,237 @@
+# Ejemplo 2. ¿El hogar que compra más veces genera más ventas?
+
+Una boleta de supermercado puede incluir muchos productos. Si se cuenta
+cada fila como una compra, una sola visita con diez productos podría
+parecer diez visitas. Para evitarlo, el programa cuenta los identificadores
+de boleta distintos y suma los importes de todas sus líneas.
+
+**Dificultad básica a intermedia.** En el ejemplo 1 recorrimos temperaturas
+con un ciclo. Aquí usamos el mismo tipo de ciclo para recorrer hogares y
+llamar a una función que devuelve una fila de resultados por hogar.
+
+## Uso de R y procedencia de los datos
+
+Brad Boehmke y Steven M. Mortimer publicaron el paquete de R
+[completejourney](https://cran.r-project.org/package=completejourney).
+Su [guía de análisis en R](https://bradleyboehmke.github.io/completejourney/articles/completejourney.html)
+describe las compras de 2.469 hogares durante un año a partir del estudio
+*The Complete Journey* de 84.51°. El programa de este ejemplo es una
+adaptación didáctica propia.
+
+El archivo [compras.csv](./compras.csv) conserva las 343 líneas de los
+hogares con identificadores del 1 al 6 en las semanas 1 a 6 del estudio.
+Se seleccionaron desde la tabla completa de 1.469.307 filas. Para esos
+hogares, las primeras compras aparecen en la semana 2.
+
+| Columna local | Columna original | Significado |
+|---|---|---|
+| `hogar` | `household_id` | Identificador del hogar |
+| `boleta` | `basket_id` | Identificador de la ocasión de compra |
+| `semana` | `week` | Semana del estudio |
+| `venta_usd` | `sales_value` | Importe en dólares que recibe el comercio por esa línea |
+
+Los identificadores se leen como texto. El importe ya corresponde a la
+línea completa y puede diferir de lo que paga el cliente por efecto de
+los cupones. Por eso lo sumamos directamente, sin multiplicarlo por la cantidad.
+
+## Ejecución
+
+Abre el proyecto en RStudio y ejecuta el [programa](./main.R) desde la
+raíz del repositorio. Solo necesitas R base y el CSV incluido.
+
+```r
+source("ejemplos/ejemplo-2/main.R", encoding = "UTF-8")
+```
+
+## Cómo funciona
+
+### 1. Resumir las compras de un hogar
+
+La expresión anterior a la coma selecciona las filas de un hogar. Al
+dejar el espacio posterior vacío, se conservan todas las columnas.
+`unique()` elimina las repeticiones únicamente en la lista de boletas.
+
+```r
+resumir_hogar <- function(datos, id) {
+  filas <- datos[datos$hogar == id, ]
+  boletas <- unique(filas$boleta)
+
+  data.frame(
+    hogar = id,
+    compras = length(boletas),
+    ventas_usd = sum(filas$venta_usd)
+  )
+}
+```
+
+La función recibe una tabla de datos y el identificador de un hogar.
+Posteriormente, devuelve un `data.frame` con el identificador,
+la cantidad de compras realizadas y el importe total de las ventas
+asociadas a dicho hogar.
+
+### 2. Reutilizar la función
+
+El ciclo llama a la función una vez por hogar y `rbind()` agrega cada
+resultado a la tabla.
+
+```r
+resumen <- data.frame()
+
+for (id in sort(unique(compras$hogar))) {
+  resumen <- rbind(resumen, resumir_hogar(compras, id))
+}
+```
+
+La función `unique()` permite obtener los identificadores sin
+repeticiones, mientras que `sort()` los ordena antes de iniciar
+el recorrido.
+
+De esta manera, la misma función puede reutilizarse para procesar
+diferentes hogares sin repetir el código de cálculo.
+
+### 3. Comparar frecuencia y ventas
+
+El programa busca el máximo de cada columna por separado. Si hay un
+empate, conserva todos los identificadores que alcanzan ese máximo.
+
+```r
+frecuentes <- resumen$hogar[resumen$compras == max(resumen$compras)]
+
+mayores <- resumen$hogar[resumen$ventas_usd == max(resumen$ventas_usd)]
+```
+
+La función `max()` obtiene el valor máximo de cada columna.
+Posteriormente, mediante indexación lógica, se identifican los
+hogares que cumplen con dicha condición.
+
+## Resultado de la ejecución
+
+```text
+Compras de supermercado | Semanas 1 a 6
+Líneas de productos: 343
+Boletas distintas: 26
+
+ hogar compras ventas_usd
+     1       4     212.46
+     2       2      80.79
+     3       3     321.65
+     4       3     125.45
+     5       3      45.69
+     6      11     307.19
+
+Ventas totales: 1093.23 USD
+Más compras | Hogar: 6
+Más ventas | Hogar: 3
+Todas las comprobaciones fueron exitosas.
+```
+
+El hogar 6 realizó 11 compras. El hogar 3 realizó solo 3, pero generó
+14,46 USD más en ventas. Una de sus boletas sumó 286,26 USD.
+
+Esta diferencia demuestra que una mayor frecuencia de compra
+no necesariamente implica un mayor importe total de ventas.
+
+La conclusión se limita al grupo de hogares y al período analizado.
+
+## Comprobación en la consola
+
+Después de ejecutar el script, es posible revisar las tres boletas
+del hogar 3 mediante la función `tapply()`, que agrupa las líneas
+por boleta y suma los importes correspondientes.
+
+```r
+hogar_3 <- compras[compras$hogar == "3", ]
+
+tapply(hogar_3$venta_usd, hogar_3$boleta, sum)
+```
+
+Resultado esperado:
+
+```text
+31316983754 31502572815 31769269734
+      16.72       18.67      286.26
+```
+
+Los importes son 16,72, 18,67 y 286,26 USD. Su suma es 321,65 USD.
+
+El script comprueba mediante `stopifnot()` que la cantidad de
+compras y el importe total del hogar 3 coincidan con los valores
+esperados. Asimismo, verifica que el resumen conserve el total
+de boletas y ventas de los datos originales.
+
+## Evidencia de ejecución
+
+La siguiente figura muestra la ejecución del programa en RStudio,
+donde se procesaron 343 registros de productos correspondientes
+a 26 boletas de seis hogares diferentes.
+
+Los resultados permiten observar que el hogar 6 presentó la mayor
+frecuencia de compra, mientras que el hogar 3 generó el mayor
+importe total de ventas.
+
+Asimismo, se verificó mediante comprobaciones automáticas que
+la agrupación de los registros conserva la cantidad de boletas
+y el importe total de las ventas originales.
+
+![Ejecución del análisis de consumidores en RStudio](./ejecucion.png)
+
+*Figura 2. Análisis del comportamiento de consumidores mediante
+funciones y estructuras de datos en R. Fuente: elaboración propia
+con datos del estudio The Complete Journey de 84.51°.*
+
+## Reproducibilidad de los datos
+
+<details>
+<summary>Cómo reproducir la selección de datos (opcional)</summary>
+
+Se utilizó la [versión archivada en el repositorio del paquete](https://github.com/bradleyboehmke/completejourney/blob/5b5d06192b9856edd04e4d405787af2f2e4a1fef/data/transactions.rds).
+
+Este bloque requiere conexión a Internet y descarga la tabla
+completa en un archivo temporal. La comparación se puede ejecutar
+después de `main.R` sin modificar el archivo CSV incluido en el
+repositorio.
+
+```r
+url <- paste0(
+  "https://raw.githubusercontent.com/bradleyboehmke/completejourney/",
+  "5b5d06192b9856edd04e4d405787af2f2e4a1fef/data/transactions.rds"
+)
+
+temporal <- tempfile(fileext = ".rds")
+
+download.file(url, temporal, mode = "wb")
+
+original <- as.data.frame(readRDS(temporal))
+
+elegidas <- original$household_id %in% as.character(1:6) &
+            original$week %in% 1:6
+
+muestra <- original[elegidas, c(
+  "household_id",
+  "basket_id",
+  "week",
+  "sales_value"
+)]
+
+names(muestra) <- c(
+  "hogar",
+  "boleta",
+  "semana",
+  "venta_usd"
+)
+
+rownames(muestra) <- NULL
+
+stopifnot(isTRUE(all.equal(muestra, compras)))
+```
+
+Si la comprobación finaliza sin errores, los registros seleccionados
+coinciden con los datos utilizados en el ejemplo.
+
+</details>
+
+## Referencias
+
+- Boehmke, B. y Mortimer, S. [Complete Journey, guía de análisis en R](https://bradleyboehmke.github.io/completejourney/articles/completejourney.html).
+- [Diccionario de transacciones, identificadores e importes](https://bradleyboehmke.github.io/completejourney/reference/transactions.html).
+- [Documentación del paquete de R en CRAN y procedencia del estudio de 84.51°](https://cran.r-project.org/web/packages/completejourney/readme/README.html).

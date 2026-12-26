@@ -11,6 +11,6 @@ Cada ejemplo se ejecuta desde la raíz del proyecto en RStudio.
 | [3. Inventario forestal de Rucamanque](./ejemplo-3/) | Intermedia | ¿Qué parcela tiene más árboles por hectárea? | Listas, agrupación con lapply() y gráficos |
 | [4. Registros de vuelos](./ejemplo-4/) | Intermedia | ¿Cómo influye el algoritmo al ordenar registros? | Ordenamiento y comparación de tiempos |
 | [5. Demanda eléctrica](./ejemplo-5/) | Intermedia a avanzada | ¿Cómo estimar la demanda a partir de la temperatura? | Modelos estadísticos y predicción |
-| 6. Aguas subterráneas | Avanzada | ¿Qué pozos presentan comportamientos similares? | Aprendizaje no supervisado con K-means |
+| [6. Aguas subterráneas](./ejemplo-6/) | Avanzada | ¿Qué pozos presentan comportamientos similares? | Aprendizaje no supervisado con K-means |
 
-El ejemplo 6 está planificado. Se incorporará el enlace al publicar su implementación.
+Cada carpeta incluye el código en R, los datos, las fuentes y la evidencia de ejecución.

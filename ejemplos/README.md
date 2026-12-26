@@ -10,7 +10,7 @@ Cada ejemplo se ejecuta desde la raíz del proyecto en RStudio.
 | [2. Compras de supermercado](./ejemplo-2/) | Básica a intermedia | ¿El hogar que compra más veces genera más ventas? | Funciones y tablas por grupo |
 | [3. Inventario forestal de Rucamanque](./ejemplo-3/) | Intermedia | ¿Qué parcela tiene más árboles por hectárea? | Listas, agrupación con lapply() y gráficos |
 | [4. Registros de vuelos](./ejemplo-4/) | Intermedia | ¿Cómo influye el algoritmo al ordenar registros? | Ordenamiento y comparación de tiempos |
-| 5. Demanda eléctrica | Intermedia a avanzada | ¿Cómo estimar la demanda a partir de la temperatura? | Modelos estadísticos y predicción |
+| [5. Demanda eléctrica](./ejemplo-5/) | Intermedia a avanzada | ¿Cómo estimar la demanda a partir de la temperatura? | Modelos estadísticos y predicción |
 | 6. Aguas subterráneas | Avanzada | ¿Qué pozos presentan comportamientos similares? | Aprendizaje no supervisado con K-means |
 
-Los ejemplos 5 y 6 están planificados. Los enlaces se incorporarán al publicar cada implementación.
+El ejemplo 6 está planificado. Se incorporará el enlace al publicar su implementación.

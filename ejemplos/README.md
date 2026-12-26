@@ -9,8 +9,8 @@ Cada ejemplo se ejecuta desde la raíz del proyecto en RStudio.
 | [1. Temperaturas en Temuco](./ejemplo-1/) | Básica | ¿Cuántos días tuvieron mínimas bajo cero? | Ciclos, condiciones y vectores |
 | [2. Compras de supermercado](./ejemplo-2/) | Básica a intermedia | ¿El hogar que compra más veces genera más ventas? | Funciones y tablas por grupo |
 | [3. Inventario forestal de Rucamanque](./ejemplo-3/) | Intermedia | ¿Qué parcela tiene más árboles por hectárea? | Listas, agrupación con lapply() y gráficos |
-| 4. Registros de vuelos | Intermedia | ¿Cómo influye el algoritmo al ordenar registros? | Ordenamiento y comparación de tiempos |
+| [4. Registros de vuelos](./ejemplo-4/) | Intermedia | ¿Cómo influye el algoritmo al ordenar registros? | Ordenamiento y comparación de tiempos |
 | 5. Demanda eléctrica | Intermedia a avanzada | ¿Cómo estimar la demanda a partir de la temperatura? | Modelos estadísticos y predicción |
 | 6. Aguas subterráneas | Avanzada | ¿Qué pozos presentan comportamientos similares? | Aprendizaje no supervisado con K-means |
 
-Los ejemplos 4 a 6 están planificados. Los enlaces se incorporarán al publicar cada implementación.
+Los ejemplos 5 y 6 están planificados. Los enlaces se incorporarán al publicar cada implementación.

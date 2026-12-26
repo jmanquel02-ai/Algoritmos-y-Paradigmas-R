@@ -159,6 +159,15 @@ compras y el importe total del hogar 3 coincidan con los valores
 esperados. Asimismo, verifica que el resumen conserve el total
 de boletas y ventas de los datos originales.
 
+## Análisis del lenguaje R
+
+Un `data.frame` permite conservar los identificadores como texto y los
+importes como números. El filtro por hogar selecciona las mismas filas en
+todas las columnas. Así podemos contar boletas distintas y sumar todas
+sus líneas sin perder ventas. Con muchos hogares, agregar cada fila con
+`rbind()` puede copiar la tabla repetidamente. El ejemplo 3 muestra cómo
+reunir los resultados en una sola llamada.
+
 ## Evidencia de ejecución
 
 La siguiente figura muestra la ejecución del programa en RStudio,

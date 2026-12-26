@@ -12,7 +12,7 @@ como **aprendizaje no supervisado**.
 
 ## Uso documentado de R
 
-Andre B. Ritchie y Jeff D. Pepin estudiaron una red de monitoreo de aguas
+Andre B. Ritchie y Jeffrey D. Pepin estudiaron una red de monitoreo de aguas
 subterráneas en la cuenca media del río Grande, Nuevo México, Estados
 Unidos. El [informe del Servicio Geológico de Estados Unidos (USGS)](https://doi.org/10.3133/sir20205007)
 documenta el uso de R para reconocer series de niveles de agua con
@@ -208,6 +208,15 @@ Hunters Ridge Nest 1 tiene una silueta aproximada de −0,1840. Aunque
 comparte oscilaciones con Isleta, su asignación merece una revisión más
 detallada. La similitud de las series por sí sola no identifica las
 causas de los cambios ni permite decidir qué pozos dejar de monitorear.
+
+## Análisis del lenguaje R
+
+La orientación de la matriz determina qué se compara. En `niveles`, las
+71 filas son meses y las 15 columnas son pozos. En cambio, en
+`pca$rotation[, 1:4]` cada fila representa un pozo mediante cuatro cargas.
+Como `dist()` compara filas, al aplicarla a estas cargas obtenemos
+distancias entre pozos. Aplicarla directamente a `niveles` compararía
+meses y respondería otra pregunta.
 
 ## Evidencia de ejecución
 

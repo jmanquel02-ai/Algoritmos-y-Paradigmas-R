@@ -194,7 +194,7 @@ los siguientes tiempos de procesamiento, expresados en milisegundos.
 Los resultados muestran que la función nativa `order()` presentó
 el menor tiempo de ejecución en los tres tamaños evaluados.
 Para los 739 registros, el ordenamiento por inserción tardó
-aproximadamente 1.109 veces más que la función nativa de R.
+aproximadamente 1.109 veces lo que tardó `order()` en esta ejecución.
 
 Esta diferencia permite observar la influencia que tienen tanto
 la elección del algoritmo como su implementación sobre el
@@ -204,6 +204,14 @@ Los tiempos pueden variar según el equipo, la carga del sistema
 y la versión de R. Las mediciones tienen fines ilustrativos y
 no constituyen una demostración de la complejidad teórica
 de los algoritmos.
+
+## Análisis del lenguaje R
+
+En R, un vector de índices permite reordenar todas las columnas de una
+tabla a la vez. Esto conserva el vínculo entre la demora y el vuelo.
+La inserción desplaza índices de uno en uno. Quicksort usa comparaciones
+vectorizadas, pero crea vectores en cada partición. Al comparar ambos
+con `order()` medimos también el costo de esas operaciones en R.
 
 ## Evidencia de ejecución
 

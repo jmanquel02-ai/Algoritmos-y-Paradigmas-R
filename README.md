@@ -63,8 +63,21 @@ la raíz del repositorio para que funcionen las rutas relativas.
 
 ## Instrucciones de ejecución
 
-Cada ejemplo contará con su correspondiente archivo README.md,
-código fuente e instrucciones de ejecución.
+El [índice de los seis ejemplos](./ejemplos/) indica la dificultad y el
+concepto que introduce cada programa. Cada carpeta incluye un README,
+el script, los datos y una captura de la ejecución.
+
+Los ejemplos 1 y 2 usan R base. Para los ejemplos 3 a 6 también se necesita
+`ggplot2`. Si ya lo instalaste para el tutorial, puedes usarlo aquí.
+Desde la raíz del proyecto, ejecuta el primer ejemplo en la consola de R.
+
+```r
+source("ejemplos/ejemplo-1/main.R", encoding = "UTF-8")
+```
+
+Cambia el número de la carpeta para ejecutar otro ejemplo. Los ejemplos
+3 a 6 vuelven a guardar el gráfico en su carpeta con cada ejecución.
+La captura `ejecucion.png` se conserva por separado.
 
 ## Uso de inteligencia artificial
 

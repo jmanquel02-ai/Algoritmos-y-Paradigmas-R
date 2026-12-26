@@ -188,6 +188,15 @@ El programa utiliza `stopifnot()` para comprobar la continuidad de las
 fechas, la separación temporal, la base del índice, el cálculo del MAE,
 los resultados de los tres escenarios y la creación del gráfico.
 
+## Análisis del lenguaje R
+
+La fórmula de `lm()` permite cambiar el modelo añadiendo un término.
+En `I(maxima_c^2)`, la función `I()` indica que se debe calcular el
+cuadrado de la temperatura. El modelo sigue siendo lineal en sus
+coeficientes, aunque dibuje una curva. El resultado tiene clase `lm` y,
+al llamar a `predict()`, R elige el método S3 `predict.lm()` para estimar
+la demanda con los datos de 2014.
+
 ## Evidencia de ejecución
 
 ![Consola de RStudio con los errores de los modelos, las estimaciones y el gráfico de demanda](./ejecucion.png)

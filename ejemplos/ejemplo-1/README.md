@@ -4,6 +4,8 @@ El 28 de junio la estación Maquehue registró una mínima de 0,0 °C.
 ¿Se cuenta ese día? La respuesta cambia el resultado anual y depende
 de un solo carácter en el código.
 
+**Dificultad básica.** Se comparan un ciclo con una condición y una operación sobre un vector.
+
 ## Uso de R en climatología
 
 El Pacific Climate Impacts Consortium desarrolló en R el paquete
@@ -113,6 +115,14 @@ muestra 8 días para 2024 en esta estación. El anuario diario contiene
 la información consultada no permite explicar la causa. Aquí se informa
 el conteo calculado sobre el anuario diario, con el archivo y la regla
 de comparación disponibles para reproducirlo.
+
+## Análisis del lenguaje R
+
+El ciclo mantiene un contador. La expresión `minimas < 0` crea un vector
+lógico con un valor por fecha. Ambas soluciones examinan las 366 mínimas,
+pero el vector ocupa espacio adicional y se puede reutilizar. Por ejemplo,
+`sum(bajo_cero)` cuenta los días y `datos$fecha[bajo_cero]` permite ver
+exactamente cuáles fueron.
 
 ## Evidencia de ejecución
 

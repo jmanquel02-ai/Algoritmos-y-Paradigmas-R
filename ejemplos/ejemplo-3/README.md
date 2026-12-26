@@ -161,6 +161,14 @@ Los cálculos dan 1.360 árboles por hectárea en la parcela 9 y
 parcela y número de árbol sea única y que el resumen conserve los
 343 árboles.
 
+## Análisis del lenguaje R
+
+En R se puede pasar una función como argumento. Aquí `split()` crea una
+lista de tablas y `lapply()` aplica `resumir_parcela` a cada una, aunque
+tengan distinta cantidad de árboles. Después, `do.call(rbind, filas)`
+combina los resúmenes de una sola vez. Si cambia la fórmula de densidad,
+solo hay que modificar la función que procesa una parcela.
+
 ## Evidencia de ejecución
 
 ![Consola de RStudio y gráfico del inventario de Rucamanque](./ejecucion.png)

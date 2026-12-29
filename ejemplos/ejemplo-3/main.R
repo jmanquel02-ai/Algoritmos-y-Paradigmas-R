@@ -51,7 +51,24 @@ stopifnot(
   resumen$arboles_ha[resumen$parcela == 11] == 1190
 )
 
-# 5. Preparar dos paneles, cada uno con su propia escala horizontal.
+# 5. Revisar las alturas de la parcela 9 en una copia de la lista.
+local({
+  revision <- parcelas
+  parcela_9 <- revision[["9"]]
+  con_altura <- !is.na(parcela_9$altura_m)
+  revision[["alturas_9"]] <- parcela_9[con_altura, , drop = FALSE]
+
+  stopifnot(
+    length(revision) == 6,
+    nrow(revision[["alturas_9"]]) == 12,
+    nrow(revision[["9"]]) == 68
+  )
+
+  revision[["alturas_9"]] <- NULL
+  stopifnot(identical(revision, parcelas))
+})
+
+# 6. Preparar dos paneles, cada uno con su propia escala horizontal.
 comparacion <- rbind(
   data.frame(parcela = resumen$parcela, medida = "Árboles contados", valor = resumen$arboles),
   data.frame(parcela = resumen$parcela, medida = "Árboles por hectárea", valor = resumen$arboles_ha)

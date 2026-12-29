@@ -36,8 +36,9 @@ los cupones [\[4\]](#ref-4). Por eso lo sumamos directamente, sin multiplicarlo 
 
 ## Ejecución
 
-Abre el proyecto en RStudio y ejecuta el [programa](./main.R) desde la
-raíz del repositorio. Solo necesitas R base y el CSV incluido.
+Desde la raíz del proyecto en RStudio, ejecuta solo [main.R](./main.R).
+El programa lee el CSV y carga [funciones.R](./funciones.R) automáticamente.
+Solo necesitas R base.
 
 ```r
 source("ejemplos/ejemplo-2/main.R", encoding = "UTF-8")
@@ -45,11 +46,23 @@ source("ejemplos/ejemplo-2/main.R", encoding = "UTF-8")
 
 ## Cómo funciona
 
-### 1. Resumir las compras de un hogar
+### 1. Separar el cálculo de la lectura de datos
 
-La expresión anterior a la coma selecciona las filas de un hogar. Al
-dejar el espacio posterior vacío, se conservan todas las columnas.
-`unique()` elimina las repeticiones únicamente en la lista de boletas.
+[funciones.R](./funciones.R) define `resumir_hogar(datos, id)`. La función
+recibe la tabla y el identificador como argumentos. Así se puede usar con
+otra tabla de compras sin cambiar la ruta del CSV ni ejecutar el programa
+completo.
+
+[main.R](./main.R) lee los datos, carga la función con la siguiente
+instrucción y la usa en el ciclo del paso 2.
+
+```r
+source("ejemplos/ejemplo-2/funciones.R", local = TRUE, encoding = "UTF-8")
+```
+
+Con `local = TRUE`, la función queda disponible en el entorno donde se
+ejecuta `main.R`. El cálculo de cada hogar se define una sola vez en
+`funciones.R`.
 
 ```r
 resumir_hogar <- function(datos, id) {
@@ -64,10 +77,10 @@ resumir_hogar <- function(datos, id) {
 }
 ```
 
-La función recibe una tabla de datos y el identificador de un hogar.
-Posteriormente, devuelve un `data.frame` con el identificador,
-la cantidad de compras realizadas y el importe total de las ventas
-asociadas a dicho hogar.
+En `datos[datos$hogar == id, ]` la condición selecciona las filas del hogar
+y el espacio después de la coma conserva todas las columnas. La función
+cuenta las boletas distintas con `length(unique(...))` y suma todas
+las ventas. Devuelve una fila con el identificador y ambos resultados.
 
 ### 2. Reutilizar la función
 
@@ -85,9 +98,6 @@ for (id in sort(unique(compras$hogar))) {
 La función `unique()` permite obtener los identificadores sin
 repeticiones, mientras que `sort()` los ordena antes de iniciar
 el recorrido.
-
-De esta manera, la misma función puede reutilizarse para procesar
-diferentes hogares sin repetir el código de cálculo.
 
 ### 3. Comparar frecuencia y ventas
 
@@ -135,9 +145,15 @@ La conclusión se limita al grupo de hogares y al período analizado.
 
 ## Comprobación en la consola
 
-Después de ejecutar el script, es posible revisar las tres boletas
-del hogar 3 mediante la función `tapply()`, que agrupa las líneas
-por boleta y suma los importes correspondientes.
+Después de ejecutar `main.R`, llama a la función para un solo hogar.
+El resultado debe ser una fila con 3 compras y 321,65 USD en ventas.
+
+```r
+resumir_hogar(compras, "3")
+```
+
+Para contrastar ese total, agrupa las líneas por boleta con `tapply()`
+y suma los importes de cada grupo.
 
 ```r
 hogar_3 <- compras[compras$hogar == "3", ]

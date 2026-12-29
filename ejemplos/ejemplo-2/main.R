@@ -4,14 +4,8 @@ archivo <- "ejemplos/ejemplo-2/compras.csv"
 compras <- read.csv(archivo, colClasses = c("character", "character", "integer", "numeric"))
 stopifnot(nrow(compras) > 0, !anyNA(compras), all(is.finite(compras$venta_usd)))
 
-# 1. Una boleta puede tener varias líneas de productos.
-resumir_hogar <- function(datos, id) {
-  filas <- datos[datos$hogar == id, ]
-  boletas <- unique(filas$boleta)
-  data.frame(hogar = id,
-             compras = length(boletas),
-             ventas_usd = sum(filas$venta_usd))
-}
+# 1. Cargar la función que resume las compras de un hogar.
+source("ejemplos/ejemplo-2/funciones.R", local = TRUE, encoding = "UTF-8")
 
 # 2. Reutilizar la misma función para cada hogar.
 resumen <- data.frame()

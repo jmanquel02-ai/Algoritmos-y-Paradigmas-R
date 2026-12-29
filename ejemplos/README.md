@@ -23,9 +23,9 @@ el requisito de la pauta y los enlaces llevan a los ejemplos que lo ilustran.
 | Requisito | Ejemplo | Qué revisar |
 |---|---|---|
 | 1. Sintaxis básica | [1. Temperaturas](./ejemplo-1/) | Asignación, comparación con cero, ciclo `for` y condición `if`. |
-| 2. Funciones y modularización | [2. Compras](./ejemplo-2/) | `resumir_hogar()` separa el cálculo por hogar del ciclo que recorre los identificadores. |
+| 2. Funciones y modularización | [2. Compras](./ejemplo-2/) | [funciones.R](./ejemplo-2/funciones.R) define `resumir_hogar()`. [main.R](./ejemplo-2/main.R) la carga con `source()` y la aplica a cada hogar. |
 | 3. Paradigma representativo | [3. Inventario forestal](./ejemplo-3/) | Programación funcional. `lapply()` recibe `resumir_parcela` como argumento y la aplica a cada tabla. |
-| 4. Estructura de datos avanzada | [3. Inventario forestal](./ejemplo-3/) | `split()` crea una lista de cinco objetos `data.frame`. El diagrama UML muestra la relación entre la lista y sus tablas. |
+| 4. Estructura de datos avanzada | [3. Inventario forestal](./ejemplo-3/) | `split()` crea una lista de cinco tablas. La [sección 4](./ejemplo-3/README.md#4-manipular-una-lista-sin-alterar-el-inventario) muestra cómo consultar, agregar y eliminar elementos en una copia. El diagrama UML describe la lista original. |
 | 5. Algoritmo relevante | [4. Vuelos](./ejemplo-4/) | Ordenamiento por inserción y Quicksort, con verificación de empates y comparación con `order()`. |
 | 6. Característica distintiva | [6. Aguas subterráneas](./ejemplo-6/) y [5. Demanda eléctrica](./ejemplo-5/) | El ejemplo 6 combina matrices, análisis de componentes principales (PCA) y K-means. El 5 complementa el análisis con fórmulas de R y modelos ajustados con `lm()`. |
 

@@ -162,6 +162,43 @@ mas_densa <- resumen$parcela[which.max(resumen$arboles_ha)]
 datos ambos máximos son únicos. La posición se usa para recuperar
 el identificador de la parcela correspondiente.
 
+### 4. Manipular una lista sin alterar el inventario
+
+¿Cuántos de los 68 árboles de la parcela 9 tienen una altura registrada?
+Para responder, trabajamos con una copia de la lista. `revision[["9"]]`
+selecciona la tabla por **nombre**. Si usáramos `revision[[9]]`, R buscaría
+una novena posición en una lista que solo tiene cinco elementos.
+
+```r
+local({
+  revision <- parcelas
+  parcela_9 <- revision[["9"]]
+  con_altura <- !is.na(parcela_9$altura_m)
+  revision[["alturas_9"]] <- parcela_9[con_altura, , drop = FALSE]
+
+  stopifnot(
+    length(revision) == 6,
+    nrow(revision[["alturas_9"]]) == 12,
+    nrow(revision[["9"]]) == 68
+  )
+
+  revision[["alturas_9"]] <- NULL
+  stopifnot(identical(revision, parcelas))
+})
+```
+
+1. **Consultar.** `!is.na()` identifica los árboles con altura registrada.
+2. **Agregar.** Guardamos esas filas en `alturas_9`. El sexto elemento
+   es una selección temporal de la parcela 9. Solo 12 árboles tienen
+   altura registrada, pero los 68 cuentan para estimar la densidad.
+3. **Eliminar.** Al asignar `NULL` a ese elemento, lo retiramos de la lista.
+   `identical()` comprueba que vuelvan a coincidir los nombres, el orden
+   y el contenido de las cinco tablas.
+
+`local()` mantiene las variables de revisión dentro del bloque. Al terminar,
+el inventario conserva sus 343 árboles. El diagrama UML muestra las
+estructuras del análisis principal y omite la copia temporal.
+
 ## Resultado de la ejecución
 
 ```text

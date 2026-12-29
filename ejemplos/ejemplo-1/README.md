@@ -109,12 +109,16 @@ table(format(datos$fecha[bajo_cero], "%m"))
 
 Los demás meses no registraron mínimas bajo cero en el archivo.
 
-**Alcance del resultado.** La [serie histórica de días con heladas de la DMC](https://climatologia.meteochile.gob.cl/application/historico/indiceClimaticoTendencia/380013/136)
-muestra 8 días para 2024 en esta estación [\[4\]](#ref-4). El anuario diario contiene
-19 valores negativos solo en julio. Las dos publicaciones difieren y
-la información consultada no permite explicar la causa. Aquí se informa
-el conteo calculado sobre el anuario diario, con el archivo y la regla
-de comparación disponibles para reproducirlo.
+**Alcance del resultado.** La [serie histórica de la DMC](https://climatologia.meteochile.gob.cl/application/historico/indiceClimaticoTendencia/380013/136)
+también define un día con helada como aquel cuya mínima es inferior a
+0 °C. Para Maquehue en 2024, esa serie indica 8 días [\[4\]](#ref-4).
+Al aplicar el mismo criterio a las mínimas del anuario [\[3\]](#ref-3),
+obtenemos 51 días en el año, 19 de ellos solo en julio.
+
+Incluir las mínimas de exactamente 0 °C elevaría el conteo a 55 días.
+Por tanto, la elección entre `<` y `<=` no explica la diferencia.
+Las fuentes consultadas no permiten determinar su causa. El resultado
+de este ejemplo corresponde al conteo reproducible sobre el anuario.
 
 ## Análisis del lenguaje R
 
@@ -136,7 +140,7 @@ exactamente cuáles fueron.
 Cuando no se verificó un DOI, se indica la URL del recurso.*
 
 <a id="ref-1"></a>
-[1] Pacific Climate Impacts Consortium, “climdex.pcic: Routines to compute ETCCDI Climdex indices,” *GitHub*, repositorio de código en R, s. f. [En línea]. Disponible en: <https://github.com/pacificclimate/climdex.pcic>. Consultado: 29 dic. 2026.
+[1] D. Bronaugh, “climdex.pcic: PCIC Implementation of Climdex Routines,” Pacific Climate Impacts Consortium, ver. 1.2-0, 7 oct. 2024. [En línea]. Disponible en: [archivo DESCRIPTION](https://github.com/pacificclimate/climdex.pcic/blob/011cb7828dfef1722d64e2fc207d2d9975280378/DESCRIPTION). Consultado: 29 dic. 2026.
 
 <a id="ref-2"></a>
 [2] Climdex, “Indices,” *Climdex*, apartado FD (Number of frost days), s. f. [En línea]. Disponible en: <https://www.climdex.org/learn/indices/>. Consultado: 29 dic. 2026.

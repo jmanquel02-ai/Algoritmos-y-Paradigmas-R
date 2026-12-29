@@ -237,7 +237,7 @@ en RStudio. Fuente: elaboración propia.*
 Cuando no se verificó un DOI, se indica la URL del recurso.*
 
 <a id="ref-1"></a>
-[1] A. B. Ritchie y J. D. Pepin, “Optimization assessment of a groundwater-level observation network in the Middle Rio Grande Basin, New Mexico,” U.S. Geological Survey, Scientific Investigations Report 2020–5007, ver. 2, dic. 2020, 113 pp. doi: [10.3133/sir20205007](https://doi.org/10.3133/sir20205007). [En línea]. Disponible en: [informe en PDF](https://pubs.usgs.gov/sir/2020/5007/sir20205007.pdf).
+[1] A. B. Ritchie y J. D. Pepin, “Optimization assessment of a groundwater-level observation network in the Middle Rio Grande Basin, New Mexico,” U.S. Geological Survey, Scientific Investigations Report 2020–5007, ver. 2, dic. 2020, 113 pp. doi: [10.3133/sir20205007](https://doi.org/10.3133/sir20205007). [En línea]. Disponible en: [informe en PDF](https://pubs.usgs.gov/sir/2020/5007/sir20205007.pdf). Consultado: 29 dic. 2026.
 
 <a id="ref-2"></a>
 [2] U.S. Geological Survey, “Copyrights and Credits,” *U.S. Geological Survey*, s. f. [En línea]. Disponible en: <https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits>. Consultado: 29 dic. 2026.

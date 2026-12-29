@@ -107,25 +107,27 @@ un grupo en la consola, ejecuta `resumir_parcela(parcelas[["9"]])`.
 
 #### Diagrama de clases UML de las estructuras de datos
 
-El diagrama representa objetos de R. El programa no define clases propias.
-`DatosParcela` es la etiqueta que usamos para mostrar las columnas de cada
-`data.frame` que devuelve `split()` dentro de la lista `parcelas`.
+Usamos la notación de un diagrama de clases para representar las
+estructuras de datos de R. El programa no define clases propias.
+`DatosParcela` identifica la estructura de cada tabla creada con
+`split()`. Los tipos corresponden a lo que devuelve `typeof()` para
+cada columna al ejecutar el programa con el CSV incluido.
 
 ```mermaid
 classDiagram
-    direction TB
+    direction BT
     class parcelas {
         <<list>>
         claves 7, 9, 11, 13, 16
     }
     class DatosParcela {
         <<data.frame>>
-        parcela
-        area_m2
-        arbol
-        grupo
-        dap_cm
-        altura_m
+        parcela : integer
+        area_m2 : integer
+        arbol : integer
+        grupo : character
+        dap_cm : integer
+        altura_m : double
     }
     class filas {
         <<list>>
@@ -133,23 +135,26 @@ classDiagram
     }
     class resumen {
         <<data.frame>>
-        parcela
-        area_m2
-        arboles
-        dap_medio_cm
-        arboles_ha
+        parcela : integer
+        area_m2 : integer
+        arboles : integer
+        dap_medio_cm : double
+        arboles_ha : double
     }
-    parcelas "1" o-- "5" DatosParcela : agrupa con split()
-    parcelas ..> filas : lapply(parcelas, resumir_parcela)
-    filas ..> resumen : do.call(rbind, filas)
+    DatosParcela "5" --o parcelas : split()
+    filas ..> parcelas : lapply(parcelas, resumir_parcela)
+    resumen ..> filas : do.call(rbind, filas)
 ```
 
-El rombo indica que una lista contiene cinco tablas, una por parcela.
-Las flechas punteadas muestran cómo se obtiene cada resultado.
+El rombo marca la lista que contiene las cinco tablas. Las flechas
+punteadas se leen **«depende de»** y apuntan al objeto que se utiliza
+en cada cálculo. Así, `resumen` depende de `filas` y `filas` depende
+de `parcelas`.
+
 Por ejemplo, `parcelas[["9"]]` contiene 68 árboles. Al aplicar
-`resumir_parcela()` con `lapply()`, esa tabla aporta una fila a la lista
-`filas`. Finalmente, `do.call(rbind, filas)` construye `resumen` con
-cinco filas, una por parcela.
+`resumir_parcela()` con `lapply()`, obtenemos en `filas[["9"]]` una
+tabla de una fila con la densidad de 1.360 árboles por hectárea.
+Finalmente, `do.call(rbind, filas)` reúne las cinco filas en `resumen`.
 
 ### 3. Comparar los máximos
 
@@ -311,7 +316,7 @@ Cuando no se verificó un DOI, se indica la URL del recurso.*
 [4] C. Salas-Eljatib, “treelistinve2.rda,” *biometrics*, ver. 1.0.4, conjunto de datos, GitHub, rev. `ba190f2`, 2026. [En línea]. Disponible en: <https://github.com/cran/biometrics/blob/ba190f23b2f5829064bb7d75eef7c543eddff0b9/data/treelistinve2.rda>. Consultado: 29 dic. 2026.
 
 <a id="ref-5"></a>
-[5] Organización de las Naciones Unidas para la Alimentación y la Agricultura, *Introducción al muestreo*, curso 3, versión no interactiva, p. 41, s. f. [En línea]. Disponible en: <https://elearning.fao.org/pluginfile.php/1067702/block_mtfaocourse/attachment3/1151/NFI3_TextVersion_ES.pdf#page=41>. Consultado: 29 dic. 2026.
+[5] Organización de las Naciones Unidas para la Alimentación y la Agricultura, *Introducción al muestreo*, curso 3, versión no interactiva, p. 41, 2024. [En línea]. Disponible en: <https://elearning.fao.org/pluginfile.php/1067702/block_mtfaocourse/attachment3/1151/NFI3_TextVersion_ES.pdf#page=41>. Consultado: 29 dic. 2026.
 
 <a id="ref-6"></a>
 [6] R Core Team, “Apply a Function over a List or Vector,” *R Documentation*, paquete `base`, entrada `lapply`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/lapply.html>. Consultado: 29 dic. 2026.

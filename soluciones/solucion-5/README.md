@@ -15,9 +15,10 @@ persona y ocupar la mayor cantidad posible de cupos.
 
 ## 1. Validar antes de asignar
 
-El enunciado garantiza los nombres de los talleres, los identificadores
-únicos y la ausencia de datos faltantes. Verificamos las restricciones
-restantes antes de modificar cualquier saldo.
+El vector `cupos` contiene los tres nombres válidos. Cada solicitud
+debe usar dos nombres distintos de ese vector. Se revisan ambas columnas
+antes de descontar el primer cupo, incluso si nadie necesita recurrir a
+su segunda opción.
 
 ```text
 FUNCIÓN validar(datos, cupos)
@@ -133,7 +134,12 @@ Ni Ana ni Omar eligieron Git, de modo que su último cupo queda libre.
 - **Tabla vacía.** Se conserva la estructura de la tabla y la capacidad inicial.
 - **Cambio de orden de los talleres.** Los nombres permiten descontar el
   cupo correcto aunque Git aparezca primero en el vector.
-- **Entrada inválida.** La validación identifica la causa y detiene la operación.
+- **Entrada inválida.** Si Lara elige un taller inexistente como primera
+  opción, intentar consultar su saldo puede provocar un error de índice.
+  La prueba exige el mensaje de taller desconocido para distinguir las
+  dos causas. Si la segunda opción de Hugo es inválida, el reparto podría
+  pasarla por alto porque Hugo obtiene R. Validar antes de repartir
+  permite detectar ambos casos.
 
 ## Costo del algoritmo
 
@@ -143,9 +149,10 @@ entradas y recorrer las asignaciones también tiene costo lineal. Para
 comprobar nombres únicos y pertenencia a conjuntos se supone una tabla
 de búsqueda con acceso constante en promedio.
 
-El ordenamiento por inserción del ejercicio 4 requiere O(n²) tiempo en
-el peor caso y O(n) si las solicitudes ya están ordenadas. Al incluir
-esta etapa, el costo total en el peor caso es O(n²). Los índices, el
+El ordenamiento estable por inserción del ejercicio 4 conserva los empates
+en orden de llegada. Requiere O(n²) tiempo en el peor caso y O(n) si las
+solicitudes ya están ordenadas [\[1\]](#ref-1). Al incluir esta etapa,
+el costo total en el peor caso es O(n²). Los índices, el
 detalle y la lista de espera requieren O(n) espacio. El saldo de los
 tres talleres ocupa espacio constante.
 
@@ -160,3 +167,8 @@ opción aun cuando tenía cupo al llegar su turno. El cambio beneficiaría
 a Zoe, que pasaría de SQL a R, y a Ana, que saldría de la lista de espera.
 El algoritmo solicitado da prioridad a la elección de Hugo. Este caso
 muestra por qué esa regla puede dejar una vacante.
+
+## Referencias
+
+<a id="ref-1"></a>
+[1] R. Sedgewick y K. Wayne, “Algorithms and Data Structures Cheatsheet,” *Algorithms*, 4.ª ed., Princeton University, s. f. [En línea]. Disponible en <https://algs4.cs.princeton.edu/cheatsheet/>. Consultado el 29 dic. 2026.

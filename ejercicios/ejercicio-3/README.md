@@ -98,7 +98,15 @@ Prueba `evaluar_taller(grupo[3, ])`. La tabla debe conservar una fila.
 Camila tiene promedio 3,98 y queda con estado `Nota insuficiente`.
 El conteo de aprobados es cero.
 
-### Comprobación en R
+### 4. Justo en el límite de aprobación
+
+Prueba por separado a Luz, con un 1,0 en la práctica, un 6,0 en el proyecto
+y cuatro sesiones de asistencia. Debe obtener 4,00 y el estado `Aprobado`.
+Comprueba tanto el promedio guardado como la decisión de la función.
+¿Qué diferencia hay entre redondear antes de comparar y redondear solo
+al mostrar el resultado?
+
+## Comprobación en R
 
 Coloca este bloque después de tu función. Si alguna condición falla,
 revisa el caso correspondiente.
@@ -108,6 +116,9 @@ original <- grupo
 resultado <- evaluar_taller(grupo)
 cambio <- evaluar_taller(grupo, nota_minima = 6, sesiones_minimas = 3)
 una <- evaluar_taller(grupo[3, ])
+limite <- evaluar_taller(data.frame(
+  nombre = "Luz", practica = 1.0, proyecto = 6.0, sesiones = 4
+))
 
 stopifnot(
   identical(grupo, original),
@@ -123,7 +134,10 @@ stopifnot(
   identical(cambio$nombre[cambio$estado == "Aprobado"], c("Bruno", "Felipe")),
   nrow(una) == 1,
   identical(una$estado, "Nota insuficiente"),
-  sum(una$estado == "Aprobado") == 0
+  sum(una$estado == "Aprobado") == 0,
+  nrow(limite) == 1,
+  is.numeric(limite$promedio), limite$promedio == 4,
+  identical(limite$estado, "Aprobado")
 )
 ```
 

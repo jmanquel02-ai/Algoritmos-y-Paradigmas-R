@@ -93,6 +93,11 @@ sesiones exigidas.
   cumplir el mínimo de nota. Quedan dos aprobados.
 - **Una sola participante.** La función devuelve una fila para Camila.
   El programa conserva el vector vacío de aprobados y su longitud es cero.
+- **Límite de aprobación.** Luz obtiene 1,0 × 0,40 + 6,0 × 0,60 = 4,00.
+  Al representar decimales en binario, el cálculo en R puede dar
+  `3.9999999999999996`. Si se compara ese valor con 4, la función rechaza
+  a Luz aunque la consola muestre un 4. Al aplicar `round(nota, 2)` antes
+  de comparar, alcanza los dos mínimos y recibe el estado `Aprobado`.
 
 ## Relación con R
 

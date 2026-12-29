@@ -9,10 +9,10 @@ solicitudes. Zoe y Ana tienen los mismos antecedentes. Zoe se inscribió
 primero, pero Ana aparece antes en una lista alfabética. ¿A quién le
 corresponde el último cupo?
 
-En el [ejercicio 3](../ejercicio-3/README.md) calculaste el resultado de
-cada participante por separado. Ahora tendrás que comparar solicitudes
-entre sí y ordenar las filas de una tabla sin separar los datos de cada
-persona.
+En el [ejercicio 3](../ejercicio-3/README.md) escribiste una función que
+recibe un `data.frame` y devuelve otra tabla sin alterar la original.
+Aquí aplicarás la misma idea al comparar solicitudes entre sí. Al cambiar
+el orden, cada nombre debe seguir unido a sus esperas y talleres.
 
 ## Conocimientos previos
 
@@ -86,6 +86,10 @@ Los índices de la segunda columna indican qué filas tomar de
 Agrega este bloque después de definir tus funciones. La última parte
 compara todas las columnas con una referencia de R. El signo negativo
 invierte el orden de las esperas y el índice original resuelve los empates.
+
+En `solicitudes[4, , drop = FALSE]`, el 4 elige una fila y el espacio
+vacío conserva todas las columnas. `drop = FALSE` mantiene el resultado
+como `data.frame`, incluso si seleccionas una sola columna.
 
 ```r
 original <- solicitudes

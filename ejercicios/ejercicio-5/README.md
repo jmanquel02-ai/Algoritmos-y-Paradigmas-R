@@ -53,8 +53,10 @@ no contienen valores faltantes.
 4. Respeta las decisiones tomadas. Nadie cambia de taller ni ocupa
    un lugar en una opción que no solicitó.
 
-Por ejemplo, la segunda opción de una persona con mayor prioridad se
-evalúa antes que la primera opción de la siguiente persona.
+Esta estrategia es **voraz** porque en cada turno elige la mejor opción
+disponible para esa persona y mantiene la decisión. Por ejemplo, si R
+está lleno al llegar el turno de Zoe, se considera su segunda opción
+antes de atender a Ana.
 
 ## Tarea
 
@@ -110,15 +112,27 @@ Quedan cuatro personas asignadas, Ana y Omar en espera y un cupo libre en Git.
 
 ### 7. Entradas inválidas
 
-Prueba por separado un cupo de −1, un cupo de 1,5, una preferencia
-por un taller inexistente y dos preferencias iguales. Cada llamada
-debe detenerse antes de entregar una asignación parcial.
+Prueba por separado los cupos −1, 1,5 e `Inf`, dos preferencias iguales
+y un taller inexistente en cada una de las dos columnas de preferencias.
+Cada llamada debe detenerse con un mensaje que explique la causa.
+
+Para probar la segunda columna, cambia solo la segunda opción de Hugo
+por `"Otro"`. Aunque Hugo consiga un cupo en R, el programa debe detectar
+la opción inválida antes de iniciar el reparto.
 
 ## Comprobación en R
 
 Ejecuta los datos originales y define tus funciones antes de probar este
-bloque. Aquí `try()` permite comprobar errores intencionales sin detener
-las demás pruebas.
+bloque. Las tres variables que empiezan con `msg_` reproducen los mensajes
+del pseudocódigo. Si usaste otra redacción en `stop()`, ajusta sus valores
+para que coincidan con tus mensajes y distingan las tres causas.
+
+- `drop = FALSE` conserva la tabla al seleccionar filas. El índice 0
+  permite probar el reparto sin solicitudes.
+- `NA_character_` representa un dato de texto faltante. Usa `is.na()`
+  para reconocer a quienes quedaron en espera.
+- `try(..., silent = TRUE)` captura el error sin interrumpir la prueba.
+  `conditionMessage()` permite comparar su mensaje con el esperado.
 
 ```r
 original <- solicitudes
@@ -148,19 +162,32 @@ stopifnot(
   isTRUE(all.equal(otro$disponibles, c(Git = 1, R = 0, SQL = 0)))
 )
 
-falla <- function(datos, plazas) {
+msg_cupos <- "Los cupos deben ser enteros finitos no negativos"
+msg_taller <- "La solicitud contiene un taller desconocido"
+msg_repetida <- "Las dos preferencias deben ser distintas"
+
+falla_por <- function(datos, plazas, esperado) {
   intento <- try(asignar_talleres(datos, plazas), silent = TRUE)
-  inherits(intento, "try-error")
+  if (!inherits(intento, "try-error")) return(FALSE)
+  error <- attr(intento, "condition")
+  identical(conditionMessage(error), esperado)
 }
-invalida <- solicitudes
-invalida$primera[1] <- "Otro"
+
+primera_invalida <- solicitudes
+primera_invalida$primera[1] <- "Otro"  # Lara
+segunda_invalida <- solicitudes
+segunda_invalida$segunda[4] <- "Otro"  # Hugo
 repetida <- solicitudes
 repetida$segunda[1] <- repetida$primera[1]
+
 stopifnot(
-  falla(solicitudes, c(R = -1, SQL = 1, Git = 3)),
-  falla(solicitudes, c(R = 1.5, SQL = 1, Git = 3)),
-  falla(solicitudes, c(R = Inf, SQL = 1, Git = 3)),
-  falla(invalida, cupos), falla(repetida, cupos)
+  length(unique(c(msg_cupos, msg_taller, msg_repetida))) == 3,
+  falla_por(solicitudes, c(R = -1, SQL = 1, Git = 3), msg_cupos),
+  falla_por(solicitudes, c(R = 1.5, SQL = 1, Git = 3), msg_cupos),
+  falla_por(solicitudes, c(R = Inf, SQL = 1, Git = 3), msg_cupos),
+  falla_por(primera_invalida, cupos, msg_taller),
+  falla_por(segunda_invalida, cupos, msg_taller),
+  falla_por(repetida, cupos, msg_repetida)
 )
 ```
 

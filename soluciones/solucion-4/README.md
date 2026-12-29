@@ -94,8 +94,9 @@ ha completado menos talleres. El segundo cupo depende del orden de llegada.
 Antes de cada inserción, la parte izquierda ya está ordenada. El algoritmo
 desplaza a la derecha solo las solicitudes de menor prioridad que la
 actual. En cuanto encuentra una de prioridad mayor o igual, inserta la
-actual justo después. Así conserva el orden de esa parte y mantiene
-juntas las personas empatadas en su orden de llegada.
+actual justo después. Esa comparación estricta hace estable el ordenamiento
+por inserción [\[1\]](#ref-1). Por ejemplo, si Zoe llegó antes que Ana y
+ambas empatan, Ana nunca adelanta a Zoe.
 
 Con la entrada `[Ana, Zoe]` ambas conservan su posición. Si se cambiara
 el operador `<` por `<=` al comparar talleres, la última persona en llegar
@@ -109,7 +110,12 @@ Si la entrada ya está ordenada, cada solicitud nueva requiere una sola
 comparación y el tiempo crece de forma lineal, O(n). En el peor caso,
 cada inserción desplaza todas las solicitudes anteriores. Con seis filas
 puede haber hasta 1 + 2 + 3 + 4 + 5 = 15 desplazamientos. En general, el
-máximo es n(n − 1)/2 y el tiempo es O(n²).
+máximo es n(n − 1)/2 y el tiempo es O(n²) [\[1\]](#ref-1).
 
 El vector de índices ocupa O(n) espacio adicional. La tabla de salida se
 construye una sola vez al seleccionar las filas en el orden final.
+
+## Referencias
+
+<a id="ref-1"></a>
+[1] R. Sedgewick y K. Wayne, “Algorithms and Data Structures Cheatsheet,” *Algorithms*, 4.ª ed., Princeton University, s. f. [En línea]. Disponible en <https://algs4.cs.princeton.edu/cheatsheet/>. Consultado el 29 dic. 2026.

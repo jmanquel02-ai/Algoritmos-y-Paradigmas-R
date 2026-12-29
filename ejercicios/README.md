@@ -12,7 +12,7 @@ Los datos son ficticios. Solo necesitas R base y un editor como RStudio.
 |---|---|---|---:|
 | [1. Computadores disponibles](./ejercicio-1/README.md) | Básica | División entera, resto y condicionales | 6 |
 | [2. Asistencia semanal](./ejercicio-2/README.md) | Básica a intermedia | Ciclos, acumuladores y operaciones vectorizadas | 6 |
-| [3. Evaluación de participantes](./ejercicio-3/README.md) | Intermedia | Funciones con parámetros y columnas de un `data.frame` | 3 |
+| [3. Evaluación de participantes](./ejercicio-3/README.md) | Intermedia | Funciones con parámetros y columnas de un `data.frame` | 4 |
 | [4. Prioridad de inscripción](./ejercicio-4/README.md) | Intermedia a avanzada | Ordenamiento por inserción, índices y empates | 6 |
 | [5. Asignación de talleres](./ejercicio-5/README.md) | Avanzada | Estrategia voraz, listas, validación y manejo de errores | 7 |
 

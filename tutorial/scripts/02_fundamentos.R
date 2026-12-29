@@ -4,15 +4,15 @@
 # 3.1 Variables y asignación
 nombre <- "Jonathan"
 carrera <- "Ingeniería Civil Informática"
-año_ingreso <- 2024L
+anio_ingreso <- 2024L
 estudiante <- TRUE
 
 print(nombre)
 print(carrera)
-print(año_ingreso)
+print(anio_ingreso)
 print(estudiante)
 
-# 3.2 Constantes
+# 3.2 Variables predefinidas y palabras reservadas
 radio <- 5
 area <- pi * radio^2
 
@@ -23,7 +23,7 @@ NOTA_APROBACION <- 4.0
 # 3.3 Tipos de datos
 print(typeof(nombre))
 print(typeof(carrera))
-print(typeof(año_ingreso))
+print(typeof(anio_ingreso))
 print(typeof(estudiante))
 
 # Diferencia entre double e integer
@@ -88,7 +88,7 @@ aprobado <- promedio >= NOTA_APROBACION
 # Mostrar resultados
 print(paste("Estudiante:", nombre))
 print(paste("Carrera:", carrera))
-print(paste("Año de ingreso:", año_ingreso))
+print(paste("Año de ingreso:", anio_ingreso))
 print(paste("Promedio:", promedio))
 print(paste("Aprobado:", aprobado))
 

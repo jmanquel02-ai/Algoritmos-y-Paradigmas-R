@@ -319,7 +319,7 @@ de un estudiante universitario.
 ```r
 nombre <- "Jonathan"
 carrera <- "Ingeniería Civil Informática"
-año_ingreso <- 2024L
+anio_ingreso <- 2024L
 estudiante <- TRUE
 ```
 
@@ -329,7 +329,7 @@ la función `print()`.
 ```r
 print(nombre)
 print(carrera)
-print(año_ingreso)
+print(anio_ingreso)
 print(estudiante)
 ```
 
@@ -356,21 +356,31 @@ preferentemente `<-`.
 | Valor falso | `False` | `FALSE` |
 | Comentarios | `# comentario` | `# comentario` |
 
-### 3.2. Constantes
+### 3.2. Variables predefinidas y palabras reservadas
 
-R proporciona constantes y valores predefinidos que
-pueden utilizarse directamente en los programas.
+R proporciona variables predefinidas que se pueden usar directamente.
+Por ejemplo, `pi` contiene una aproximación de π y los vectores `letters`
+y `LETTERS` contienen las 26 letras del alfabeto inglés en minúsculas
+y mayúsculas, respectivamente.
 
-| Constante | Descripción |
-|---|---|
-| `pi` | Valor aproximado de π. |
-| `TRUE` | Valor lógico verdadero. |
-| `FALSE` | Valor lógico falso. |
-| `LETTERS` | Letras mayúsculas del alfabeto inglés. |
-| `letters` | Letras minúsculas del alfabeto inglés. |
+Estos nombres se pueden **enmascarar**. Si escribes `pi <- 3`, R crea
+una variable que oculta el valor predefinido en ese entorno. La siguiente
+prueba usa un entorno local para conservar intacta tu sesión.
 
-Por ejemplo, para calcular el área de un círculo
-se puede utilizar la constante `pi`.
+```r
+local({
+  pi <- 3
+  print(pi)        # 3
+  print(base::pi)  # 3.141593 con la precisión predeterminada
+})
+```
+
+En cambio, `TRUE`, `FALSE`, `NULL`, `NA` e `Inf` son **palabras reservadas**.
+Representan los dos valores lógicos, el objeto nulo, un valor faltante y
+el infinito positivo, respectivamente. R no admite una asignación como
+`TRUE <- 1`.
+
+Para calcular el área de un círculo usamos el valor predefinido de `pi`.
 
 ```r
 radio <- 5
@@ -418,7 +428,7 @@ Utilizando las variables definidas anteriormente:
 ```r
 print(typeof(nombre))
 print(typeof(carrera))
-print(typeof(año_ingreso))
+print(typeof(anio_ingreso))
 print(typeof(estudiante))
 ```
 
@@ -672,7 +682,7 @@ aprobado <- promedio >= NOTA_APROBACION
 
 print(paste("Estudiante:", nombre))
 print(paste("Carrera:", carrera))
-print(paste("Año de ingreso:", año_ingreso))
+print(paste("Año de ingreso:", anio_ingreso))
 print(paste("Promedio:", promedio))
 print(paste("Aprobado:", aprobado))
 ```
@@ -1049,6 +1059,30 @@ Resultado esperado:
 Los parámetros con valores predeterminados permiten modificar
 el comportamiento de una función sin necesidad de cambiar
 su implementación.
+
+#### Copia al modificar un vector
+
+¿Qué ocurre si una función corrige la primera nota de un vector?
+La función devuelve el vector corregido y el original conserva sus valores.
+
+```r
+corregir_primera <- function(x) {
+  x[1] <- 6
+  x
+}
+
+original <- c(5, 4, 7)
+corregido <- corregir_primera(original)
+
+print(original)   # 5 4 7
+print(corregido)  # 6 4 7
+stopifnot(identical(original, c(5, 4, 7)),
+          identical(corregido, c(6, 4, 7)))
+```
+
+R puede compartir el vector mientras solo se lee. Al sustituir el primer
+elemento de `x`, se modifica una copia local. Este comportamiento se conoce
+como **copia al modificar**. Los entornos de R tienen una semántica diferente.
 
 ### 5.2. Cálculo y presentación de resultados
 
@@ -1689,7 +1723,7 @@ otras listas.
 estudiante <- list(
   nombre = "Jonathan",
   carrera = "Ingeniería Civil Informática",
-  año_ingreso = 2024L,
+  anio_ingreso = 2024L,
   notas = notas[1, ]
 )
 ```
@@ -1700,7 +1734,7 @@ Esta lista contiene información académica de un estudiante.
 |---|---|
 | `nombre` | Character |
 | `carrera` | Character |
-| `año_ingreso` | Integer |
+| `anio_ingreso` | Integer |
 | `notas` | Vector numérico |
 
 #### Acceso a los elementos

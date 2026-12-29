@@ -41,7 +41,7 @@ print(round(colMeans(notas), 2))
 estudiante <- list(
   nombre = "Jonathan",
   carrera = "Ingeniería Civil Informática",
-  año_ingreso = 2024L,
+  anio_ingreso = 2024L,
   notas = notas[1, ]
 )
 

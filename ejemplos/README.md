@@ -14,3 +14,20 @@ Cada ejemplo se ejecuta desde la raíz del proyecto en RStudio.
 | [6. Aguas subterráneas](./ejemplo-6/) | Avanzada | ¿Qué pozos presentan comportamientos similares? | Aprendizaje no supervisado con K-means |
 
 Cada carpeta incluye el código en R, los datos, las fuentes y la evidencia de ejecución.
+
+## Correspondencia con la pauta
+
+Los ejemplos siguen un orden de dificultad. La primera columna identifica
+el requisito de la pauta y los enlaces llevan a los ejemplos que lo ilustran.
+
+| Requisito | Ejemplo | Qué revisar |
+|---|---|---|
+| 1. Sintaxis básica | [1. Temperaturas](./ejemplo-1/) | Asignación, comparación con cero, ciclo `for` y condición `if`. |
+| 2. Funciones y modularización | [2. Compras](./ejemplo-2/) | `resumir_hogar()` separa el cálculo por hogar del ciclo que recorre los identificadores. |
+| 3. Paradigma representativo | [3. Inventario forestal](./ejemplo-3/) | Programación funcional. `lapply()` recibe `resumir_parcela` como argumento y la aplica a cada tabla. |
+| 4. Estructura de datos avanzada | [3. Inventario forestal](./ejemplo-3/) | `split()` crea una lista de cinco objetos `data.frame`. El diagrama UML muestra la relación entre la lista y sus tablas. |
+| 5. Algoritmo relevante | [4. Vuelos](./ejemplo-4/) | Ordenamiento por inserción y Quicksort, con verificación de empates y comparación con `order()`. |
+| 6. Característica distintiva | [6. Aguas subterráneas](./ejemplo-6/) y [5. Demanda eléctrica](./ejemplo-5/) | El ejemplo 6 combina matrices, análisis de componentes principales (PCA) y K-means. El 5 complementa el análisis con fórmulas de R y modelos ajustados con `lm()`. |
+
+En el ejemplo 3 se pueden examinar por separado la forma de **organizar**
+los datos (requisito 4) y la forma de **procesarlos** (requisito 3).

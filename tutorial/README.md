@@ -725,24 +725,28 @@ se suman los resultados mediante la función `sum()`.
 
 ### 3.11. Evidencia de ejecución
 
-En la siguiente figura se presentan los resultados
-obtenidos mediante la ejecución del script de fundamentos
-en RStudio.
+Abre el proyecto en RStudio. Desde la raíz del repositorio,
+ejecuta el script completo en la consola.
 
-Se observa que tanto el cálculo tradicional del promedio
-ponderado como su implementación vectorizada producen
-el mismo resultado (5,25). Asimismo, se verifica la
-condición de aprobación mediante operadores relacionales.
+```r
+source("tutorial/scripts/02_fundamentos.R", encoding = "UTF-8")
+```
 
-Para comprobar la equivalencia de ambas implementaciones
-se utilizó la función `stopifnot()`, junto con
-`all.equal()` e `isTRUE()`, permitiendo detectar posibles
-diferencias en los resultados numéricos [\[6\]](#ref-6).
+Al final de la salida deben aparecer el promedio `5.25`, el estado
+`Aprobado: TRUE` y el mensaje `Todas las comprobaciones fueron exitosas.`
+
+El script compara el promedio ponderado calculado nota por nota
+con el resultado de la operación vectorizada. Para hacerlo utiliza
+`stopifnot()`, `all.equal()` e `isTRUE()` [\[6\]](#ref-6).
 
 ![Ejecución del script de fundamentos](./imagenes/02_fundamentos.png)
 
 *Figura 2. Ejecución y comprobación de los fundamentos
 del lenguaje R. Fuente: elaboración propia.*
+
+En las capturas originales puede aparecer el nombre anterior de la
+variable del año de ingreso. Al escribir el código, usa `anio_ingreso`,
+tal como figura en el script actual. El valor sigue siendo 2024.
 
 ### 3.12. Código fuente
 
@@ -962,10 +966,19 @@ ciclos explícitos.
 
 ### 4.6. Evidencia de ejecución
 
-En la siguiente figura se presentan los resultados
-de la ejecución de las estructuras de control y la
-comprobación de la equivalencia entre las soluciones
-iterativa y vectorizada.
+Desde la raíz del proyecto, ejecuta en la consola de RStudio el
+script de control de flujo. Este archivo define sus propias notas,
+por lo que puedes ejecutarlo de forma independiente.
+
+```r
+source("tutorial/scripts/03_control_flujo.R", encoding = "UTF-8")
+```
+
+El resultado esperado es **3 aprobados y 2 reprobados**. De los cinco
+estudiantes, el 60 % alcanza la nota mínima. El script compara los conteos
+y el porcentaje obtenidos con el ciclo y con las operaciones vectorizadas.
+Si coinciden con los valores esperados, la última línea muestra
+`Todas las comprobaciones fueron exitosas.`
 
 ![Control de flujo en R](./imagenes/03_control_flujo.png)
 
@@ -2375,11 +2388,15 @@ La programación orientada a objetos permite organizar
 información y comportamientos mediante objetos,
 clases y métodos.
 
-R dispone de diferentes sistemas de orientación
-a objetos, entre los cuales se encuentran S3, S4 y R6.
+R incluye S3, S4 y las clases de referencia (*Reference Classes*).
+El paquete `methods`, incluido en la instalación estándar de R,
+permite definir clases S4 con `setClass()` y clases de referencia
+con `setRefClass()` [\[23\]](#ref-23).
 
-En este capítulo se utilizará S3 debido a su sencillez
-y a su integración con las funciones estándar del lenguaje.
+El paquete externo `R6` ofrece otra forma de trabajar con objetos
+por referencia [\[24\]](#ref-24). En este capítulo usamos **S3**,
+así que puedes ejecutar el ejemplo sin instalar `R6`. Verás cómo
+`print()` elige un método según la clase del objeto que recibe.
 
 #### Creación de un objeto
 
@@ -2434,10 +2451,10 @@ Resultado esperado:
 #### Definición de métodos
 
 El sistema S3 permite definir métodos siguiendo
-la convención de nombres `funcion.clase` [\[23\]](#ref-23).
+la convención de nombres `funcion.clase` [\[25\]](#ref-25).
 
 En este ejemplo se implementará un método personalizado
-para la función genérica `print()` [\[24\]](#ref-24).
+para la función genérica `print()` [\[26\]](#ref-26).
 
 ```r
 print.resumen_curso <- function(x, ...) {
@@ -2681,7 +2698,7 @@ Para este capítulo se utilizará el paquete `ggplot2`.
 ### 8.2. Instalación de paquetes
 
 La función `install.packages()` permite descargar e
-instalar paquetes disponibles en repositorios como CRAN [\[25\]](#ref-25).
+instalar paquetes disponibles en repositorios como CRAN [\[27\]](#ref-27).
 
 Desde la consola de RStudio se deberá ejecutar:
 
@@ -2706,7 +2723,7 @@ una advertencia relacionada con Rtools.
 
 Rtools proporciona herramientas necesarias para
 compilar determinados paquetes desde su código fuente
-en Windows [\[26\]](#ref-26).
+en Windows [\[28\]](#ref-28).
 
 Cuando existen versiones binarias precompiladas
 compatibles, normalmente es posible instalarlas
@@ -2771,7 +2788,7 @@ que permite identificar el problema.
 
 El paquete `ggplot2` permite construir gráficos mediante
 una gramática de gráficos basada en la combinación
-de diferentes componentes y capas [\[27\]](#ref-27).
+de diferentes componentes y capas [\[29\]](#ref-29).
 
 Entre sus componentes principales se encuentran:
 
@@ -2779,10 +2796,10 @@ Entre sus componentes principales se encuentran:
 |---|---|
 | `ggplot()` | Inicializa el gráfico y establece los datos. |
 | `aes()` | Define la relación entre variables y propiedades visuales. |
-| `geom_col()` | Representa valores mediante barras [\[28\]](#ref-28). |
+| `geom_col()` | Representa valores mediante barras [\[30\]](#ref-30). |
 | `geom_point()` | Representa observaciones mediante puntos. |
 | `geom_line()` | Representa datos mediante líneas. |
-| `geom_hline()` | Incorpora líneas horizontales de referencia [\[29\]](#ref-29). |
+| `geom_hline()` | Incorpora líneas horizontales de referencia [\[31\]](#ref-31). |
 | `geom_text()` | Agrega etiquetas de texto. |
 | `labs()` | Define títulos y etiquetas. |
 | `theme()` | Personaliza la apariencia del gráfico. |
@@ -2955,7 +2972,7 @@ almacenarse en diferentes formatos de archivo,
 entre ellos PNG, JPEG, PDF y SVG.
 
 La función `ggsave()` permite especificar el archivo
-de destino, el gráfico y sus dimensiones [\[30\]](#ref-30).
+de destino, el gráfico y sus dimensiones [\[32\]](#ref-32).
 
 ```r
 ggsave(
@@ -3118,7 +3135,7 @@ informativos.
 ### 9.1. Tipos de condiciones
 
 Entre los mecanismos disponibles en R se encuentran
-los siguientes [\[31\]](#ref-31):
+los siguientes [\[33\]](#ref-33):
 
 | Función | Propósito |
 |---|---|
@@ -3132,7 +3149,7 @@ los siguientes [\[31\]](#ref-31):
 #### Generación de errores
 
 La función `stop()` permite interrumpir una operación
-cuando se detecta una condición inválida [\[32\]](#ref-32).
+cuando se detecta una condición inválida [\[34\]](#ref-34).
 
 ```r
 nota <- 8.0
@@ -3154,7 +3171,7 @@ actual del script.
 #### Generación de advertencias
 
 La función `warning()` permite informar al usuario
-sobre una situación que requiere atención [\[33\]](#ref-33).
+sobre una situación que requiere atención [\[35\]](#ref-35).
 
 ```r
 nota <- NA
@@ -3302,7 +3319,7 @@ excepcionales.
 La función deberá comprobar que:
 
 - Se reciba una sola calificación.
-- El valor se encuentre disponible [\[34\]](#ref-34).
+- El valor se encuentre disponible [\[36\]](#ref-36).
 - El dato sea numérico.
 - El número sea finito.
 - La calificación pertenezca al intervalo permitido.
@@ -3425,7 +3442,7 @@ de registros que contienen tipos de datos incorrectos.
 
 La función `vapply()` permite aplicar una función
 a cada elemento de una colección, especificando
-el tipo y la longitud esperados del resultado [\[35\]](#ref-35).
+el tipo y la longitud esperados del resultado [\[37\]](#ref-37).
 
 ```r
 resultados <- vapply(
@@ -3675,11 +3692,11 @@ se encuentran las siguientes:
 | Herramienta | Propósito |
 |---|---|
 | `stopifnot()` | Verificar el cumplimiento de condiciones [\[6\]](#ref-6). |
-| `testthat` | Desarrollar y ejecutar pruebas unitarias [\[36\]](#ref-36). |
-| `debug()` | Activar la depuración de una función [\[37\]](#ref-37). |
+| `testthat` | Desarrollar y ejecutar pruebas unitarias [\[38\]](#ref-38). |
+| `debug()` | Activar la depuración de una función [\[39\]](#ref-39). |
 | `debugonce()` | Depurar una función durante su próxima ejecución. |
-| `browser()` | Pausar la ejecución e inspeccionar variables [\[38\]](#ref-38). |
-| `traceback()` | Consultar la secuencia de llamadas que produjo un error [\[39\]](#ref-39). |
+| `browser()` | Pausar la ejecución e inspeccionar variables [\[40\]](#ref-40). |
+| `traceback()` | Consultar la secuencia de llamadas que produjo un error [\[41\]](#ref-41). |
 | `undebug()` | Desactivar la depuración de una función. |
 
 La utilización de estas herramientas facilita
@@ -3805,7 +3822,7 @@ para comprobar el comportamiento de una implementación.
 
 | Función | Descripción |
 |---|---|
-| `test_that()` | Agrupa comprobaciones relacionadas con un comportamiento [\[40\]](#ref-40). |
+| `test_that()` | Agrupa comprobaciones relacionadas con un comportamiento [\[42\]](#ref-42). |
 | `expect_equal()` | Comprueba la equivalencia entre dos resultados. |
 | `expect_identical()` | Comprueba la identidad estricta entre dos objetos. |
 | `expect_true()` | Comprueba que una expresión sea verdadera. |
@@ -3941,7 +3958,7 @@ situaciones en las que los datos proporcionados
 no cumplen los requerimientos del programa.
 
 Para ello se utiliza la función `expect_error()`,
-que permite comprobar si una expresión genera un error [\[41\]](#ref-41).
+que permite comprobar si una expresión genera un error [\[43\]](#ref-43).
 
 Se evaluarán las siguientes situaciones:
 
@@ -4386,60 +4403,66 @@ Cuando no se verificó un DOI, se indica la URL del recurso.*
 [22] R Core Team, “Force Evaluation of an Argument,” *R Documentation*, paquete `base`, entrada `force`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/force.html>. Consultado: 29 dic. 2026.
 
 <a id="ref-23"></a>
-[23] R Core Team, “Class Methods,” *R Documentation*, paquete `base`, entrada `UseMethod`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/UseMethod.html>. Consultado: 29 dic. 2026.
+[23] R Core Team, “Objects With Fields Treated by Reference (OOP-style),” *R Documentation*, paquete `methods`, entrada `setRefClass`, s. f. [En línea]. Disponible en <https://stat.ethz.ch/R-manual/R-devel/library/methods/html/refClass.html>. Consultado el 29 dic. 2026.
 
 <a id="ref-24"></a>
-[24] R Core Team, “Print Values,” *R Documentation*, paquete `base`, entrada `print`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/print.html>. Consultado: 29 dic. 2026.
+[24] W. Chang, *R6: Encapsulated Classes with Reference Semantics*, paquete de R, ver. 2.6.1, 2025. [En línea]. Disponible en <https://r6.r-lib.org/>. Consultado el 29 dic. 2026.
 
 <a id="ref-25"></a>
-[25] R Core Team, “Install Packages from Repositories or Local Files,” *R Documentation*, paquete `utils`, entrada `install.packages`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/utils/html/install.packages.html>. Consultado: 29 dic. 2026.
+[25] R Core Team, “Class Methods,” *R Documentation*, paquete `base`, entrada `UseMethod`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/UseMethod.html>. Consultado: 29 dic. 2026.
 
 <a id="ref-26"></a>
-[26] R Core Team, “RTools: Toolchains for building R and R packages from source on Windows,” *CRAN*, s. f. [En línea]. Disponible en: <https://cran.r-project.org/bin/windows/Rtools/>. Consultado: 29 dic. 2026.
+[26] R Core Team, “Print Values,” *R Documentation*, paquete `base`, entrada `print`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/print.html>. Consultado: 29 dic. 2026.
 
 <a id="ref-27"></a>
-[27] H. Wickham *et al.*, “Create Elegant Data Visualisations Using the Grammar of Graphics,” *ggplot2*, documentación en línea, s. f. [En línea]. Disponible en: <https://ggplot2.tidyverse.org/>. Consultado: 29 dic. 2026.
+[27] R Core Team, “Install Packages from Repositories or Local Files,” *R Documentation*, paquete `utils`, entrada `install.packages`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/utils/html/install.packages.html>. Consultado: 29 dic. 2026.
 
 <a id="ref-28"></a>
-[28] H. Wickham *et al.*, “Bar charts,” *ggplot2*, documentación en línea, s. f. [En línea]. Disponible en: <https://ggplot2.tidyverse.org/reference/geom_bar.html>. Consultado: 29 dic. 2026.
+[28] R Core Team, “RTools: Toolchains for building R and R packages from source on Windows,” *CRAN*, s. f. [En línea]. Disponible en: <https://cran.r-project.org/bin/windows/Rtools/>. Consultado: 29 dic. 2026.
 
 <a id="ref-29"></a>
-[29] H. Wickham *et al.*, “Reference lines: horizontal, vertical, and diagonal,” *ggplot2*, documentación en línea, s. f. [En línea]. Disponible en: <https://ggplot2.tidyverse.org/reference/geom_abline.html>. Consultado: 29 dic. 2026.
+[29] H. Wickham *et al.*, “Create Elegant Data Visualisations Using the Grammar of Graphics,” *ggplot2*, documentación en línea, s. f. [En línea]. Disponible en: <https://ggplot2.tidyverse.org/>. Consultado: 29 dic. 2026.
 
 <a id="ref-30"></a>
-[30] H. Wickham *et al.*, “Save a ggplot (or other grid object) with sensible defaults,” *ggplot2*, documentación en línea, s. f. [En línea]. Disponible en: <https://ggplot2.tidyverse.org/reference/ggsave.html>. Consultado: 29 dic. 2026.
+[30] H. Wickham *et al.*, “Bar charts,” *ggplot2*, documentación en línea, s. f. [En línea]. Disponible en: <https://ggplot2.tidyverse.org/reference/geom_bar.html>. Consultado: 29 dic. 2026.
 
 <a id="ref-31"></a>
-[31] R Core Team, “Condition Handling and Recovery,” *R Documentation*, paquete `base`, entrada `conditions`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/conditions.html>. Consultado: 29 dic. 2026.
+[31] H. Wickham *et al.*, “Reference lines: horizontal, vertical, and diagonal,” *ggplot2*, documentación en línea, s. f. [En línea]. Disponible en: <https://ggplot2.tidyverse.org/reference/geom_abline.html>. Consultado: 29 dic. 2026.
 
 <a id="ref-32"></a>
-[32] R Core Team, “Stop Function Execution,” *R Documentation*, paquete `base`, entrada `stop`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/stop.html>. Consultado: 29 dic. 2026.
+[32] H. Wickham *et al.*, “Save a ggplot (or other grid object) with sensible defaults,” *ggplot2*, documentación en línea, s. f. [En línea]. Disponible en: <https://ggplot2.tidyverse.org/reference/ggsave.html>. Consultado: 29 dic. 2026.
 
 <a id="ref-33"></a>
-[33] R Core Team, “Warning Messages,” *R Documentation*, paquete `base`, entrada `warning`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/warning.html>. Consultado: 29 dic. 2026.
+[33] R Core Team, “Condition Handling and Recovery,” *R Documentation*, paquete `base`, entrada `conditions`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/conditions.html>. Consultado: 29 dic. 2026.
 
 <a id="ref-34"></a>
-[34] R Core Team, “‘Not Available’ / Missing Values,” *R Documentation*, paquete `base`, entrada `NA`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/NA.html>. Consultado: 29 dic. 2026.
+[34] R Core Team, “Stop Function Execution,” *R Documentation*, paquete `base`, entrada `stop`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/stop.html>. Consultado: 29 dic. 2026.
 
 <a id="ref-35"></a>
-[35] R Core Team, “Apply a Function over a List or Vector,” *R Documentation*, paquete `base`, entrada `lapply`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/lapply.html>. Consultado: 29 dic. 2026.
+[35] R Core Team, “Warning Messages,” *R Documentation*, paquete `base`, entrada `warning`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/warning.html>. Consultado: 29 dic. 2026.
 
 <a id="ref-36"></a>
-[36] H. Wickham, “Unit Testing for R,” *testthat*, documentación en línea, s. f. [En línea]. Disponible en: <https://testthat.r-lib.org/>. Consultado: 29 dic. 2026.
+[36] R Core Team, “‘Not Available’ / Missing Values,” *R Documentation*, paquete `base`, entrada `NA`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/NA.html>. Consultado: 29 dic. 2026.
 
 <a id="ref-37"></a>
-[37] R Core Team, “Debug a Function,” *R Documentation*, paquete `base`, entrada `debug`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/debug.html>. Consultado: 29 dic. 2026.
+[37] R Core Team, “Apply a Function over a List or Vector,” *R Documentation*, paquete `base`, entrada `lapply`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/lapply.html>. Consultado: 29 dic. 2026.
 
 <a id="ref-38"></a>
-[38] R Core Team, “Environment Browser,” *R Documentation*, paquete `base`, entrada `browser`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/browser.html>. Consultado: 29 dic. 2026.
+[38] H. Wickham, “Unit Testing for R,” *testthat*, documentación en línea, s. f. [En línea]. Disponible en: <https://testthat.r-lib.org/>. Consultado: 29 dic. 2026.
 
 <a id="ref-39"></a>
-[39] R Core Team, “Get and Print Call Stacks,” *R Documentation*, paquete `base`, entrada `traceback`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/traceback.html>. Consultado: 29 dic. 2026.
+[39] R Core Team, “Debug a Function,” *R Documentation*, paquete `base`, entrada `debug`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/debug.html>. Consultado: 29 dic. 2026.
 
 <a id="ref-40"></a>
-[40] H. Wickham, “Run a test,” *testthat*, documentación en línea, s. f. [En línea]. Disponible en: <https://testthat.r-lib.org/reference/test_that.html>. Consultado: 29 dic. 2026.
+[40] R Core Team, “Environment Browser,” *R Documentation*, paquete `base`, entrada `browser`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/browser.html>. Consultado: 29 dic. 2026.
 
 <a id="ref-41"></a>
-[41] H. Wickham, “Do you expect an error, warning, message, or other condition?” *testthat*, documentación en línea, s. f. [En línea]. Disponible en: <https://testthat.r-lib.org/reference/expect_error.html>. Consultado: 29 dic. 2026.
+[41] R Core Team, “Get and Print Call Stacks,” *R Documentation*, paquete `base`, entrada `traceback`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/traceback.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-42"></a>
+[42] H. Wickham, “Run a test,” *testthat*, documentación en línea, s. f. [En línea]. Disponible en: <https://testthat.r-lib.org/reference/test_that.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-43"></a>
+[43] H. Wickham, “Do you expect an error, warning, message, or other condition?” *testthat*, documentación en línea, s. f. [En línea]. Disponible en: <https://testthat.r-lib.org/reference/expect_error.html>. Consultado: 29 dic. 2026.
 
 [Volver a los contenidos](#contenidos)

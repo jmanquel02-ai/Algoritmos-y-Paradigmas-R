@@ -191,19 +191,22 @@ los siguientes tiempos de procesamiento, expresados en milisegundos.
 | 300 | 5,000 | 0,4688 | 0,0488 |
 | 739 | 32,500 | 0,9375 | 0,0293 |
 
-Los resultados muestran que la función nativa `order()` presentó
-el menor tiempo de ejecución en los tres tamaños evaluados.
-Para los 739 registros, el ordenamiento por inserción tardó
-aproximadamente 1.109 veces lo que tardó `order()` en esta ejecución.
+En esta ejecución, `order()` registró el menor tiempo para los tres
+tamaños. Con 739 vuelos, la inserción tardó más de mil veces lo que
+tardó `order()` (32,500 ms frente a 0,0293 ms por ordenamiento).
 
-Esta diferencia permite observar la influencia que tienen tanto
-la elección del algoritmo como su implementación sobre el
-rendimiento de un programa.
+¿Por qué `order()` tardó menos con 739 vuelos que con 300? La diferencia
+entre 0,0488 ms y 0,0293 ms es de 0,0195 ms por ordenamiento. Cambian
+tanto el tamaño como los datos de entrada y cada lote se mide en un
+momento distinto. Estas mediciones por sí solas no permiten identificar
+la causa de la diferencia ni concluir que agregar vuelos acelere el
+ordenamiento.
 
-Los tiempos pueden variar según el equipo, la carga del sistema
-y la versión de R. Las mediciones tienen fines ilustrativos y
-no constituyen una demostración de la complejidad teórica
-de los algoritmos.
+Los tiempos pueden variar según el equipo, la carga del sistema y la
+versión de R. Para reproducir la comparación, comprueba primero que los
+tres métodos devuelvan los mismos índices, incluso cuando hay empates.
+La tabla ilustra el rendimiento de estas implementaciones en una ejecución.
+Determinar su complejidad requiere analizar los algoritmos.
 
 ## Análisis del lenguaje R
 

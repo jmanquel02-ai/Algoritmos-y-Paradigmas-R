@@ -105,6 +105,52 @@ resumen <- do.call(rbind, filas)
 Este es un ejemplo de programación funcional en R. Para inspeccionar
 un grupo en la consola, ejecuta `resumir_parcela(parcelas[["9"]])`.
 
+#### Diagrama de clases UML de las estructuras de datos
+
+El diagrama representa objetos de R. El programa no define clases propias.
+`DatosParcela` es la etiqueta que usamos para mostrar las columnas de cada
+`data.frame` que devuelve `split()` dentro de la lista `parcelas`.
+
+```mermaid
+classDiagram
+    direction TB
+    class parcelas {
+        <<list>>
+        claves 7, 9, 11, 13, 16
+    }
+    class DatosParcela {
+        <<data.frame>>
+        parcela
+        area_m2
+        arbol
+        grupo
+        dap_cm
+        altura_m
+    }
+    class filas {
+        <<list>>
+        5 tablas de una fila
+    }
+    class resumen {
+        <<data.frame>>
+        parcela
+        area_m2
+        arboles
+        dap_medio_cm
+        arboles_ha
+    }
+    parcelas "1" o-- "5" DatosParcela : agrupa con split()
+    parcelas ..> filas : lapply(parcelas, resumir_parcela)
+    filas ..> resumen : do.call(rbind, filas)
+```
+
+El rombo indica que una lista contiene cinco tablas, una por parcela.
+Las flechas punteadas muestran cómo se obtiene cada resultado.
+Por ejemplo, `parcelas[["9"]]` contiene 68 árboles. Al aplicar
+`resumir_parcela()` con `lapply()`, esa tabla aporta una fila a la lista
+`filas`. Finalmente, `do.call(rbind, filas)` construye `resumen` con
+cinco filas, una por parcela.
+
 ### 3. Comparar los máximos
 
 ```r

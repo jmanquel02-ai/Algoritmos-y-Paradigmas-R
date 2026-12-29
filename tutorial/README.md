@@ -36,6 +36,8 @@ las características particulares del lenguaje.
 9. [Manejo de errores](#9-manejo-de-errores)
 10. [Pruebas y depuración](#10-pruebas-y-depuración)
 
+[Referencias](#referencias)
+
 ---
 
 ## 1. Preparación del entorno
@@ -60,7 +62,7 @@ el desarrollo del presente tutorial.
 
 ### 1.2. Instalación de R
 
-1. Acceder al sitio oficial de CRAN:
+1. Acceder al sitio oficial de CRAN [\[1\]](#ref-1):
    https://cran.r-project.org/
 
 2. Seleccionar la opción `Download R for Windows`.
@@ -82,7 +84,7 @@ RStudio es un entorno de desarrollo integrado que facilita
 la escritura, ejecución, visualización y depuración de
 programas en R.
 
-1. Acceder al sitio oficial de Posit:
+1. Acceder al sitio oficial de Posit [\[2\]](#ref-2):
    https://posit.co/download/rstudio-desktop/
 
 2. Descargar RStudio Desktop en su edición gratuita.
@@ -302,7 +304,7 @@ disponible en el siguiente enlace:
 
 En este capítulo se presentan los elementos fundamentales
 del lenguaje R, incluyendo la asignación de variables,
-constantes, tipos de datos y operadores.
+constantes, tipos de datos y operadores [\[3\]](#ref-3).
 
 ### 3.1. Variables y asignación
 
@@ -361,7 +363,7 @@ preferentemente `<-`.
 R proporciona variables predefinidas que se pueden usar directamente.
 Por ejemplo, `pi` contiene una aproximación de π y los vectores `letters`
 y `LETTERS` contienen las 26 letras del alfabeto inglés en minúsculas
-y mayúsculas, respectivamente.
+y mayúsculas, respectivamente [\[4\]](#ref-4).
 
 Estos nombres se pueden **enmascarar**. Si escribes `pi <- 3`, R crea
 una variable que oculta el valor predefinido en ese entorno. La siguiente
@@ -375,7 +377,7 @@ local({
 })
 ```
 
-En cambio, `TRUE`, `FALSE`, `NULL`, `NA` e `Inf` son **palabras reservadas**.
+En cambio, `TRUE`, `FALSE`, `NULL`, `NA` e `Inf` son **palabras reservadas** [\[5\]](#ref-5).
 Representan los dos valores lógicos, el objeto nulo, un valor faltante y
 el infinito positivo, respectivamente. R no admite una asignación como
 `TRUE <- 1`.
@@ -735,7 +737,7 @@ condición de aprobación mediante operadores relacionales.
 Para comprobar la equivalencia de ambas implementaciones
 se utilizó la función `stopifnot()`, junto con
 `all.equal()` e `isTRUE()`, permitiendo detectar posibles
-diferencias en los resultados numéricos.
+diferencias en los resultados numéricos [\[6\]](#ref-6).
 
 ![Ejecución del script de fundamentos](./imagenes/02_fundamentos.png)
 
@@ -749,12 +751,6 @@ disponible en el siguiente enlace:
 
 [Consultar código fuente: 02_fundamentos.R](./scripts/02_fundamentos.R)
 
-### Referencia del capítulo
-
-R Core Team. *An Introduction to R*.
-
-https://cran.r-project.org/doc/manuals/r-release/R-intro.html
-
 
 ---
 
@@ -762,7 +758,7 @@ https://cran.r-project.org/doc/manuals/r-release/R-intro.html
 
 Las estructuras de control permiten modificar el orden de
 ejecución de las instrucciones de un programa mediante
-condiciones e iteraciones.
+condiciones e iteraciones [\[7\]](#ref-7).
 
 ### 4.1. Estructuras condicionales
 
@@ -796,7 +792,7 @@ el primer bloque cuya condición resulte verdadera.
 ### 4.2. Condicionales vectorizados
 
 La función `ifelse()` permite evaluar condiciones sobre
-múltiples elementos de un vector.
+múltiples elementos de un vector [\[8\]](#ref-8).
 
 ```r
 notas <- c(5.5, 3.2, 6.1, 4.0, 2.8)
@@ -980,11 +976,6 @@ en R. Fuente: elaboración propia.*
 
 [Consultar código fuente: 03_control_flujo.R](./scripts/03_control_flujo.R)
 
-### Referencias del capítulo
-
-- R Core Team. [Control Flow](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Control.html).
-- R Core Team. [Conditional Element Selection](https://stat.ethz.ch/R-manual/R-devel/library/base/html/ifelse.html).
-
 
 ## 5. Modularización
 
@@ -1005,7 +996,7 @@ Una función es un bloque de código reutilizable que puede
 recibir argumentos, realizar operaciones y devolver un resultado.
 
 En R, las funciones se definen mediante la palabra reservada
-`function()`.
+`function` [\[9\]](#ref-9).
 
 Su estructura general es la siguiente:
 
@@ -1082,7 +1073,7 @@ stopifnot(identical(original, c(5, 4, 7)),
 
 R puede compartir el vector mientras solo se lee. Al sustituir el primer
 elemento de `x`, se modifica una copia local. Este comportamiento se conoce
-como **copia al modificar**. Los entornos de R tienen una semántica diferente.
+como **copia al modificar** [\[10\]](#ref-10). Los entornos de R tienen una semántica diferente.
 
 ### 5.2. Cálculo y presentación de resultados
 
@@ -1125,7 +1116,7 @@ de las condiciones establecidas no se cumple.
 
 Posteriormente, se utiliza la función `weighted.mean()`,
 perteneciente al paquete `stats`, para calcular el promedio
-ponderado.
+ponderado [\[11\]](#ref-11).
 
 #### Ejemplo de utilización
 
@@ -1217,7 +1208,7 @@ conveniente separar sus componentes en diferentes archivos.
 
 En R es posible organizar funciones relacionadas dentro
 de un archivo independiente y utilizarlas desde otro
-mediante la función `source()`.
+mediante la función `source()` [\[12\]](#ref-12).
 
 Para este ejemplo se utilizarán dos archivos:
 
@@ -1259,7 +1250,7 @@ stats::weighted.mean(notas, pesos)
 ```
 
 El operador `::` permite acceder a una función exportada
-por un paquete específico.
+por un paquete específico [\[13\]](#ref-13).
 
 A diferencia de un archivo cargado mediante `source()`,
 un paquete dispone de su propio espacio de nombres
@@ -1420,24 +1411,6 @@ disponible en los siguientes enlaces:
 - [Programa principal: 04_modularizacion.R](./scripts/04_modularizacion.R)
 - [Funciones auxiliares: funciones_notas.R](./scripts/funciones_notas.R)
 
-### Referencias del capítulo
-
-R Core Team. *Function Definition*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/function.html
-
-R Core Team. *Weighted Arithmetic Mean*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/stats/html/weighted.mean.html
-
-R Core Team. *Read R Code from a File, a Connection or Expressions*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/source.html
-
-R Core Team. *Double Colon and Triple Colon Operators*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/ns-dblcolon.html
-
 
 ## 6. Estructuras de datos
 
@@ -1446,7 +1419,7 @@ manipular y recorrer conjuntos de información.
 
 Una de las principales características del lenguaje R es su
 capacidad para trabajar con colecciones de datos mediante
-operaciones vectorizadas y funciones especializadas.
+operaciones vectorizadas y funciones especializadas [\[3\]](#ref-3).
 
 En este capítulo se estudiarán cinco estructuras fundamentales.
 
@@ -1523,7 +1496,7 @@ La siguiente tabla presenta algunas operaciones de acceso.
 ### 6.2. Matrices
 
 Una matriz es una estructura bidimensional que organiza
-elementos en filas y columnas.
+elementos en filas y columnas [\[14\]](#ref-14).
 
 En este ejemplo se utilizará una matriz numérica para
 representar las calificaciones de tres estudiantes
@@ -1621,7 +1594,7 @@ Otras operaciones de acceso son:
 ### 6.3. Operaciones sobre matrices
 
 R dispone de funciones que permiten aplicar operaciones
-sobre las filas y columnas de una matriz.
+sobre las filas y columnas de una matriz [\[15\]](#ref-15).
 
 Una de estas funciones es `apply()`, cuya estructura
 general es:
@@ -1680,7 +1653,7 @@ anteriormente para procesar múltiples estudiantes.
 #### Cálculo de promedios por evaluación
 
 La función `colMeans()` permite calcular la media
-aritmética de cada columna de una matriz numérica.
+aritmética de cada columna de una matriz numérica [\[16\]](#ref-16).
 
 ```r
 print(round(colMeans(notas), 2))
@@ -1711,7 +1684,7 @@ Otras funciones especializadas disponibles en R son:
 ### 6.4. Listas
 
 Las listas permiten almacenar elementos de diferentes
-tipos y estructuras dentro de un mismo objeto.
+tipos y estructuras dentro de un mismo objeto [\[17\]](#ref-17).
 
 Por ejemplo, una lista puede contener cadenas de texto,
 números, valores lógicos, vectores, matrices e incluso
@@ -1776,7 +1749,7 @@ que el segundo extrae el elemento seleccionado.
 ### 6.5. Data frames
 
 Un `data.frame` es una estructura tabular bidimensional
-que permite almacenar columnas de distintos tipos de datos.
+que permite almacenar columnas de distintos tipos de datos [\[18\]](#ref-18).
 
 Cada columna representa una variable y cada fila
 representa una observación o registro.
@@ -1840,7 +1813,7 @@ correspondiente a cada estudiante.
 ### 6.6. Factores
 
 Los factores son estructuras utilizadas para representar
-datos categóricos mediante un conjunto de niveles.
+datos categóricos mediante un conjunto de niveles [\[19\]](#ref-19).
 
 Algunos ejemplos de variables categóricas son:
 
@@ -2090,36 +2063,6 @@ disponible en los siguientes enlaces:
 - [Programa principal: 05_estructuras_datos.R](./scripts/05_estructuras_datos.R)
 - [Funciones auxiliares: funciones_notas.R](./scripts/funciones_notas.R)
 
-### Referencias del capítulo
-
-R Core Team. *An Introduction to R*.
-
-https://cran.r-project.org/doc/manuals/r-release/R-intro.html
-
-R Core Team. *Matrices*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/matrix.html
-
-R Core Team. *Apply Functions Over Array Margins*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/apply.html
-
-R Core Team. *Lists – Generic and Dotted Pairs*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/list.html
-
-R Core Team. *Data Frames*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/data.frame.html
-
-R Core Team. *Factors*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/factor.html
-
-R Core Team. *Form Row and Column Sums and Means*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/colSums.html
-
 
 ## 7. Paradigmas de programación
 
@@ -2128,7 +2071,7 @@ organizar, diseñar y desarrollar soluciones computacionales.
 
 R es un lenguaje multiparadigma que permite combinar
 diferentes enfoques de programación, entre los que destacan
-la programación imperativa, funcional y orientada a objetos.
+la programación imperativa, funcional y orientada a objetos [\[20\]](#ref-20).
 
 Además, proporciona mecanismos de vectorización que permiten
 realizar operaciones sobre colecciones completas de datos.
@@ -2267,7 +2210,7 @@ recibirse como argumentos y devolverse como resultado
 de otras funciones.
 
 Entre las funciones de orden superior disponibles
-en R se encuentran las siguientes:
+en R se encuentran las siguientes [\[21\]](#ref-21):
 
 | Función | Propósito |
 |---|---|
@@ -2390,7 +2333,7 @@ crear_criterio <- function(minimo) {
 
 La función `force()` permite evaluar el argumento `minimo`
 durante la creación de la clausura, considerando que R
-utiliza evaluación perezosa de argumentos.
+utiliza evaluación perezosa de argumentos [\[22\]](#ref-22).
 
 A partir de esta implementación es posible crear
 diferentes criterios de aprobación.
@@ -2491,10 +2434,10 @@ Resultado esperado:
 #### Definición de métodos
 
 El sistema S3 permite definir métodos siguiendo
-la convención de nombres `funcion.clase`.
+la convención de nombres `funcion.clase` [\[23\]](#ref-23).
 
 En este ejemplo se implementará un método personalizado
-para la función genérica `print()`.
+para la función genérica `print()` [\[24\]](#ref-24).
 
 ```r
 print.resumen_curso <- function(x, ...) {
@@ -2692,32 +2635,6 @@ disponible en el siguiente enlace:
 
 [Consultar código fuente: 06_paradigmas.R](./scripts/06_paradigmas.R)
 
-### Referencias del capítulo
-
-R Core Team. *An Introduction to R*.
-
-https://cran.r-project.org/doc/manuals/r-release/R-intro.html
-
-R Core Team. *R Language Definition*.
-
-https://cran.r-project.org/doc/manuals/r-release/R-lang.html
-
-R Core Team. *Common Higher-Order Functions in Functional Programming Languages*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/funprog.html
-
-R Core Team. *Force Evaluation of an Argument*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/force.html
-
-R Core Team. *Class Methods*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/UseMethod.html
-
-R Core Team. *Print Values*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/print.html
-
 
 ## 8. Bibliotecas y paquetes
 
@@ -2741,7 +2658,7 @@ de un gráfico de rendimiento académico.
 CRAN (*Comprehensive R Archive Network*) es una red
 de servidores que distribuye el lenguaje R,
 su documentación y numerosos paquetes desarrollados
-por la comunidad.
+por la comunidad [\[1\]](#ref-1).
 
 El repositorio se encuentra disponible en:
 
@@ -2764,7 +2681,7 @@ Para este capítulo se utilizará el paquete `ggplot2`.
 ### 8.2. Instalación de paquetes
 
 La función `install.packages()` permite descargar e
-instalar paquetes disponibles en repositorios como CRAN.
+instalar paquetes disponibles en repositorios como CRAN [\[25\]](#ref-25).
 
 Desde la consola de RStudio se deberá ejecutar:
 
@@ -2789,7 +2706,7 @@ una advertencia relacionada con Rtools.
 
 Rtools proporciona herramientas necesarias para
 compilar determinados paquetes desde su código fuente
-en Windows.
+en Windows [\[26\]](#ref-26).
 
 Cuando existen versiones binarias precompiladas
 compatibles, normalmente es posible instalarlas
@@ -2854,7 +2771,7 @@ que permite identificar el problema.
 
 El paquete `ggplot2` permite construir gráficos mediante
 una gramática de gráficos basada en la combinación
-de diferentes componentes y capas.
+de diferentes componentes y capas [\[27\]](#ref-27).
 
 Entre sus componentes principales se encuentran:
 
@@ -2862,10 +2779,10 @@ Entre sus componentes principales se encuentran:
 |---|---|
 | `ggplot()` | Inicializa el gráfico y establece los datos. |
 | `aes()` | Define la relación entre variables y propiedades visuales. |
-| `geom_col()` | Representa valores mediante barras. |
+| `geom_col()` | Representa valores mediante barras [\[28\]](#ref-28). |
 | `geom_point()` | Representa observaciones mediante puntos. |
 | `geom_line()` | Representa datos mediante líneas. |
-| `geom_hline()` | Incorpora líneas horizontales de referencia. |
+| `geom_hline()` | Incorpora líneas horizontales de referencia [\[29\]](#ref-29). |
 | `geom_text()` | Agrega etiquetas de texto. |
 | `labs()` | Define títulos y etiquetas. |
 | `theme()` | Personaliza la apariencia del gráfico. |
@@ -3038,7 +2955,7 @@ almacenarse en diferentes formatos de archivo,
 entre ellos PNG, JPEG, PDF y SVG.
 
 La función `ggsave()` permite especificar el archivo
-de destino, el gráfico y sus dimensiones.
+de destino, el gráfico y sus dimensiones [\[30\]](#ref-30).
 
 ```r
 ggsave(
@@ -3182,38 +3099,6 @@ disponible en el siguiente enlace:
 
 [Consultar código fuente: 07_bibliotecas.R](./scripts/07_bibliotecas.R)
 
-### Referencias del capítulo
-
-R Core Team. *The Comprehensive R Archive Network*.
-
-https://cran.r-project.org/
-
-R Core Team. *Install Packages from Repositories*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/utils/html/install.packages.html
-
-R Core Team. *Rtools for Windows*.
-
-https://cran.r-project.org/bin/windows/Rtools/
-
-Wickham, H. et al. *ggplot2: Create Elegant Data
-Visualisations Using the Grammar of Graphics*.
-
-https://ggplot2.tidyverse.org/
-
-ggplot2. *Bar charts*.
-
-https://ggplot2.tidyverse.org/reference/geom_bar.html
-
-ggplot2. *Reference lines: horizontal, vertical,
-and diagonal*.
-
-https://ggplot2.tidyverse.org/reference/geom_abline.html
-
-ggplot2. *Save a ggplot with sensible defaults*.
-
-https://ggplot2.tidyverse.org/reference/ggsave.html
-
 
 ## 9. Manejo de errores
 
@@ -3233,7 +3118,7 @@ informativos.
 ### 9.1. Tipos de condiciones
 
 Entre los mecanismos disponibles en R se encuentran
-los siguientes:
+los siguientes [\[31\]](#ref-31):
 
 | Función | Propósito |
 |---|---|
@@ -3247,7 +3132,7 @@ los siguientes:
 #### Generación de errores
 
 La función `stop()` permite interrumpir una operación
-cuando se detecta una condición inválida.
+cuando se detecta una condición inválida [\[32\]](#ref-32).
 
 ```r
 nota <- 8.0
@@ -3269,7 +3154,7 @@ actual del script.
 #### Generación de advertencias
 
 La función `warning()` permite informar al usuario
-sobre una situación que requiere atención.
+sobre una situación que requiere atención [\[33\]](#ref-33).
 
 ```r
 nota <- NA
@@ -3417,7 +3302,7 @@ excepcionales.
 La función deberá comprobar que:
 
 - Se reciba una sola calificación.
-- El valor se encuentre disponible.
+- El valor se encuentre disponible [\[34\]](#ref-34).
 - El dato sea numérico.
 - El número sea finito.
 - La calificación pertenezca al intervalo permitido.
@@ -3540,7 +3425,7 @@ de registros que contienen tipos de datos incorrectos.
 
 La función `vapply()` permite aplicar una función
 a cada elemento de una colección, especificando
-el tipo y la longitud esperados del resultado.
+el tipo y la longitud esperados del resultado [\[35\]](#ref-35).
 
 ```r
 resultados <- vapply(
@@ -3763,32 +3648,6 @@ disponible en el siguiente enlace:
 
 [Consultar código fuente: 08_manejo_errores.R](./scripts/08_manejo_errores.R)
 
-### Referencias del capítulo
-
-R Core Team. *Condition Handling and Recovery*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/conditions.html
-
-R Core Team. *Stop Function Execution*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/stop.html
-
-R Core Team. *Warning Messages*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/warning.html
-
-R Core Team. *Apply a Function over a List or Vector*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/lapply.html
-
-R Core Team. *Missing Values*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/NA.html
-
-R Core Team. *Ensure the Truth of R Expressions*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/stopifnot.html
-
 
 ## 10. Pruebas y depuración
 
@@ -3815,12 +3674,12 @@ se encuentran las siguientes:
 
 | Herramienta | Propósito |
 |---|---|
-| `stopifnot()` | Verificar el cumplimiento de condiciones. |
-| `testthat` | Desarrollar y ejecutar pruebas unitarias. |
-| `debug()` | Activar la depuración de una función. |
+| `stopifnot()` | Verificar el cumplimiento de condiciones [\[6\]](#ref-6). |
+| `testthat` | Desarrollar y ejecutar pruebas unitarias [\[36\]](#ref-36). |
+| `debug()` | Activar la depuración de una función [\[37\]](#ref-37). |
 | `debugonce()` | Depurar una función durante su próxima ejecución. |
-| `browser()` | Pausar la ejecución e inspeccionar variables. |
-| `traceback()` | Consultar la secuencia de llamadas que produjo un error. |
+| `browser()` | Pausar la ejecución e inspeccionar variables [\[38\]](#ref-38). |
+| `traceback()` | Consultar la secuencia de llamadas que produjo un error [\[39\]](#ref-39). |
 | `undebug()` | Desactivar la depuración de una función. |
 
 La utilización de estas herramientas facilita
@@ -3946,7 +3805,7 @@ para comprobar el comportamiento de una implementación.
 
 | Función | Descripción |
 |---|---|
-| `test_that()` | Agrupa comprobaciones relacionadas con un comportamiento. |
+| `test_that()` | Agrupa comprobaciones relacionadas con un comportamiento [\[40\]](#ref-40). |
 | `expect_equal()` | Comprueba la equivalencia entre dos resultados. |
 | `expect_identical()` | Comprueba la identidad estricta entre dos objetos. |
 | `expect_true()` | Comprueba que una expresión sea verdadera. |
@@ -4082,7 +3941,7 @@ situaciones en las que los datos proporcionados
 no cumplen los requerimientos del programa.
 
 Para ello se utiliza la función `expect_error()`,
-que permite comprobar si una expresión genera un error.
+que permite comprobar si una expresión genera un error [\[41\]](#ref-41).
 
 Se evaluarán las siguientes situaciones:
 
@@ -4429,35 +4288,6 @@ Las instrucciones que provocan errores intencionales
 se mantienen comentadas en el archivo fuente para evitar
 que interrumpan la ejecución normal de las pruebas.
 
-### Referencias del capítulo
-
-R Core Team. *Ensure the Truth of R Expressions*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/stopifnot.html
-
-R Core Team. *Debug a Function*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/debug.html
-
-R Core Team. *Environment Browser*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/browser.html
-
-R Core Team. *Get and Print Call Stacks*.
-
-https://stat.ethz.ch/R-manual/R-devel/library/base/html/traceback.html
-
-testthat. *Unit Testing for R*.
-
-https://testthat.r-lib.org/
-
-testthat. *Create a test*.
-
-https://testthat.r-lib.org/reference/test_that.html
-
-testthat. *Expectations for errors, warnings and messages*.
-
-https://testthat.r-lib.org/reference/expect_error.html
 
 ---
 
@@ -4483,5 +4313,133 @@ Para practicar, vuelve al [capítulo 7](#7-paradigmas-de-programación)
 y cambia el mínimo de 4,0 a 5,0. Antes de ejecutar el código,
 predice quiénes aprobarán. Luego compara tu respuesta con
 `names(promedios)[promedios >= 5.0]`.
+
+## Referencias
+
+*La abreviatura «s. f.» indica que no se confirmó una fecha de publicación.
+Cuando no se verificó un DOI, se indica la URL del recurso.*
+
+<a id="ref-1"></a>
+[1] R Core Team, *The Comprehensive R Archive Network*, s. f. [En línea]. Disponible en: <https://cran.r-project.org/>. Consultado: 29 dic. 2026.
+
+<a id="ref-2"></a>
+[2] Posit, “RStudio Desktop,” *Posit*, s. f. [En línea]. Disponible en: <https://posit.co/download/rstudio-desktop/>. Consultado: 29 dic. 2026.
+
+<a id="ref-3"></a>
+[3] W. N. Venables, D. M. Smith y R Core Team, *An Introduction to R*, ver. 4.6.2, 29 oct. 2026. [En línea]. Disponible en: <https://cran.r-project.org/doc/manuals/r-release/R-intro.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-4"></a>
+[4] R Core Team, “Built-in Constants,” *R Documentation*, paquete `base`, entrada `Constants`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/Constants.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-5"></a>
+[5] R Core Team, “Reserved Words in R,” *R Documentation*, paquete `base`, entrada `Reserved`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/Reserved.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-6"></a>
+[6] R Core Team, “Ensure the Truth of R Expressions,” *R Documentation*, paquete `base`, entrada `stopifnot`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/stopifnot.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-7"></a>
+[7] R Core Team, “Control Flow,” *R Documentation*, paquete `base`, entrada `Control`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/Control.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-8"></a>
+[8] R Core Team, “Conditional Element Selection,” *R Documentation*, paquete `base`, entrada `ifelse`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/ifelse.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-9"></a>
+[9] R Core Team, “Function Definition,” *R Documentation*, paquete `base`, entrada `function`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/function.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-10"></a>
+[10] H. Wickham, “Names and values,” en *Advanced R*, 2.ª ed., cap. 2, sec. 2.3, “Copy-on-modify,” Chapman and Hall/CRC, 2019. [En línea]. Disponible en: <https://adv-r.hadley.nz/names-values.html#copy-on-modify>. Consultado: 29 dic. 2026.
+
+<a id="ref-11"></a>
+[11] R Core Team, “Weighted Arithmetic Mean,” *R Documentation*, paquete `stats`, entrada `weighted.mean`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/stats/html/weighted.mean.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-12"></a>
+[12] R Core Team, “Read R Code from a File, a Connection or Expressions,” *R Documentation*, paquete `base`, entrada `source`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/source.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-13"></a>
+[13] R Core Team, “Double Colon and Triple Colon Operators,” *R Documentation*, paquete `base`, entrada `ns-dblcolon`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/ns-dblcolon.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-14"></a>
+[14] R Core Team, “Matrices,” *R Documentation*, paquete `base`, entrada `matrix`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/matrix.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-15"></a>
+[15] R Core Team, “Apply Functions Over Array Margins,” *R Documentation*, paquete `base`, entrada `apply`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/apply.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-16"></a>
+[16] R Core Team, “Form Row and Column Sums and Means,” *R Documentation*, paquete `base`, entrada `colSums`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/colSums.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-17"></a>
+[17] R Core Team, “Lists - Generic and Dotted Pairs,” *R Documentation*, paquete `base`, entrada `list`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/list.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-18"></a>
+[18] R Core Team, “Data Frames,” *R Documentation*, paquete `base`, entrada `data.frame`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/data.frame.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-19"></a>
+[19] R Core Team, “Factors,” *R Documentation*, paquete `base`, entrada `factor`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/factor.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-20"></a>
+[20] R Core Team, *The R Language Definition*, ver. 4.6.2, 29 oct. 2026. [En línea]. Disponible en: <https://cran.r-project.org/doc/manuals/r-release/R-lang.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-21"></a>
+[21] R Core Team, “Common Higher-Order Functions in Functional Programming Languages,” *R Documentation*, paquete `base`, entrada `funprog`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/funprog.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-22"></a>
+[22] R Core Team, “Force Evaluation of an Argument,” *R Documentation*, paquete `base`, entrada `force`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/force.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-23"></a>
+[23] R Core Team, “Class Methods,” *R Documentation*, paquete `base`, entrada `UseMethod`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/UseMethod.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-24"></a>
+[24] R Core Team, “Print Values,” *R Documentation*, paquete `base`, entrada `print`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/print.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-25"></a>
+[25] R Core Team, “Install Packages from Repositories or Local Files,” *R Documentation*, paquete `utils`, entrada `install.packages`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/utils/html/install.packages.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-26"></a>
+[26] R Core Team, “RTools: Toolchains for building R and R packages from source on Windows,” *CRAN*, s. f. [En línea]. Disponible en: <https://cran.r-project.org/bin/windows/Rtools/>. Consultado: 29 dic. 2026.
+
+<a id="ref-27"></a>
+[27] H. Wickham *et al.*, “Create Elegant Data Visualisations Using the Grammar of Graphics,” *ggplot2*, documentación en línea, s. f. [En línea]. Disponible en: <https://ggplot2.tidyverse.org/>. Consultado: 29 dic. 2026.
+
+<a id="ref-28"></a>
+[28] H. Wickham *et al.*, “Bar charts,” *ggplot2*, documentación en línea, s. f. [En línea]. Disponible en: <https://ggplot2.tidyverse.org/reference/geom_bar.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-29"></a>
+[29] H. Wickham *et al.*, “Reference lines: horizontal, vertical, and diagonal,” *ggplot2*, documentación en línea, s. f. [En línea]. Disponible en: <https://ggplot2.tidyverse.org/reference/geom_abline.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-30"></a>
+[30] H. Wickham *et al.*, “Save a ggplot (or other grid object) with sensible defaults,” *ggplot2*, documentación en línea, s. f. [En línea]. Disponible en: <https://ggplot2.tidyverse.org/reference/ggsave.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-31"></a>
+[31] R Core Team, “Condition Handling and Recovery,” *R Documentation*, paquete `base`, entrada `conditions`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/conditions.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-32"></a>
+[32] R Core Team, “Stop Function Execution,” *R Documentation*, paquete `base`, entrada `stop`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/stop.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-33"></a>
+[33] R Core Team, “Warning Messages,” *R Documentation*, paquete `base`, entrada `warning`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/warning.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-34"></a>
+[34] R Core Team, “‘Not Available’ / Missing Values,” *R Documentation*, paquete `base`, entrada `NA`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/NA.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-35"></a>
+[35] R Core Team, “Apply a Function over a List or Vector,” *R Documentation*, paquete `base`, entrada `lapply`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/lapply.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-36"></a>
+[36] H. Wickham, “Unit Testing for R,” *testthat*, documentación en línea, s. f. [En línea]. Disponible en: <https://testthat.r-lib.org/>. Consultado: 29 dic. 2026.
+
+<a id="ref-37"></a>
+[37] R Core Team, “Debug a Function,” *R Documentation*, paquete `base`, entrada `debug`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/debug.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-38"></a>
+[38] R Core Team, “Environment Browser,” *R Documentation*, paquete `base`, entrada `browser`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/browser.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-39"></a>
+[39] R Core Team, “Get and Print Call Stacks,” *R Documentation*, paquete `base`, entrada `traceback`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/traceback.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-40"></a>
+[40] H. Wickham, “Run a test,” *testthat*, documentación en línea, s. f. [En línea]. Disponible en: <https://testthat.r-lib.org/reference/test_that.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-41"></a>
+[41] H. Wickham, “Do you expect an error, warning, message, or other condition?” *testthat*, documentación en línea, s. f. [En línea]. Disponible en: <https://testthat.r-lib.org/reference/expect_error.html>. Consultado: 29 dic. 2026.
 
 [Volver a los contenidos](#contenidos)

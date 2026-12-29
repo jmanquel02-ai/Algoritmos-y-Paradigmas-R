@@ -14,11 +14,11 @@ error en un año que dejamos fuera del ajuste.
 ## Uso de R y procedencia de los datos
 
 Rob J. Hyndman y George Athanasopoulos estudian este problema en
-[Forecasting: Principles and Practice, capítulo 10, ejemplo de demanda eléctrica](https://otexts.com/fpp3/dynamic-regression.html#example-forecasting-electricity-demand).
+[Forecasting: Principles and Practice, capítulo 10, ejemplo de demanda eléctrica](https://otexts.com/fpp3/dynamic-regression.html#example-forecasting-electricity-demand) [\[1\]](#ref-1).
 En ese apartado se ve el código en R que agrupa las observaciones de
 `vic_elec` por día e incorpora la temperatura al cuadrado y el tipo de día.
 El [prefacio de la edición en R](https://otexts.com/fpp3/preface.html)
-describe los paquetes que utilizan.
+describe los paquetes que utilizan [\[1\]](#ref-1).
 
 El libro modela la demanda total diaria de 2014 mediante regresión con
 errores de serie temporal. En esta adaptación didáctica usamos un índice
@@ -26,7 +26,7 @@ de demanda media diaria, tres regresiones sencillas con `lm()` y una
 evaluación cronológica. El análisis es propio.
 
 La [documentación de vic_elec](https://tsibbledata.tidyverts.org/reference/vic_elec.html)
-identifica como fuente al Australian Energy Market Operator (AEMO).
+identifica como fuente al Australian Energy Market Operator (AEMO) [\[2\]](#ref-2).
 La demanda corresponde al estado de Victoria, Australia. La temperatura
 se midió en Melbourne, en la estación 086071. Una sola estación sirve
 como aproximación a las condiciones del estado.
@@ -102,7 +102,7 @@ curva <- lm(indice ~ maxima_c + I(maxima_c^2) + laborable, data = ajuste)
 ```
 
 En las fórmulas de R, a la izquierda de `~` se escribe la variable
-que se quiere estimar y a la derecha los datos que se usarán para ello.
+que se quiere estimar y a la derecha los datos que se usarán para ello [\[3\]](#ref-3).
 
 | Modelo | Qué puede representar |
 |---|---|
@@ -122,6 +122,8 @@ estimado <- predict(curva, newdata = entradas)
 mae <- function(real, estimado) mean(abs(real - estimado))
 mae(prueba$indice, estimado)
 ```
+
+La función `predict()` usa el modelo ajustado para estimar el índice de los días de prueba [\[4\]](#ref-4).
 
 El error absoluto medio (MAE) es el promedio de las distancias entre
 los valores observados y los estimados. Por ejemplo, si la demanda
@@ -241,14 +243,31 @@ stopifnot(isTRUE(all.equal(diario, datos[names(diario)])))
 
 </details>
 
-## Referencias
-
-- Hyndman, R. J. y Athanasopoulos, G. [Forecasting: Principles and Practice, 3.ª edición, capítulo 10](https://otexts.com/fpp3/dynamic-regression.html#example-forecasting-electricity-demand).
-- O’Hara-Wild, M., Hyndman, R. J. y Wang, E. [Datos de demanda eléctrica de Victoria, vic_elec](https://tsibbledata.tidyverts.org/reference/vic_elec.html).
-- R Core Team. [Ajuste de modelos con lm()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html) y [estimación con predict.lm()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/predict.lm.html).
-
 **Licencia de los datos.** El 26 de diciembre de 2026 se preparó el
-CSV diario a partir de [vic_elec.rda de tsibbledata 0.2.0](https://github.com/cran/tsibbledata/blob/119b97d95e9fc7c20ebc41be2ae7d30d3cbc2328/data/vic_elec.rda).
+CSV diario a partir de [vic_elec.rda de tsibbledata 0.2.0](https://github.com/cran/tsibbledata/blob/119b97d95e9fc7c20ebc41be2ae7d30d3cbc2328/data/vic_elec.rda) [\[5\]](#ref-5).
 Se agruparon los registros, se calcularon las variables indicadas y se
 adaptaron los encabezados. Se conserva la [licencia GPL versión 3](./LICENCIA-DATOS.txt)
-indicada en la [descripción de esa versión](https://github.com/cran/tsibbledata/blob/119b97d95e9fc7c20ebc41be2ae7d30d3cbc2328/DESCRIPTION).
+indicada en la [descripción de esa versión](https://github.com/cran/tsibbledata/blob/119b97d95e9fc7c20ebc41be2ae7d30d3cbc2328/DESCRIPTION) [\[6\]](#ref-6).
+
+## Referencias
+
+*La abreviatura «s. f.» indica que no se confirmó una fecha de publicación.
+Cuando no se verificó un DOI, se indica la URL del recurso.*
+
+<a id="ref-1"></a>
+[1] R. J. Hyndman y G. Athanasopoulos, *Forecasting: Principles and Practice*, 3.ª ed. Melbourne, Australia: OTexts, 2021, cap. 10, “Dynamic regression models,” y [prefacio](https://otexts.com/fpp3/preface.html). [En línea]. Disponible en: <https://otexts.com/fpp3/dynamic-regression.html#example-forecasting-electricity-demand>. Consultado: 29 dic. 2026.
+
+<a id="ref-2"></a>
+[2] M. O’Hara-Wild, R. Hyndman, E. Wang y R. Godahewa, “Half-hourly electricity demand for Victoria, Australia,” *tsibbledata*, documentación de `vic_elec`, s. f. [En línea]. Disponible en: <https://tsibbledata.tidyverts.org/reference/vic_elec.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-3"></a>
+[3] R Core Team, “Fitting Linear Models,” *R Documentation*, paquete `stats`, entrada `lm`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-4"></a>
+[4] R Core Team, “Predict method for Linear Model Fits,” *R Documentation*, paquete `stats`, entrada `predict.lm`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/stats/html/predict.lm.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-5"></a>
+[5] M. O’Hara-Wild, R. Hyndman y E. Wang, “vic_elec.rda,” *tsibbledata*, ver. 0.2.0, GitHub, rev. `119b97d`, 4 jun. 2020. [En línea]. Disponible en: <https://github.com/cran/tsibbledata/blob/119b97d95e9fc7c20ebc41be2ae7d30d3cbc2328/data/vic_elec.rda>. Consultado: 29 dic. 2026.
+
+<a id="ref-6"></a>
+[6] M. O’Hara-Wild, R. Hyndman y E. Wang, “Diverse Datasets for tsibble, archivo DESCRIPTION,” *tsibbledata*, ver. 0.2.0, GitHub, rev. `119b97d`, 4 jun. 2020. [En línea]. Disponible en: <https://github.com/cran/tsibbledata/blob/119b97d95e9fc7c20ebc41be2ae7d30d3cbc2328/DESCRIPTION>. Consultado: 29 dic. 2026.

@@ -15,7 +15,7 @@ La [guía del paquete de R data.table](https://rdatatable.gitlab.io/data.table/a
 usa datos de vuelos del Bureau of Transportation Statistics (BTS) de
 Estados Unidos. En el apartado sobre ordenamiento, los autores utilizan
 `flights[order(origin, -dest)]` para organizar los registros por origen
-y destino. Aquí usamos la misma fuente para resolver otra pregunta.
+y destino [\[1\]](#ref-1). Aquí usamos la misma fuente para resolver otra pregunta.
 La selección de un día, los dos algoritmos y la comparación de tiempos
 son una adaptación didáctica propia.
 
@@ -23,7 +23,7 @@ De los 253.316 registros de [flights14.csv](https://github.com/Rdatatable/data.t
 seleccionamos las **739 salidas del 1 de enero de 2014** incluidas en
 la tabla. Hay 269 desde Newark (EWR), 255 desde John F. Kennedy (JFK)
 y 215 desde LaGuardia (LGA). El archivo [vuelos.csv](./vuelos.csv)
-conserva el orden de la fuente.
+conserva el orden de la fuente [\[2\]](#ref-2).
 
 | Columna local | Origen | Qué representa |
 |---|---|---|
@@ -33,7 +33,7 @@ conserva el orden de la fuente.
 | `aerolinea` | `carrier` | Código de la aerolínea. |
 | `demora_min` | `arr_delay` | Diferencia en minutos entre la llegada real y la programada. |
 
-Una demora negativa indica que el vuelo llegó antes de lo programado.
+Una demora negativa indica que el vuelo llegó antes de lo programado [\[3\]](#ref-3).
 La fila 332 identifica una posición en el archivo y no equivale al
 número comercial de un vuelo.
 
@@ -131,7 +131,7 @@ grupos consume memoria adicional.
 ### 4. Comprobar el resultado con R
 
 `order()` devuelve las posiciones que ordenan un vector. Utilizamos
-el método estable `radix` de R como referencia para los dos algoritmos.
+el método estable `radix` de R como referencia para los dos algoritmos [\[4\]](#ref-4).
 
 ```r
 referencia <- order(demoras, decreasing = TRUE, method = "radix")
@@ -176,7 +176,7 @@ original. Los tres métodos reciben exactamente el mismo vector en cada
 comparación. El programa verifica los resultados antes de medir.
 
 La función `medir_ms()` ejecuta una llamada de calentamiento. Luego
-mide con `proc.time()` tres lotes de al menos 50 milisegundos cada uno.
+mide con `proc.time()` tres lotes de al menos 50 milisegundos cada uno [\[5\]](#ref-5).
 Divide la duración de cada lote por su número de llamadas y presenta
 la mediana de los tres promedios, en milisegundos por ordenamiento.
 La lectura del CSV, las comprobaciones y el gráfico quedan fuera de la
@@ -247,15 +247,31 @@ stopifnot(identical(muestra, vuelos))
 
 </details>
 
-## Referencias
-
-- Equipo de data.table. [Introducción al paquete de R y ejemplo de ordenamiento de vuelos](https://rdatatable.gitlab.io/data.table/articles/datatable-intro.html).
-- Bureau of Transportation Statistics. [Diccionario de campos de puntualidad de vuelos, variable ArrDelay](https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ).
-- R Core Team. [Ordenamiento mediante índices con order()](https://stat.ethz.ch/R-manual/R-devel/library/base/html/order.html).
-- R Core Team. [Medición de tiempo con proc.time()](https://stat.ethz.ch/R-manual/R-devel/library/base/html/proc.time.html).
-
 **Procedencia y licencia.** El 26 de diciembre de 2026 se seleccionaron
 las filas y columnas indicadas de `flights14.csv`, se adaptaron los
 encabezados y se agregó la posición original. Se incluye la
 [licencia GPL versión 2](./LICENCIA-DATOS.txt) conforme a la
-[distribución de data.table (GPL 2 o posterior)](https://github.com/Rdatatable/data.table/blob/eba8eeb7bad2d46007bcde8d640d0fae79b9939d/DESCRIPTION).
+[distribución de data.table (GPL 2 o posterior)](https://github.com/Rdatatable/data.table/blob/eba8eeb7bad2d46007bcde8d640d0fae79b9939d/DESCRIPTION) [\[6\]](#ref-6).
+
+## Referencias
+
+*La abreviatura «s. f.» indica que no se confirmó una fecha de publicación.
+Cuando no se verificó un DOI, se indica la URL del recurso.*
+
+<a id="ref-1"></a>
+[1] Equipo de data.table, “Introduction to data.table,” *data.table*, guía de uso, 29 dic. 2026. [En línea]. Disponible en: <https://rdatatable.gitlab.io/data.table/articles/datatable-intro.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-2"></a>
+[2] Equipo de data.table, “flights14.csv,” *data.table*, datos de vuelos del Bureau of Transportation Statistics, GitHub, rev. `eba8eeb`, s. f. [En línea]. Disponible en: <https://github.com/Rdatatable/data.table/blob/eba8eeb7bad2d46007bcde8d640d0fae79b9939d/vignettes/flights14.csv>. Consultado: 29 dic. 2026.
+
+<a id="ref-3"></a>
+[3] Bureau of Transportation Statistics, “Reporting Carrier On-Time Performance (1987-present),” *TranStats*, diccionario de campos, entrada `ArrDelay`, s. f. [En línea]. Disponible en: <https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ>. Consultado: 29 dic. 2026.
+
+<a id="ref-4"></a>
+[4] R Core Team, “Ordering Permutation,” *R Documentation*, paquete `base`, entrada `order`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/order.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-5"></a>
+[5] R Core Team, “Running Time of R,” *R Documentation*, paquete `base`, entrada `proc.time`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/proc.time.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-6"></a>
+[6] M. Dowle, A. Srinivasan, T. Short y S. Lianoglou, “Extension of Data.frame,” *data.table*, ver. 1.9.5, archivo DESCRIPTION, GitHub, rev. `eba8eeb`, s. f. [En línea]. Disponible en: <https://github.com/Rdatatable/data.table/blob/eba8eeb7bad2d46007bcde8d640d0fae79b9939d/DESCRIPTION>. Consultado: 29 dic. 2026.

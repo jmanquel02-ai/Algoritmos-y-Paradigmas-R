@@ -14,11 +14,11 @@ los resultados en un gráfico de `ggplot2`.
 
 El [Parque Ecológico y Cultural Rucamanque](https://forestal.ufro.cl/index.php/parque-ecologico-y-cultural-rucamanque)
 es un proyecto de conservación de la Universidad de La Frontera situado
-al noroeste de Temuco, en la Región de La Araucanía.
+al noroeste de Temuco, en la Región de La Araucanía [\[1\]](#ref-1).
 
 Christian Salas-Eljatib publicó el conjunto de datos
 [`treelistinve2`](https://cran.r-project.org/web/packages/biometrics/refman/biometrics.html#treelistinve2)
-en el paquete de R [biometrics](https://cran.r-project.org/package=biometrics).
+en el paquete de R [biometrics](https://cran.r-project.org/package=biometrics) [\[2\]](#ref-2), [\[3\]](#ref-3).
 El inventario procede de un bosque secundario de Rucamanque dominado por
 roble (*Nothofagus obliqua*). En la sección *Examples* del manual se
 muestra cómo usar `table()` para examinar las superficies y `tapply()`
@@ -26,7 +26,7 @@ para resumir los diámetros en R. La comparación de densidades y el
 gráfico de este ejemplo son una elaboración propia.
 
 El archivo [rucamanque.csv](./rucamanque.csv) conserva las 343 filas
-y las seis columnas del conjunto de datos de la versión 1.0.4.
+y las seis columnas del conjunto de datos de la versión 1.0.4 [\[4\]](#ref-4).
 Cada fila describe un árbol. Los nombres de las columnas se adaptaron
 para facilitar la lectura.
 
@@ -68,7 +68,7 @@ se guarda por separado como `ejecucion.png`.
 
 Una hectárea equivale a 10.000 m². Para expresar el conteo en árboles
 por hectárea se multiplica la cantidad de árboles por 10.000 y se divide
-por la superficie de la parcela en metros cuadrados.
+por la superficie de la parcela en metros cuadrados [\[5\]](#ref-5).
 
 La superficie se repite en cada fila de la misma parcela. Con
 `unique()` obtenemos su valor una sola vez y con `stopifnot()`
@@ -99,7 +99,7 @@ resumen <- do.call(rbind, filas)
 ```
 
 - `split()` separa la tabla en cinco tablas más pequeñas, una por parcela.
-- `lapply()` recibe la función como argumento y devuelve una lista con cinco resultados.
+- `lapply()` recibe la función como argumento y devuelve una lista con cinco resultados [\[6\]](#ref-6).
 - `do.call(rbind, filas)` une las filas en una sola tabla.
 
 Este es un ejemplo de programación funcional en R. Para inspeccionar
@@ -190,6 +190,8 @@ con datos de Salas-Eljatib.*
 La parcela 9 tiene **170 árboles por hectárea más** que la parcela 11.
 El diámetro medio más alto se observó en la parcela 13 (25,90 cm),
 que también registró la menor densidad (870 árboles por hectárea).
+
+En el gráfico, `geom_col()` representa los valores ya calculados de cada parcela [\[7\]](#ref-7).
 Estos resultados describen las parcelas de la muestra. No permiten
 estimar por sí solos la cantidad total de árboles del parque.
 
@@ -247,17 +249,35 @@ stopifnot(isTRUE(all.equal(original, arboles, check.attributes = FALSE)))
 
 </details>
 
-## Referencias
-
-- Universidad de La Frontera. [Parque Ecológico y Cultural Rucamanque](https://forestal.ufro.cl/index.php/parque-ecologico-y-cultural-rucamanque).
-- Salas-Eljatib, C. [Lista de árboles en un muestreo forestal, conjunto treelistinve2](https://cran.r-project.org/web/packages/biometrics/refman/biometrics.html#treelistinve2).
-- FAO. [Inventarios forestales nacionales, curso 3. Introducción al muestreo, p. 41](https://elearning.fao.org/pluginfile.php/1067702/block_mtfaocourse/attachment3/1151/NFI3_TextVersion_ES.pdf#page=41).
-- R Core Team. [Aplicación de funciones sobre listas](https://stat.ethz.ch/R-manual/R-devel/library/base/html/lapply.html).
-- ggplot2. [Gráficos de barras con geom_col()](https://ggplot2.tidyverse.org/reference/geom_bar.html).
-
 **Licencia de los datos.** El CSV es una conversión de
 [`treelistinve2.rda` de biometrics 1.0.4](https://github.com/cran/biometrics/blob/ba190f23b2f5829064bb7d75eef7c543eddff0b9/data/treelistinve2.rda),
 de Christian Salas-Eljatib, realizada el 26 de diciembre de 2026.
 Se cambiaron los encabezados y el formato de almacenamiento. Se conserva
 la [licencia GPL, versión 3 o posterior](./LICENCIA-DATOS.txt) del paquete
 para estos datos.
+
+## Referencias
+
+*La abreviatura «s. f.» indica que no se confirmó una fecha de publicación.
+Cuando no se verificó un DOI, se indica la URL del recurso.*
+
+<a id="ref-1"></a>
+[1] Universidad de La Frontera, “Parque Ecológico y Cultural Rucamanque,” *Universidad de La Frontera*, s. f. [En línea]. Disponible en: <https://forestal.ufro.cl/index.php/parque-ecologico-y-cultural-rucamanque>. Consultado: 29 dic. 2026.
+
+<a id="ref-2"></a>
+[2] C. Salas-Eljatib, “Lista de árboles en un muestreo forestal,” *biometrics*, manual de referencia, entrada `treelistinve2`, CRAN, s. f. [En línea]. Disponible en: <https://cran.r-project.org/web/packages/biometrics/refman/biometrics.html#treelistinve2>. Consultado: 29 dic. 2026.
+
+<a id="ref-3"></a>
+[3] C. Salas-Eljatib, “biometrics: A Package for Biometrics and Modelling,” *CRAN*, ver. 1.0.4, 20 mar. 2026. doi: [10.32614/CRAN.package.biometrics](https://doi.org/10.32614/CRAN.package.biometrics). [En línea]. Disponible en: <https://cran.r-project.org/package=biometrics>. Consultado: 29 dic. 2026.
+
+<a id="ref-4"></a>
+[4] C. Salas-Eljatib, “treelistinve2.rda,” *biometrics*, ver. 1.0.4, conjunto de datos, GitHub, rev. `ba190f2`, 2026. [En línea]. Disponible en: <https://github.com/cran/biometrics/blob/ba190f23b2f5829064bb7d75eef7c543eddff0b9/data/treelistinve2.rda>. Consultado: 29 dic. 2026.
+
+<a id="ref-5"></a>
+[5] Organización de las Naciones Unidas para la Alimentación y la Agricultura, *Introducción al muestreo*, curso 3, versión no interactiva, p. 41, s. f. [En línea]. Disponible en: <https://elearning.fao.org/pluginfile.php/1067702/block_mtfaocourse/attachment3/1151/NFI3_TextVersion_ES.pdf#page=41>. Consultado: 29 dic. 2026.
+
+<a id="ref-6"></a>
+[6] R Core Team, “Apply a Function over a List or Vector,” *R Documentation*, paquete `base`, entrada `lapply`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/base/html/lapply.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-7"></a>
+[7] H. Wickham *et al.*, “Bar charts,” *ggplot2*, documentación en línea, s. f. [En línea]. Disponible en: <https://ggplot2.tidyverse.org/reference/geom_bar.html>. Consultado: 29 dic. 2026.

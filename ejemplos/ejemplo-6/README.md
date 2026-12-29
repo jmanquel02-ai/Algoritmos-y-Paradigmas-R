@@ -17,7 +17,7 @@ subterráneas en la cuenca media del río Grande, Nuevo México, Estados
 Unidos. El [informe del Servicio Geológico de Estados Unidos (USGS)](https://doi.org/10.3133/sir20205007)
 documenta el uso de R para reconocer series de niveles de agua con
 comportamientos similares. Estos gráficos de evolución temporal se
-conocen como hidrogramas.
+conocen como hidrogramas [\[1\]](#ref-1).
 
 En el [PDF del estudio](https://pubs.usgs.gov/sir/2020/5007/sir20205007.pdf)
 se pueden consultar las siguientes páginas impresas.
@@ -52,6 +52,8 @@ de miles en las mediciones.
   NAVD 88. Hay 1.065 valores en total. Una elevación mayor no implica
   necesariamente un mayor volumen de agua.
 
+Para reutilizar el material del USGS, consulta sus condiciones de atribución [\[2\]](#ref-2).
+
 Abre el proyecto en RStudio. El programa utiliza R base y `ggplot2`.
 Si aún no tienes el paquete, ejecuta `install.packages("ggplot2")` una
 sola vez. Con el paquete instalado, el análisis funciona sin conexión.
@@ -83,7 +85,7 @@ round(sum(varianza[1:4]), 2)
 ```
 
 El análisis de componentes principales (PCA) resume la variación que
-comparten las series. Los cuatro primeros componentes explican el
+comparten las series [\[3\]](#ref-3). Los cuatro primeros componentes explican el
 **96,20 % de la variación** de los datos estandarizados. Ese porcentaje
 describe el resumen de los datos y no mide el acierto de K-means.
 
@@ -114,7 +116,7 @@ modelo <- kmeans(distancias, centers = 4, nstart = 100,
 modelo$size
 ```
 
-K-means recibe cada fila de la matriz como un perfil de 15 características.
+K-means recibe cada fila de la matriz como un perfil de 15 características [\[4\]](#ref-4).
 El centro de un grupo es el promedio de los perfiles que contiene. El
 algoritmo busca una asignación que reduzca la suma de las distancias al
 cuadrado entre los perfiles y sus centros.
@@ -140,7 +142,7 @@ promedios.
 La silueta se calcula con `(b - a) / max(a, b)`. Un valor cercano a
 1 indica buena separación, uno próximo a 0 sugiere una asignación
 ambigua y uno negativo indica mayor cercanía media a otro grupo.
-Si el pozo queda solo, se le asigna una silueta de cero por convención.
+Si el pozo queda solo, se le asigna una silueta de cero por convención [\[5\]](#ref-5).
 
 | Grupos solicitados | Silueta media | Grupos de un solo pozo |
 |---:|---:|---:|
@@ -231,7 +233,20 @@ en RStudio. Fuente: elaboración propia.*
 
 ## Referencias
 
-- Ritchie, A. B. y Pepin, J. D. (2020). [Optimization Assessment of a Groundwater-Level Observation Network in the Middle Rio Grande Basin, New Mexico](https://doi.org/10.3133/sir20205007). U.S. Geological Survey, Scientific Investigations Report 2020–5007, versión 2. [Informe completo en PDF](https://pubs.usgs.gov/sir/2020/5007/sir20205007.pdf).
-- R Core Team. [Análisis de componentes principales con prcomp()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/prcomp.html) y [agrupación con kmeans()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/kmeans.html).
-- Paquete de R cluster. [Definición e interpretación de la silueta](https://stat.ethz.ch/R-manual/R-devel/library/cluster/html/silhouette.html).
-- USGS. [Condiciones de uso y atribución de los datos producidos por el organismo](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits).
+*La abreviatura «s. f.» indica que no se confirmó una fecha de publicación.
+Cuando no se verificó un DOI, se indica la URL del recurso.*
+
+<a id="ref-1"></a>
+[1] A. B. Ritchie y J. D. Pepin, “Optimization assessment of a groundwater-level observation network in the Middle Rio Grande Basin, New Mexico,” U.S. Geological Survey, Scientific Investigations Report 2020–5007, ver. 2, dic. 2020, 113 pp. doi: [10.3133/sir20205007](https://doi.org/10.3133/sir20205007). [En línea]. Disponible en: [informe en PDF](https://pubs.usgs.gov/sir/2020/5007/sir20205007.pdf).
+
+<a id="ref-2"></a>
+[2] U.S. Geological Survey, “Copyrights and Credits,” *U.S. Geological Survey*, s. f. [En línea]. Disponible en: <https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits>. Consultado: 29 dic. 2026.
+
+<a id="ref-3"></a>
+[3] R Core Team, “Principal Components Analysis,” *R Documentation*, paquete `stats`, entrada `prcomp`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/stats/html/prcomp.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-4"></a>
+[4] R Core Team, “K-Means Clustering,” *R Documentation*, paquete `stats`, entrada `kmeans`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/stats/html/kmeans.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-5"></a>
+[5] M. Maechler, P. Rousseeuw, A. Struyf y M. Hubert, “Compute or Extract Silhouette Information from Clustering,” *R Documentation*, paquete `cluster`, entrada `silhouette`, s. f. [En línea]. Disponible en: <https://stat.ethz.ch/R-manual/R-devel/library/cluster/html/silhouette.html>. Consultado: 29 dic. 2026.

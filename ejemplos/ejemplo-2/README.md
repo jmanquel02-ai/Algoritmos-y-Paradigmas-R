@@ -12,10 +12,10 @@ llamar a una función que devuelve una fila de resultados por hogar.
 ## Uso de R y procedencia de los datos
 
 Brad Boehmke y Steven M. Mortimer publicaron el paquete de R
-[completejourney](https://cran.r-project.org/package=completejourney).
+[completejourney](https://cran.r-project.org/package=completejourney) [\[1\]](#ref-1).
 Su [guía de análisis en R](https://bradleyboehmke.github.io/completejourney/articles/completejourney.html)
 describe las compras de 2.469 hogares durante un año a partir del estudio
-*The Complete Journey* de 84.51°. El programa de este ejemplo es una
+*The Complete Journey* de 84.51° [\[2\]](#ref-2), [\[3\]](#ref-3). El programa de este ejemplo es una
 adaptación didáctica propia.
 
 El archivo [compras.csv](./compras.csv) conserva las 343 líneas de los
@@ -32,7 +32,7 @@ hogares, las primeras compras aparecen en la semana 2.
 
 Los identificadores se leen como texto. El importe ya corresponde a la
 línea completa y puede diferir de lo que paga el cliente por efecto de
-los cupones. Por eso lo sumamos directamente, sin multiplicarlo por la cantidad.
+los cupones [\[4\]](#ref-4). Por eso lo sumamos directamente, sin multiplicarlo por la cantidad.
 
 ## Ejecución
 
@@ -193,7 +193,7 @@ con datos del estudio The Complete Journey de 84.51°.*
 <details>
 <summary>Cómo reproducir la selección de datos (opcional)</summary>
 
-Se utilizó la [versión archivada en el repositorio del paquete](https://github.com/bradleyboehmke/completejourney/blob/5b5d06192b9856edd04e4d405787af2f2e4a1fef/data/transactions.rds).
+Se utilizó la [versión archivada en el repositorio del paquete](https://github.com/bradleyboehmke/completejourney/blob/5b5d06192b9856edd04e4d405787af2f2e4a1fef/data/transactions.rds) [\[5\]](#ref-5).
 
 Este bloque requiere conexión a Internet y descarga la tabla
 completa en un archivo temporal. La comparación se puede ejecutar
@@ -241,6 +241,20 @@ coinciden con los datos utilizados en el ejemplo.
 
 ## Referencias
 
-- Boehmke, B. y Mortimer, S. [Complete Journey, guía de análisis en R](https://bradleyboehmke.github.io/completejourney/articles/completejourney.html).
-- [Diccionario de transacciones, identificadores e importes](https://bradleyboehmke.github.io/completejourney/reference/transactions.html).
-- [Documentación del paquete de R en CRAN y procedencia del estudio de 84.51°](https://cran.r-project.org/web/packages/completejourney/readme/README.html).
+*La abreviatura «s. f.» indica que no se confirmó una fecha de publicación.
+Cuando no se verificó un DOI, se indica la URL del recurso.*
+
+<a id="ref-1"></a>
+[1] B. Boehmke y S. M. Mortimer, “completejourney: Retail Shopping Data,” *CRAN*, ver. 1.1.1, 26 nov. 2025. doi: [10.32614/CRAN.package.completejourney](https://doi.org/10.32614/CRAN.package.completejourney). [En línea]. Disponible en: <https://cran.r-project.org/package=completejourney>. Consultado: 29 dic. 2026.
+
+<a id="ref-2"></a>
+[2] B. Boehmke, “The Complete Journey User Guide,” *completejourney*, 25 nov. 2025. [En línea]. Disponible en: <https://bradleyboehmke.github.io/completejourney/articles/completejourney.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-3"></a>
+[3] B. Boehmke y S. M. Mortimer, “completejourney,” *CRAN*, archivo README del paquete, s. f. [En línea]. Disponible en: <https://cran.r-project.org/web/packages/completejourney/readme/README.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-4"></a>
+[4] B. Boehmke y S. M. Mortimer, “Complete Journey transactions,” *completejourney*, diccionario de la tabla `transactions`, s. f. [En línea]. Disponible en: <https://bradleyboehmke.github.io/completejourney/reference/transactions.html>. Consultado: 29 dic. 2026.
+
+<a id="ref-5"></a>
+[5] B. Boehmke y S. M. Mortimer, “transactions.rds,” *completejourney*, conjunto de datos, GitHub, rev. `5b5d061`, s. f. [En línea]. Disponible en: <https://github.com/bradleyboehmke/completejourney/blob/5b5d06192b9856edd04e4d405787af2f2e4a1fef/data/transactions.rds>. Consultado: 29 dic. 2026.

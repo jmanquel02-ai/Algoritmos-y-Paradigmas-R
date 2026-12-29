@@ -12,8 +12,8 @@ El Pacific Climate Impacts Consortium desarrolló en R el paquete
 [climdex.pcic](https://github.com/pacificclimate/climdex.pcic) para
 calcular índices de extremos climáticos. Uno de ellos, **FD** (*Frost Days*),
 cuenta los días del año cuya temperatura mínima es estrictamente
-inferior a 0 °C. La [definición de Climdex](https://www.climdex.org/learn/indices/)
-permite identificar la condición que se debe programar.
+inferior a 0 °C [\[1\]](#ref-1). La [definición de Climdex](https://www.climdex.org/learn/indices/)
+permite identificar la condición que se debe programar [\[2\]](#ref-2).
 
 Este ejemplo implementa ese conteo en R base y lo aplica a observaciones
 chilenas. El código es una adaptación didáctica propia. El paquete del
@@ -23,7 +23,7 @@ consorcio sirve como referencia y no se necesita para ejecutar el ejemplo.
 
 La [Dirección Meteorológica de Chile](https://climatologia.meteochile.gob.cl/application/anual/temperaturaMinimaAnual/380013/2024)
 publica el anuario de mínimas diarias de la estación Maquehue, Temuco Ad.
-(código 380013). El archivo [maquehue_2024.csv](./maquehue_2024.csv)
+(código 380013) [\[3\]](#ref-3). El archivo [maquehue_2024.csv](./maquehue_2024.csv)
 reorganiza la tabla de días y meses en dos columnas, `fecha` y `minima_c`.
 Contiene 366 observaciones, incluido el 29 de febrero. Las celdas de
 fechas inexistentes, como el 31 de abril, se omiten.
@@ -110,7 +110,7 @@ table(format(datos$fecha[bajo_cero], "%m"))
 Los demás meses no registraron mínimas bajo cero en el archivo.
 
 **Alcance del resultado.** La [serie histórica de días con heladas de la DMC](https://climatologia.meteochile.gob.cl/application/historico/indiceClimaticoTendencia/380013/136)
-muestra 8 días para 2024 en esta estación. El anuario diario contiene
+muestra 8 días para 2024 en esta estación [\[4\]](#ref-4). El anuario diario contiene
 19 valores negativos solo en julio. Las dos publicaciones difieren y
 la información consultada no permite explicar la causa. Aquí se informa
 el conteo calculado sobre el anuario diario, con el archivo y la regla
@@ -132,7 +132,17 @@ exactamente cuáles fueron.
 
 ## Referencias
 
-- Pacific Climate Impacts Consortium. [Código y documentación de climdex.pcic para R](https://github.com/pacificclimate/climdex.pcic).
-- Climdex. [Índices climáticos, apartado FD (Number of frost days)](https://www.climdex.org/learn/indices/).
-- Dirección Meteorológica de Chile. [Anuario de temperatura mínima diaria de Maquehue, 2024](https://climatologia.meteochile.gob.cl/application/anual/temperaturaMinimaAnual/380013/2024).
-- Dirección Meteorológica de Chile. [Índice climático y tendencia de días con heladas, estación 380013](https://climatologia.meteochile.gob.cl/application/historico/indiceClimaticoTendencia/380013/136).
+*La abreviatura «s. f.» indica que no se confirmó una fecha de publicación.
+Cuando no se verificó un DOI, se indica la URL del recurso.*
+
+<a id="ref-1"></a>
+[1] Pacific Climate Impacts Consortium, “climdex.pcic: Routines to compute ETCCDI Climdex indices,” *GitHub*, repositorio de código en R, s. f. [En línea]. Disponible en: <https://github.com/pacificclimate/climdex.pcic>. Consultado: 29 dic. 2026.
+
+<a id="ref-2"></a>
+[2] Climdex, “Indices,” *Climdex*, apartado FD (Number of frost days), s. f. [En línea]. Disponible en: <https://www.climdex.org/learn/indices/>. Consultado: 29 dic. 2026.
+
+<a id="ref-3"></a>
+[3] Dirección Meteorológica de Chile, “Anuario temperatura mínima diaria,” *Servicios Climáticos*, estación Maquehue, Temuco Ad. (380013), datos de 2024, s. f. [En línea]. Disponible en: <https://climatologia.meteochile.gob.cl/application/anual/temperaturaMinimaAnual/380013/2024>. Consultado: 29 dic. 2026.
+
+<a id="ref-4"></a>
+[4] Dirección Meteorológica de Chile, “Índice climático y tendencia,” *Servicios Climáticos*, días con heladas, estación Maquehue, Temuco Ad. (380013), s. f. [En línea]. Disponible en: <https://climatologia.meteochile.gob.cl/application/historico/indiceClimaticoTendencia/380013/136>. Consultado: 29 dic. 2026.
